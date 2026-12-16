@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting_morning">좋은 아침이에요</string>
+    <string name="home_greeting_afternoon">좋은 오후예요</string>
+    <string name="home_greeting_evening">좋은 저녁이에요</string>
+    <string name="home_greeting_night">고요한 밤이에요</string>
+    <string name="home_action_settings">설정</string>
+    <string name="home_section_yours">내 장면</string>
+    <string name="home_mood_sleep">수면</string>
+    <string name="home_mood_focus">집중</string>
+    <string name="home_mood_unwind">휴식</string>
+    <string name="home_state_playing">재생 중</string>
+    <string name="home_state_paused">일시정지됨</string>
+    <string name="home_state_preparing">준비 중…</string>
+    <string name="home_action_play">재생</string>
+    <string name="home_action_pause">일시정지</string>
+    <string name="home_action_resume">계속 재생</string>
+    <string name="home_play_failed">이 장면을 시작할 수 없어요. 다시 시도해 주세요.</string>
+    <string name="home_scene_deleted">‘%1$s’ 삭제됨</string>
+    <string name="home_action_undo">실행 취소</string>
+    <string name="home_more_options">%1$s 더보기</string>
+    <string name="home_action_delete">삭제</string>
+</resources>

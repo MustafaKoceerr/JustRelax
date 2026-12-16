@@ -1,10 +1,12 @@
 package com.mustafakoceerr.justrelax.feature.home.di
 
+import com.mustafakoceerr.justrelax.feature.home.DeviceTimeZone
 import com.mustafakoceerr.justrelax.feature.home.HomeViewModel
 import kotlinx.datetime.TimeZone
-import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
 val homeModule = module {
-    viewModel { HomeViewModel(get(), get(), get(), get(), timeZone = TimeZone::currentSystemDefault) }
+    single { DeviceTimeZone { TimeZone.currentSystemDefault() } }
+    viewModelOf(::HomeViewModel)
 }

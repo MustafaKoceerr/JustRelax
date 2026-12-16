@@ -21,6 +21,11 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
 
+/** The device's time zone, read anew each time: it can change while the app runs. */
+fun interface DeviceTimeZone {
+    fun current(): TimeZone
+}
+
 /**
  * The Scenes screen: the ready-made scenes grouped by mood (the one that suits the hour first), the
  * greeting, and which card is in the player. A tap plays a scene, pauses it or resumes it.
@@ -33,7 +38,7 @@ class HomeViewModel(
     private val playbackController: PlaybackController,
     private val scenePlayer: ScenePlayer,
     private val clock: Clock,
-    private val timeZone: () -> TimeZone,
+    private val timeZone: DeviceTimeZone,
 ) : ViewModel() {
 
     private val presets = PresetScenes.all
@@ -138,5 +143,5 @@ class HomeViewModel(
         return order.mapNotNull { mood -> byMood[mood]?.let { PresetGroup(mood, it) } }
     }
 
-    private fun currentHour(): Int = clock.now().toLocalDateTime(timeZone()).hour
+    private fun currentHour(): Int = clock.now().toLocalDateTime(timeZone.current()).hour
 }

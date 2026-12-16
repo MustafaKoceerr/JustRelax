@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting_morning">Günaydın</string>
+    <string name="home_greeting_afternoon">Tünaydın</string>
+    <string name="home_greeting_evening">İyi akşamlar</string>
+    <string name="home_greeting_night">Sakin bir gece</string>
+    <string name="home_action_settings">Ayarlar</string>
+    <string name="home_section_yours">Senin sahnelerin</string>
+    <string name="home_mood_sleep">Uyku</string>
+    <string name="home_mood_focus">Odak</string>
+    <string name="home_mood_unwind">Dinlen</string>
+    <string name="home_state_playing">Çalıyor</string>
+    <string name="home_state_paused">Duraklatıldı</string>
+    <string name="home_state_preparing">Hazırlanıyor…</string>
+    <string name="home_action_play">Çal</string>
+    <string name="home_action_pause">Duraklat</string>
+    <string name="home_action_resume">Devam et</string>
+    <string name="home_play_failed">Bu sahne başlatılamadı. Lütfen tekrar dene.</string>
+    <string name="home_scene_deleted">“%1$s” silindi</string>
+    <string name="home_action_undo">Geri al</string>
+    <string name="home_more_options">%1$s için diğer seçenekler</string>
+    <string name="home_action_delete">Sil</string>
+</resources>
