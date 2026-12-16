@@ -40,4 +40,23 @@
     <string name="duration_hour_short">시간</string>
     <string name="duration_minute_short">분</string>
     <string name="duration_second_short">초</string>
+    <string name="preset_tent_rain">빗소리 들리는 텐트</string>
+    <string name="preset_winter_sea">겨울 바다</string>
+    <string name="preset_snow_cabin">눈보라 속 오두막</string>
+    <string name="preset_deep_sleep">깊은 잠</string>
+    <string name="preset_river_night">밤의 강</string>
+    <string name="preset_night_drive">비 오는 밤의 드라이브</string>
+    <string name="preset_lullaby">자장가</string>
+    <string name="preset_rainy_cafe">비 오는 날의 카페</string>
+    <string name="preset_night_library">밤의 도서관</string>
+    <string name="preset_night_train">야간열차</string>
+    <string name="preset_night_flight">야간 비행</string>
+    <string name="preset_lofi_study">로파이 공부방</string>
+    <string name="preset_late_office">늦은 밤 사무실</string>
+    <string name="preset_summer_camp">여름밤 캠핑</string>
+    <string name="preset_beach_morning">아침 해변</string>
+    <string name="preset_forest_creek">숲속 시냇물</string>
+    <string name="preset_rain_piano">빗속의 피아노</string>
+    <string name="preset_waterfall_meadow">폭포 옆</string>
+    <string name="preset_meditation">명상</string>
 </resources>

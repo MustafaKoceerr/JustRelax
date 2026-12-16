@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from strings import android_value, catalog_json, convert_file, convert_tree, swift_value
+from strings import android_value, catalog_json, convert_file, convert_tree, res_dirs, swift_value
 
 
 class AndroidValueTest(unittest.TestCase):
@@ -122,6 +122,28 @@ class CatalogTest(unittest.TestCase):
             write_res(res, "values-pt-rBR", '<string name="a">B</string>')
 
             self.assertIn("pt-BR", json.loads(catalog_json([res]))["strings"]["a"]["localizations"])
+
+
+class ResDirsTest(unittest.TestCase):
+    def test_ios_only_strings_are_read_next_to_the_android_ones(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            android = root / "core/ui/src/main/res"
+            ios_only = root / "tools/strings/ios-only/settings"
+            build = root / "core/ui/build/generated/src/main/res"
+            for res in (android, ios_only, build):
+                write_res(res, "values", '<string name="a">A</string>')
+
+            found = res_dirs(root)
+
+            self.assertEqual([android, ios_only], sorted(found))
+
+    def test_without_an_ios_only_folder_only_android_is_read(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            android = Path(tmp, "core/ui/src/main/res")
+            write_res(android, "values", '<string name="a">A</string>')
+
+            self.assertEqual([android], res_dirs(Path(tmp)))
 
 
 if __name__ == "__main__":

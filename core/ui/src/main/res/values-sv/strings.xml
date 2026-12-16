@@ -40,4 +40,23 @@
     <string name="duration_hour_short">h</string>
     <string name="duration_minute_short">min</string>
     <string name="duration_second_short">s</string>
+    <string name="preset_tent_rain">Tält i regnet</string>
+    <string name="preset_winter_sea">Vinter till havs</string>
+    <string name="preset_snow_cabin">Stuga i snöstormen</string>
+    <string name="preset_deep_sleep">Djup sömn</string>
+    <string name="preset_river_night">Floden om natten</string>
+    <string name="preset_night_drive">Nattkörning i regnet</string>
+    <string name="preset_lullaby">Vaggvisa</string>
+    <string name="preset_rainy_cafe">Café i regnet</string>
+    <string name="preset_night_library">Biblioteket om natten</string>
+    <string name="preset_night_train">Nattåg</string>
+    <string name="preset_night_flight">Nattflyg</string>
+    <string name="preset_lofi_study">Lo-fi-pluggrum</string>
+    <string name="preset_late_office">Sent på kontoret</string>
+    <string name="preset_summer_camp">Sommarkväll vid lägerelden</string>
+    <string name="preset_beach_morning">Morgon på stranden</string>
+    <string name="preset_forest_creek">Skogsbäcken</string>
+    <string name="preset_rain_piano">Piano i regnet</string>
+    <string name="preset_waterfall_meadow">Vid vattenfallet</string>
+    <string name="preset_meditation">Meditation</string>
 </resources>

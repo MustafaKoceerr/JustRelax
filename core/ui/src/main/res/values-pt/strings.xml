@@ -40,4 +40,23 @@
     <string name="duration_hour_short">h</string>
     <string name="duration_minute_short">min</string>
     <string name="duration_second_short">s</string>
+    <string name="preset_tent_rain">Barraca na chuva</string>
+    <string name="preset_winter_sea">Inverno no mar</string>
+    <string name="preset_snow_cabin">Cabana na nevasca</string>
+    <string name="preset_deep_sleep">Sono profundo</string>
+    <string name="preset_river_night">Rio à noite</string>
+    <string name="preset_night_drive">Viagem noturna na chuva</string>
+    <string name="preset_lullaby">Canção de ninar</string>
+    <string name="preset_rainy_cafe">Café com chuva</string>
+    <string name="preset_night_library">Biblioteca à noite</string>
+    <string name="preset_night_train">Trem noturno</string>
+    <string name="preset_night_flight">Voo noturno</string>
+    <string name="preset_lofi_study">Sala de estudo lo-fi</string>
+    <string name="preset_late_office">Escritório fora de hora</string>
+    <string name="preset_summer_camp">Acampamento de verão</string>
+    <string name="preset_beach_morning">Manhã na praia</string>
+    <string name="preset_forest_creek">Riacho da floresta</string>
+    <string name="preset_rain_piano">Piano na chuva</string>
+    <string name="preset_waterfall_meadow">Perto da cachoeira</string>
+    <string name="preset_meditation">Meditação</string>
 </resources>
