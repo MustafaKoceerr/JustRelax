@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_data_notice_title">Tu texto va a OpenAI</string>
+    <string name="ai_data_notice_body">Para crear una mezcla, lo que escribes y los nombres de tus sonidos descargados se envían a OpenAI. OpenAI puede conservarlos y usarlos para mejorar sus modelos. No incluyas información personal.</string>
+    <string name="ai_data_notice_accept">Continuar</string>
+    <string name="ai_data_notice_dismiss">Ahora no</string>
+    <string name="ai_data_notice_privacy">Política de privacidad</string>
+    <string name="ai_data_notice_short">Tu texto se envía a OpenAI y puede usarse para mejorar sus modelos. No incluyas información personal.</string>
+</resources>

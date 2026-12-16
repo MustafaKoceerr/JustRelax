@@ -8,10 +8,6 @@
     <string name="theme_light">हल्का</string>
     <string name="theme_section_title">दिखावट</string>
     <string name="theme_system">सिस्टम</string>
-    <string name="download_all_completed_title">लाइब्रेरी पूरी हो गई</string>
-    <string name="download_all_subtitle_recommended">बिना रुकावट अनुभव के लिए अनुशंसित।</string>
-    <string name="download_all_title">सभी ध्वनियाँ डाउनलोड करें</string>
-    <string name="download_progress">डाउनलोड हो रहा है… %1$d%%</string>
     <string name="rate_app_subtitle">हमें सपोर्ट करें</string>
     <string name="rate_app_title">ऐप को रेट करें</string>
     <string name="feedback_subtitle">कोई समस्या है?</string>
@@ -30,14 +26,12 @@
     <string name="consent_later_hint">आप इसे कभी भी सेटिंग में बदल सकते हैं।</string>
     <string name="settings_usage_data_title">उपयोग डेटा और क्रैश रिपोर्ट</string>
     <string name="settings_usage_data_subtitle">गुमनाम आँकड़े जो बग ठीक करने में मदद करते हैं</string>
-    <string name="section_sounds">आवाज़ें</string>
     <string name="section_privacy">गोपनीयता</string>
     <string name="section_support">सहायता</string>
     <string name="settings_theme_title">थीम</string>
-    <string name="settings_my_sounds_title">मेरी आवाज़ें</string>
-    <string name="settings_my_sounds_subtitle">आपकी फ़ाइलें और Freesound से मिली आवाज़ें</string>
     <string name="settings_version">संस्करण %1$s</string>
     <string name="settings_tagline">आराम और एकाग्रता के लिए आवाज़ें</string>
     <string name="consent_point_sent">आपकी अनुमति से भेजा जाता है: गुमनाम उपयोग आँकड़े, जैसे कौन-सी स्क्रीन इस्तेमाल होती हैं, और क्रैश रिपोर्ट, Google Firebase के ज़रिए।</string>
     <string name="consent_point_never">कभी शामिल नहीं: जो भी आप लिखते, खोजते या इम्पोर्ट करते हैं। आपकी आवाज़ें आपके फ़ोन पर ही रहती हैं।</string>
+    <string name="section_legal">कानूनी</string>
 </resources>

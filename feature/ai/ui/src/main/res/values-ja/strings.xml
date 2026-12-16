@@ -11,12 +11,6 @@
     <string name="err_unknown">予期しないエラーが発生しました。後でもう一度お試しください。</string>
     <string name="ai_action_try_another_variation">別のバリエーションを試す</string>
     <string name="ai_action_send">送信</string>
-    <string name="ai_data_notice_title">入力した文章は OpenAI に送られます</string>
-    <string name="ai_data_notice_body">ミックスを作成するため、入力した文章とダウンロード済みサウンドの名前が OpenAI に送信されます。OpenAI はこれらを保存し、モデルの改善に使用する場合があります。個人情報は入力しないでください。</string>
-    <string name="ai_data_notice_accept">続ける</string>
-    <string name="ai_data_notice_dismiss">今はしない</string>
-    <string name="ai_data_notice_privacy">プライバシーポリシー</string>
-    <string name="ai_data_notice_short">入力した文章は OpenAI に送信され、モデルの改善に使用される場合があります。個人情報は入力しないでください。</string>
     <string name="ai_greeting_title">どんな音を聴きたい？</string>
     <string name="ai_greeting_body">場所や瞬間、気分を書いてください。ダウンロード済みの音でシーンを作ります。</string>
     <string name="ai_thinking">シーンを作っています…</string>
@@ -27,4 +21,6 @@
     <string name="err_ai_busy">リクエストが多すぎます。1分ほど待ってから、もう一度お試しください。</string>
     <string name="err_ai_unverified">このアプリを確認できませんでした。AIを使うには、公式ストアからJust Relaxをインストールしてください。</string>
     <string name="err_ai_unavailable">AIが現在応答していません。しばらくしてからもう一度お試しください。</string>
+    <string name="ai_data_notice_line">入力した文章は OpenAI に送信され、モデルの改善に使用される場合があります。</string>
+    <string name="ai_data_notice_link">プライバシー</string>
 </resources>

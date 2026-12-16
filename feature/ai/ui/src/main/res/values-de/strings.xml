@@ -11,12 +11,6 @@
     <string name="err_unknown">Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es später erneut.</string>
     <string name="ai_action_try_another_variation">Eine andere Variante ausprobieren</string>
     <string name="ai_action_send">Senden</string>
-    <string name="ai_data_notice_title">Dein Text geht an OpenAI</string>
-    <string name="ai_data_notice_body">Für einen Mix werden dein Text und die Namen deiner heruntergeladenen Sounds an OpenAI gesendet. OpenAI kann sie speichern und zur Verbesserung seiner Modelle nutzen. Bitte gib keine persönlichen Daten ein.</string>
-    <string name="ai_data_notice_accept">Weiter</string>
-    <string name="ai_data_notice_dismiss">Nicht jetzt</string>
-    <string name="ai_data_notice_privacy">Datenschutzerklärung</string>
-    <string name="ai_data_notice_short">Dein Text wird an OpenAI gesendet und kann zur Verbesserung der Modelle genutzt werden. Keine persönlichen Daten eingeben.</string>
     <string name="ai_greeting_title">Was möchtest du hören?</string>
     <string name="ai_greeting_body">Beschreibe einen Ort, einen Moment oder ein Gefühl – daraus entsteht eine Szene aus deinen geladenen Klängen.</string>
     <string name="ai_thinking">Deine Szene entsteht …</string>
@@ -27,4 +21,6 @@
     <string name="err_ai_busy">Zu viele Anfragen. Warte eine Minute und versuche es erneut.</string>
     <string name="err_ai_unverified">Diese Kopie der App konnte nicht überprüft werden. Installiere Just Relax aus dem offiziellen Store, um die KI zu nutzen.</string>
     <string name="err_ai_unavailable">Die KI antwortet gerade nicht. Bitte versuche es später erneut.</string>
+    <string name="ai_data_notice_line">Dein Text wird an OpenAI gesendet und kann zur Verbesserung der Modelle genutzt werden.</string>
+    <string name="ai_data_notice_link">Datenschutz</string>
 </resources>

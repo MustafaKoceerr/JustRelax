@@ -29,4 +29,5 @@
     <string name="mysounds_choice_event">Toca de vez em quando</string>
     <string name="mysounds_optional">Opcional</string>
     <string name="mysounds_event_frequency_hint">Enquanto toca, escolha no cartão a frequência: rara, normal ou frequente.</string>
+    <string name="mysounds_icon_change">Alterar</string>
 </resources>

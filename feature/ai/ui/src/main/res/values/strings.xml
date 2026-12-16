@@ -11,12 +11,6 @@
     <string name="err_unknown">An unexpected error occurred. Please try again later.</string>
     <string name="ai_action_try_another_variation">Try another variation</string>
     <string name="ai_action_send">Send</string>
-    <string name="ai_data_notice_title">Your text goes to OpenAI</string>
-    <string name="ai_data_notice_body">To create a mix, what you write and the names of your downloaded sounds are sent to OpenAI. OpenAI may keep them and use them to improve its models. Please don’t include personal information.</string>
-    <string name="ai_data_notice_accept">Continue</string>
-    <string name="ai_data_notice_dismiss">Not now</string>
-    <string name="ai_data_notice_privacy">Privacy policy</string>
-    <string name="ai_data_notice_short">Your text is sent to OpenAI and may be used to improve its models. Don’t include personal information.</string>
     <string name="ai_greeting_title">What would you like to hear?</string>
     <string name="ai_greeting_body">Describe a place, a moment or a feeling, and a scene is built from your downloaded sounds.</string>
     <string name="ai_thinking">Building your scene…</string>
@@ -27,4 +21,6 @@
     <string name="err_ai_busy">Too many requests. Wait a minute and try again.</string>
     <string name="err_ai_unverified">This copy of the app couldn’t be verified. Install Just Relax from the official app store to use the AI.</string>
     <string name="err_ai_unavailable">The AI isn’t responding right now. Please try again later.</string>
+    <string name="ai_data_notice_line">Your text is sent to OpenAI and may be used to improve its models.</string>
+    <string name="ai_data_notice_link">Privacy</string>
 </resources>

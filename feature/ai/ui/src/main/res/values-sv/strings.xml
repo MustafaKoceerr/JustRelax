@@ -11,12 +11,6 @@
     <string name="err_unknown">Ett oväntat fel inträffade. Försök igen senare.</string>
     <string name="ai_action_try_another_variation">Prova en annan variation</string>
     <string name="ai_action_send">Skicka</string>
-    <string name="ai_data_notice_title">Din text skickas till OpenAI</string>
-    <string name="ai_data_notice_body">För att skapa en mix skickas det du skriver och namnen på dina nedladdade ljud till OpenAI. OpenAI kan spara dem och använda dem för att förbättra sina modeller. Skriv inga personuppgifter.</string>
-    <string name="ai_data_notice_accept">Fortsätt</string>
-    <string name="ai_data_notice_dismiss">Inte nu</string>
-    <string name="ai_data_notice_privacy">Integritetspolicy</string>
-    <string name="ai_data_notice_short">Din text skickas till OpenAI och kan användas för att förbättra dess modeller. Skriv inga personuppgifter.</string>
     <string name="ai_greeting_title">Vad vill du lyssna på?</string>
     <string name="ai_greeting_body">Beskriv en plats, ett ögonblick eller en känsla, så skapas en scen av dina nedladdade ljud.</string>
     <string name="ai_thinking">Din scen skapas …</string>
@@ -27,4 +21,6 @@
     <string name="err_ai_busy">För många förfrågningar. Vänta en minut och försök igen.</string>
     <string name="err_ai_unverified">Den här kopian av appen kunde inte verifieras. Installera Just Relax från den officiella appbutiken för att använda AI:n.</string>
     <string name="err_ai_unavailable">AI:n svarar inte just nu. Försök igen senare.</string>
+    <string name="ai_data_notice_line">Din text skickas till OpenAI och kan användas för att förbättra dess modeller.</string>
+    <string name="ai_data_notice_link">Integritet</string>
 </resources>

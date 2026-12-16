@@ -64,7 +64,6 @@ import com.mustafakoceerr.justrelax.core.ui.util.WindowWidthSize
 import com.mustafakoceerr.justrelax.core.ui.util.rememberIsCompactHeight
 import com.mustafakoceerr.justrelax.core.ui.util.rememberWindowSizeClass
 import com.mustafakoceerr.justrelax.feature.ai.components.AiComposer
-import com.mustafakoceerr.justrelax.feature.ai.components.AiDataNoticeDialog
 import com.mustafakoceerr.justrelax.feature.ai.components.AiMixHeader
 import com.mustafakoceerr.justrelax.feature.ai.components.AiOrb
 import com.mustafakoceerr.justrelax.feature.ai.components.AiSuggestion
@@ -82,21 +81,14 @@ fun AiRoute(onSaveScene: (suggestedName: String) -> Unit, viewModel: AiViewModel
 
     UserMessageEffect(uiState.userMessage?.text(), viewModel::onMessageShown) { snackbarController.showSnackbar(it) }
 
-    if (uiState.showAiDataNotice) {
-        AiDataNoticeDialog(
-            onAccept = viewModel::acceptAiDataNotice,
-            onDismiss = viewModel::dismissAiDataNotice,
-            onOpenPrivacyPolicy = viewModel::openPrivacyPolicy,
-        )
-    }
-
     AiScreen(
         uiState = uiState,
         volumeOf = volumeOf,
         onPromptChange = viewModel::updatePrompt,
-        onGenerateMix = viewModel::generateMix,
-        onSuggestionClick = viewModel::sendSuggestion,
-        onRegenerate = viewModel::regenerate,
+        onGenerateMix = viewModel::submitPrompt,
+        onSuggestionClick = viewModel::submitSuggestion,
+        onRegenerate = viewModel::submitAgain,
+        onOpenPrivacyPolicy = viewModel::openPrivacyPolicy,
         onClearMix = viewModel::clearMix,
         onSoundClick = viewModel::toggleSound,
         onVolumeChange = viewModel::changeVolume,
@@ -118,6 +110,7 @@ fun AiScreen(
     onGenerateMix: () -> Unit,
     onSuggestionClick: (String) -> Unit,
     onRegenerate: () -> Unit,
+    onOpenPrivacyPolicy: () -> Unit,
     onClearMix: () -> Unit,
     onSoundClick: (soundId: String) -> Unit,
     onVolumeChange: (soundId: String, volume: Float) -> Unit,
@@ -148,6 +141,7 @@ fun AiScreen(
                 isThinking = uiState.isLoading,
                 onPromptChange = onPromptChange,
                 onSend = onGenerateMix,
+                onOpenPrivacyPolicy = onOpenPrivacyPolicy,
                 modifier = modifier,
             )
         }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_all_completed_title">라이브러리 완료</string>
+    <string name="download_all_subtitle_recommended">끊김 없는 경험을 위해 추천합니다.</string>
+    <string name="download_all_title">모든 사운드 다운로드</string>
+    <string name="download_progress">다운로드 중… %1$d%%</string>
+    <string name="section_sounds">사운드</string>
+    <string name="settings_my_sounds_title">내 사운드</string>
+    <string name="settings_my_sounds_subtitle">내 파일과 Freesound에서 찾은 소리</string>
+</resources>

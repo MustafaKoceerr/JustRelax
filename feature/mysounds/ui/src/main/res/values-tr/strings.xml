@@ -29,4 +29,5 @@
     <string name="mysounds_choice_event">Arada bir çalsın</string>
     <string name="mysounds_optional">İsteğe bağlı</string>
     <string name="mysounds_event_frequency_hint">Çalarken kartından ne sıklıkla geleceğini seç: seyrek, normal ya da sık.</string>
+    <string name="mysounds_icon_change">Değiştir</string>
 </resources>

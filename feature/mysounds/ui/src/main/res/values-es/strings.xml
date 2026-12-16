@@ -29,4 +29,5 @@
     <string name="mysounds_choice_event">Suena de vez en cuando</string>
     <string name="mysounds_optional">Opcional</string>
     <string name="mysounds_event_frequency_hint">Mientras suena, elige en su tarjeta cada cuánto: poco, normal o a menudo.</string>
+    <string name="mysounds_icon_change">Cambiar</string>
 </resources>
