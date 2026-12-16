@@ -29,7 +29,7 @@ Claude'un tek başına yapamadığı işler, yalnızca hâlâ açık olanlar. Bi
 - [ ] Sorun yoksa aynı sürümü **Production**'a terfi ettir (*Promote release*). Önce aşağıdaki 5. ve 6. bölüm tamam olmalı.
 
 ## 5. Yasal sayfalar ve veri güvenliği (yeni sürümle birlikte)
-- [ ] **Yasal sayfaları yayınla.** Gizlilik politikası ve kullanım koşulları değişti (bahşiş çıktı; AI'a giden verinin ses adlarını da içerdiği, bildirimin göndermeden önce gösterildiği, analiz iznini ana ekrandaki kartın sorduğu yazıldı; tarih 2026-12-17). Yayınlama komutu `docs/legal/README.md`'de; sonra Cloudflare önbelleğini temizle. Sürümden önce yayınla, çünkü uygulamadaki bağlantı bu sayfalara gidiyor.
+- [ ] **Yasal sayfaları yayınla.** Gizlilik politikası ve kullanım koşulları değişti (kaldırılan destek ekranının paragrafları çıktı; AI'a giden verinin ses adlarını da içerdiği, bildirimin göndermeden önce gösterildiği, analiz iznini ana ekrandaki kartın sorduğu yazıldı; tarih 2026-12-17). Yayınlama komutu `docs/legal/README.md`'de; sonra Cloudflare önbelleğini temizle. Sürümden önce yayınla, çünkü uygulamadaki bağlantı bu sayfalara gidiyor.
 - [ ] **Veri güvenliği formunu güncelle** (`docs/play-data-safety.md`'ye göre). AI satırı: **Paylaşılıyor: Evet**, içerik artık kullanıcının eklediği seslerin adlarını da kapsıyor (ses dosyaları gitmez).
 - [ ] *Uygulama içeriği → Reklam kimliği* sorusuna **Hayır** de. Manifestte `AD_ID` izni yok; eski bir beyanda "Evet" varsa düzelt.
 
