@@ -11,7 +11,6 @@ import com.mustafakoceerr.justrelax.feature.timer.TimerRoute
 import com.mustafakoceerr.justrelax.feature.settings.SettingsRoute
 import com.mustafakoceerr.justrelax.feature.settings.consent.ConsentRoute
 import com.mustafakoceerr.justrelax.feature.settings.credits.CreditsRoute
-import com.mustafakoceerr.justrelax.feature.settings.support.SupportRoute
 import com.mustafakoceerr.justrelax.feature.mysounds.MySoundsRoute
 import com.mustafakoceerr.justrelax.feature.mysounds.editor.SoundEditorRoute
 import com.mustafakoceerr.justrelax.feature.freesound.FreesoundEditorRequest
@@ -107,15 +106,11 @@ private fun JustRelaxNavDisplay() {
                 SettingsRoute(
                     onBack = { backStack.goBack() },
                     onOpenCredits = { backStack.navigate(Route.Credits) },
-                    onOpenSupport = { backStack.navigate(Route.Support) },
                     onOpenMySounds = { backStack.navigate(Route.MySounds) },
                 )
             }
             entry<Route.Credits> {
                 CreditsRoute(onBack = { backStack.goBack() })
-            }
-            entry<Route.Support> {
-                SupportRoute(onBack = { backStack.goBack() })
             }
             entry<Route.MySounds> {
                 MySoundsRoute(

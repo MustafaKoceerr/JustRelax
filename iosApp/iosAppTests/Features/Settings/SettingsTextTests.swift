@@ -19,19 +19,9 @@ struct SettingsTextTests {
         #expect(SettingsText.downloadProgress(0.425) == String(localized: .downloadProgress(42)))
     }
 
-    @Test func aFailedTipSaysSo() {
-        #expect(SupportText.message(.purchaseFailed) == String(localized: .supportFailed))
-    }
-
-    @Test(arguments: TipTier.allCases)
-    func everyTipHasANameAndASymbolThatExists(tier: TipTier) {
-        #expect(!String(localized: tier.title).isEmpty)
-        #expect(UIImage(systemName: tier.systemImage) != nil)
-    }
-
     @Test func aCreditNamesTheAuthorAndLicence() {
         let credit = CreditItem(title: "Rain", author: "mmiron", license: .ccBy40, sourceUrl: "")
 
-        #expect(SupportText.credit(credit) == "\(String(localized: .creditsAuthor("mmiron"))) · CC BY 4.0")
+        #expect(CreditsText.credit(credit) == "\(String(localized: .creditsAuthor("mmiron"))) · CC BY 4.0")
     }
 }
