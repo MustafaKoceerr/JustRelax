@@ -24,7 +24,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.LocalContentColor
@@ -44,10 +43,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mustafakoceerr.justrelax.core.media.TrimProblem
-import com.mustafakoceerr.justrelax.core.model.SoundCategory
 import com.mustafakoceerr.justrelax.core.model.SoundIcon
 import com.mustafakoceerr.justrelax.core.model.SoundOrigin
 import com.mustafakoceerr.justrelax.core.model.soundscape.SoundKind
@@ -55,10 +54,9 @@ import com.mustafakoceerr.justrelax.core.ui.components.JustRelaxDetailScaffold
 import com.mustafakoceerr.justrelax.core.ui.R as CoreR
 import com.mustafakoceerr.justrelax.core.ui.icon.imageVector
 import com.mustafakoceerr.justrelax.core.ui.util.UserMessageEffect
-import com.mustafakoceerr.justrelax.core.ui.util.title
 import com.mustafakoceerr.justrelax.feature.mysounds.components.WaveformTrimmer
 import com.mustafakoceerr.justrelax.feature.mysounds.ui.R
-import com.mustafakoceerr.justrelax.feature.mysounds.labelRes
+import com.mustafakoceerr.justrelax.feature.mysounds.choiceRes
 import androidx.annotation.StringRes
 import androidx.compose.ui.res.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -77,6 +75,8 @@ fun SoundEditorRoute(
 
     UserMessageEffect(uiState.userMessage?.text(), viewModel::onMessageShown) { snackbarHostState.showSnackbar(it) }
     LaunchedEffect(uiState.isSaved) { if (uiState.isSaved) onBack() }
+    // The category is not asked here: a sound lands in a default one unless something chose another.
+    LaunchedEffect(viewModel) { viewModel.useDefaultCategory() }
 
     SoundEditorScreen(
         uiState = uiState,
@@ -87,7 +87,6 @@ fun SoundEditorRoute(
         onTogglePreview = viewModel::togglePreview,
         onSelectKind = viewModel::selectKind,
         onNameChange = viewModel::changeName,
-        onSelectCategory = viewModel::selectCategory,
         onSelectIcon = viewModel::selectIcon,
         onSave = viewModel::save,
     )
@@ -104,7 +103,6 @@ fun SoundEditorScreen(
     onTogglePreview: () -> Unit,
     onSelectKind: (SoundKind) -> Unit,
     onNameChange: (String) -> Unit,
-    onSelectCategory: (SoundCategory) -> Unit,
     onSelectIcon: (SoundIcon) -> Unit,
     onSave: () -> Unit,
 ) {
@@ -126,7 +124,7 @@ fun SoundEditorScreen(
                 else -> CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
                     EditorContent(
                         uiState, onMoveStart, onMoveEnd, onTogglePreview, onSelectKind,
-                        onNameChange, onSelectCategory, onSelectIcon, onSave,
+                        onNameChange, onSelectIcon, onSave,
                     )
                 }
             }
@@ -143,7 +141,6 @@ private fun EditorContent(
     onTogglePreview: () -> Unit,
     onSelectKind: (SoundKind) -> Unit,
     onNameChange: (String) -> Unit,
-    onSelectCategory: (SoundCategory) -> Unit,
     onSelectIcon: (SoundIcon) -> Unit,
     onSave: () -> Unit,
 ) {
@@ -157,6 +154,15 @@ private fun EditorContent(
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+        OutlinedTextField(
+            value = uiState.name,
+            onValueChange = onNameChange,
+            label = { Text(stringResource(R.string.mysounds_name)) },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
+            modifier = Modifier.fillMaxWidth(),
+        )
+
         Text(
             stringResource(R.string.mysounds_drag_hint),
             style = MaterialTheme.typography.bodyMedium,
@@ -188,16 +194,6 @@ private fun EditorContent(
 
         KindSelector(uiState.kind, uiState.allowedKinds, onSelectKind)
 
-        OutlinedTextField(
-            value = uiState.name,
-            onValueChange = onNameChange,
-            label = { Text(stringResource(R.string.mysounds_name)) },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
-            modifier = Modifier.fillMaxWidth(),
-        )
-
-        CategoryPicker(selected = uiState.category, onSelect = onSelectCategory)
         IconPicker(selected = uiState.shownIcon, onSelect = onSelectIcon)
 
         Button(onClick = onSave, enabled = uiState.canSave, modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
@@ -214,23 +210,15 @@ private fun EditorContent(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CategoryPicker(selected: SoundCategory?, onSelect: (SoundCategory) -> Unit) {
-    Text(stringResource(R.string.mysounds_category), style = MaterialTheme.typography.titleSmall)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        SoundCategory.entries.forEach { category ->
-            FilterChip(
-                selected = category == selected,
-                onClick = { onSelect(category) },
-                label = { Text(category.title()) },
-            )
-        }
-    }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
 private fun IconPicker(selected: SoundIcon?, onSelect: (SoundIcon) -> Unit) {
-    Text(stringResource(R.string.mysounds_icon), style = MaterialTheme.typography.titleSmall)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.mysounds_icon), style = MaterialTheme.typography.titleSmall)
+        Text(
+            stringResource(R.string.mysounds_optional),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
     FlowRow {
         SoundIcon.entries.forEach { icon ->
             IconToggleButton(checked = icon == selected, onCheckedChange = { onSelect(icon) }) {
@@ -253,7 +241,7 @@ private fun KindSelector(kind: SoundKind, allowed: Set<SoundKind>, onSelect: (So
                     enabled = option in allowed,
                     shape = SegmentedButtonDefaults.itemShape(index, kinds.size),
                     label = {
-                        Text(stringResource(option.labelRes))
+                        Text(stringResource(option.choiceRes), textAlign = TextAlign.Center)
                     },
                 )
             }
@@ -264,6 +252,13 @@ private fun KindSelector(kind: SoundKind, allowed: Set<SoundKind>, onSelect: (So
             else -> R.string.mysounds_kind_event_hint
         }
         Text(stringResource(hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (kind == SoundKind.EVENT) {
+            Text(
+                stringResource(R.string.mysounds_event_frequency_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 

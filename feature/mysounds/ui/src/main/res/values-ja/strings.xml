@@ -16,7 +16,6 @@
     <string name="mysounds_drag_hint">ハンドルをドラッグして残す部分を選びます。</string>
     <string name="mysounds_selection">%1$s – %2$s · %3$s</string>
     <string name="mysounds_name">名前</string>
-    <string name="mysounds_category">カテゴリ</string>
     <string name="mysounds_icon">アイコン</string>
     <string name="mysounds_save">ライブラリに保存</string>
     <string name="mysounds_save_failed">サウンドを保存できませんでした。もう一度お試しください。</string>
@@ -26,4 +25,8 @@
     <string name="mysounds_problem_too_long_for_event">ワンショットは最長10秒です。</string>
     <string name="mysounds_problem_outside_file">選択範囲がファイルの外にあります。</string>
     <string name="mysounds_search_online">Freesound で検索</string>
+    <string name="mysounds_choice_bed">ずっと流す</string>
+    <string name="mysounds_choice_event">ときどき流す</string>
+    <string name="mysounds_optional">任意</string>
+    <string name="mysounds_event_frequency_hint">再生中は、カードで頻度（まれ・普通・よく）を選べます。</string>
 </resources>

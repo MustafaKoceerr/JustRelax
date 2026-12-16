@@ -6,9 +6,13 @@
     <string name="library_empty_message">Ses kütüphanesini indirmek için internete bağlan.</string>
     <string name="action_retry">Tekrar dene</string>
     <string name="action_my_sounds">Seslerim</string>
-    <string name="greeting_morning">Günaydın</string>
-    <string name="greeting_afternoon">Tünaydın</string>
-    <string name="greeting_evening">İyi akşamlar</string>
-    <string name="greeting_night">Sakin bir gece</string>
     <string name="library_hint">Çalmak için bir sese dokun. Sesini ayarlamak için üzerinde kaydır.</string>
+    <string name="library_title">Sesler</string>
+    <string name="library_add_sound">Ses ekle</string>
+    <string name="library_add_title">Ses ekle</string>
+    <string name="library_add_file">Dosyadan seç</string>
+    <string name="library_add_file_description">Telefonundaki bir ses dosyası</string>
+    <string name="library_add_freesound">Freesound\'da ara</string>
+    <string name="library_add_freesound_description">Başkalarının paylaştığı ücretsiz sesler</string>
+    <string name="library_add_mine_description">Eklediğin sesleri gör ya da sil</string>
 </resources>

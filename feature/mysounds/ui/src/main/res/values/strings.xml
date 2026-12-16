@@ -16,7 +16,6 @@
     <string name="mysounds_drag_hint">Drag the handles to choose the part to keep.</string>
     <string name="mysounds_selection">%1$s – %2$s · %3$s</string>
     <string name="mysounds_name">Name</string>
-    <string name="mysounds_category">Category</string>
     <string name="mysounds_icon">Icon</string>
     <string name="mysounds_save">Save to library</string>
     <string name="mysounds_save_failed">The sound could not be saved. Try again.</string>
@@ -26,4 +25,8 @@
     <string name="mysounds_problem_too_long_for_event">A one-shot can be up to 10 seconds.</string>
     <string name="mysounds_problem_outside_file">The selection is outside the file.</string>
     <string name="mysounds_search_online">Search Freesound</string>
+    <string name="mysounds_choice_bed">Plays continuously</string>
+    <string name="mysounds_choice_event">Plays now and then</string>
+    <string name="mysounds_optional">Optional</string>
+    <string name="mysounds_event_frequency_hint">While it plays, set how often from its card: rare, normal or often.</string>
 </resources>

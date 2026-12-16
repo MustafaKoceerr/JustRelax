@@ -13,7 +13,6 @@
     <string name="freesound_failed">Die Suche hat nicht funktioniert. Versuche es erneut.</string>
     <string name="freesound_unverified">Diese Kopie der App konnte nicht überprüft werden. Installiere Just Relax aus dem offiziellen Store, um auf Freesound zu suchen.</string>
     <string name="freesound_download_failed">Der Sound konnte nicht heruntergeladen werden. Versuche es erneut.</string>
-    <string name="freesound_discover_title">Sounds entdecken</string>
     <string name="freesound_try">Probier zum Beispiel</string>
     <string name="freesound_suggestion_rain">Regen</string>
     <string name="freesound_suggestion_thunder">Gewitter</string>

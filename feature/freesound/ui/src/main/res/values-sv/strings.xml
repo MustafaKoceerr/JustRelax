@@ -13,7 +13,6 @@
     <string name="freesound_failed">Sökningen misslyckades. Försök igen.</string>
     <string name="freesound_unverified">Den här kopian av appen kunde inte verifieras. Installera Just Relax från den officiella appbutiken för att söka på Freesound.</string>
     <string name="freesound_download_failed">Ljudet kunde inte laddas ned. Försök igen.</string>
-    <string name="freesound_discover_title">Upptäck ljud</string>
     <string name="freesound_try">Prova till exempel</string>
     <string name="freesound_suggestion_rain">Regn</string>
     <string name="freesound_suggestion_thunder">Åska</string>

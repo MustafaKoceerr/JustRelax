@@ -16,7 +16,6 @@
     <string name="mysounds_drag_hint">Sleep de grepen om het stuk te kiezen dat je wilt bewaren.</string>
     <string name="mysounds_selection">%1$s – %2$s · %3$s</string>
     <string name="mysounds_name">Naam</string>
-    <string name="mysounds_category">Categorie</string>
     <string name="mysounds_icon">Pictogram</string>
     <string name="mysounds_save">Opslaan in bibliotheek</string>
     <string name="mysounds_save_failed">Het geluid kon niet worden opgeslagen. Probeer het opnieuw.</string>
@@ -26,4 +25,8 @@
     <string name="mysounds_problem_too_long_for_event">Een eenmalig geluid mag maximaal 10 seconden duren.</string>
     <string name="mysounds_problem_outside_file">De selectie ligt buiten het bestand.</string>
     <string name="mysounds_search_online">Zoeken op Freesound</string>
+    <string name="mysounds_choice_bed">Speelt continu</string>
+    <string name="mysounds_choice_event">Speelt af en toe</string>
+    <string name="mysounds_optional">Optioneel</string>
+    <string name="mysounds_event_frequency_hint">Terwijl hij speelt, stel je op zijn kaart in hoe vaak: zelden, normaal of vaak.</string>
 </resources>

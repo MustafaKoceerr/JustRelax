@@ -15,13 +15,10 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -71,40 +68,34 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mustafakoceerr.justrelax.core.model.FreesoundSound
 import com.mustafakoceerr.justrelax.core.ui.components.JustRelaxDetailScaffold
-import com.mustafakoceerr.justrelax.core.ui.components.JustRelaxTabScaffold
-import com.mustafakoceerr.justrelax.core.ui.controller.GlobalSnackbarController
 import com.mustafakoceerr.justrelax.core.presentation.util.label
 import com.mustafakoceerr.justrelax.core.ui.util.UserMessageEffect
 import com.mustafakoceerr.justrelax.feature.freesound.ui.R
 import androidx.annotation.StringRes
 import androidx.compose.ui.res.stringResource
-import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
- * Freesound search. It is the Discover tab ([onBack] null, no back button, messages in the shell's
- * snackbar) and is also opened from My sounds, with a back button.
+ * Freesound search, a screen opened from "Add sound" and from My sounds, with a back button.
+ * [onBack] has a default only so the old Discover tab keeps compiling until it is removed.
  */
 @Composable
 fun FreesoundRoute(
     onOpenEditor: (FreesoundEditorRequest) -> Unit,
-    onBack: (() -> Unit)? = null,
+    onBack: () -> Unit = {},
     viewModel: FreesoundViewModel = koinViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
-    val shellSnackbar = koinInject<GlobalSnackbarController>()
 
-    UserMessageEffect(uiState.userMessage?.text(), viewModel::onMessageShown) {
-        if (onBack == null) shellSnackbar.showSnackbar(it) else snackbarHostState.showSnackbar(it)
-    }
+    UserMessageEffect(uiState.userMessage?.text(), viewModel::onMessageShown) { snackbarHostState.showSnackbar(it) }
     LaunchedEffect(uiState.editorToOpen) {
         uiState.editorToOpen?.let {
             viewModel.onEditorOpened()
             onOpenEditor(it)
         }
     }
-    // The tab's ViewModel outlives the tab; a preview must not keep playing over another tab.
+    // The ViewModel can outlive the screen; a preview must not keep playing after leaving it.
     DisposableEffect(viewModel) { onDispose { viewModel.stopPreview() } }
 
     FreesoundScreen(
@@ -124,7 +115,7 @@ fun FreesoundRoute(
 fun FreesoundScreen(
     uiState: FreesoundUiState,
     snackbarHostState: SnackbarHostState,
-    onBack: (() -> Unit)?,
+    onBack: () -> Unit,
     onQueryChange: (String) -> Unit,
     onSearch: () -> Unit,
     onSearchFor: (query: String) -> Unit,
@@ -132,7 +123,13 @@ fun FreesoundScreen(
     onTogglePreview: (FreesoundSound) -> Unit,
     onAdd: (FreesoundSound) -> Unit,
 ) {
-    val content = @Composable { innerPadding: PaddingValues ->
+    JustRelaxDetailScaffold(
+        title = stringResource(R.string.freesound_title),
+        onBack = onBack,
+        snackbarHostState = snackbarHostState,
+        // Clear of the navigation bar, cutouts and the keyboard.
+        contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+    ) { innerPadding ->
         FreesoundContent(
             uiState = uiState,
             onQueryChange = onQueryChange,
@@ -142,23 +139,6 @@ fun FreesoundScreen(
             onTogglePreview = onTogglePreview,
             onAdd = onAdd,
             modifier = Modifier.padding(innerPadding),
-        )
-    }
-    if (onBack == null) {
-        JustRelaxTabScaffold(
-            title = stringResource(R.string.freesound_discover_title),
-            // The shell handles the bars; the keyboard is left to this tab, so the results stay above it.
-            contentWindowInsets = WindowInsets.statusBars.union(WindowInsets.ime),
-            content = content,
-        )
-    } else {
-        JustRelaxDetailScaffold(
-            title = stringResource(R.string.freesound_title),
-            onBack = onBack,
-            snackbarHostState = snackbarHostState,
-            // Clear of the navigation bar, cutouts and the keyboard.
-            contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
-            content = content,
         )
     }
 }
