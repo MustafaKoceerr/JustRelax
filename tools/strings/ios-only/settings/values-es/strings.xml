@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_all_completed_title">Biblioteca completada</string>
+    <string name="download_all_subtitle_recommended">Recomendado para una experiencia sin interrupciones.</string>
+    <string name="download_all_title">Descargar todos los sonidos</string>
+    <string name="download_progress">Descargando… %1$d%%</string>
+    <string name="section_sounds">Sonidos</string>
+    <string name="settings_my_sounds_title">Mis sonidos</string>
+    <string name="settings_my_sounds_subtitle">Tus archivos y hallazgos de Freesound</string>
+</resources>

@@ -2,6 +2,8 @@ package com.mustafakoceerr.justrelax.feature.mysounds.editor
 
 import com.mustafakoceerr.justrelax.core.presentation.util.formatClipTime
 import com.mustafakoceerr.justrelax.core.ui.extensions.readableWidth
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,6 +12,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -38,9 +41,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
@@ -144,59 +151,59 @@ private fun EditorContent(
     onSelectIcon: (SoundIcon) -> Unit,
     onSave: () -> Unit,
 ) {
-    Column(
-        modifier = Modifier
-            .readableWidth()
-            .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
-            .imePadding()
-            .navigationBarsPadding()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        OutlinedTextField(
-            value = uiState.name,
-            onValueChange = onNameChange,
-            label = { Text(stringResource(R.string.mysounds_name)) },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
-            modifier = Modifier.fillMaxWidth(),
-        )
-
-        Text(
-            stringResource(R.string.mysounds_drag_hint),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        WaveformTrimmer(uiState.peaks, uiState.sourceMs, uiState.range, onMoveStart, onMoveEnd)
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                stringResource(
-                    R.string.mysounds_selection,
-                    formatClipTime(uiState.range.startMs),
-                    formatClipTime(uiState.range.endMs),
-                    formatClipTime(uiState.range.lengthMs),
-                ),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.weight(1f),
+    // Save stays below the scrolling part, so it is in reach on a phone without scrolling.
+    Column(modifier = Modifier.readableWidth().fillMaxSize().imePadding().navigationBarsPadding()) {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            OutlinedTextField(
+                value = uiState.name,
+                onValueChange = onNameChange,
+                label = { Text(stringResource(R.string.mysounds_name)) },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
+                modifier = Modifier.fillMaxWidth(),
             )
-            FilledTonalButton(onClick = onTogglePreview) {
-                Icon(if (uiState.isPreviewing) Icons.Rounded.Stop else Icons.Rounded.PlayArrow, contentDescription = null)
+
+            Text(
+                stringResource(R.string.mysounds_drag_hint),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            WaveformTrimmer(uiState.peaks, uiState.sourceMs, uiState.range, onMoveStart, onMoveEnd)
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    stringResource(if (uiState.isPreviewing) CoreR.string.action_stop else CoreR.string.action_listen),
-                    modifier = Modifier.padding(start = 8.dp),
+                    stringResource(
+                        R.string.mysounds_selection,
+                        formatClipTime(uiState.range.startMs),
+                        formatClipTime(uiState.range.endMs),
+                        formatClipTime(uiState.range.lengthMs),
+                    ),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
                 )
+                FilledTonalButton(onClick = onTogglePreview) {
+                    Icon(if (uiState.isPreviewing) Icons.Rounded.Stop else Icons.Rounded.PlayArrow, contentDescription = null)
+                    Text(
+                        stringResource(if (uiState.isPreviewing) CoreR.string.action_stop else CoreR.string.action_listen),
+                        modifier = Modifier.padding(start = 8.dp),
+                    )
+                }
             }
+            uiState.trimProblem?.let {
+                Text(stringResource(it.messageRes), color = MaterialTheme.colorScheme.error)
+            }
+
+            KindSelector(uiState.kind, uiState.allowedKinds, onSelectKind)
+
+            IconPicker(selected = uiState.shownIcon, onSelect = onSelectIcon)
         }
-        uiState.trimProblem?.let {
-            Text(stringResource(it.messageRes), color = MaterialTheme.colorScheme.error)
-        }
-
-        KindSelector(uiState.kind, uiState.allowedKinds, onSelectKind)
-
-        IconPicker(selected = uiState.shownIcon, onSelect = onSelectIcon)
-
-        Button(onClick = onSave, enabled = uiState.canSave, modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+        Button(onClick = onSave, enabled = uiState.canSave, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
             if (uiState.isSaving) {
                 CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
             } else {
@@ -208,21 +215,38 @@ private fun EditorContent(
 
 // The pickers below are their own composables so they skip while the trim handles are dragged.
 
+/** Closed, it shows the chosen icon and "Change"; open, the whole grid, which closes on a choice. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun IconPicker(selected: SoundIcon?, onSelect: (SoundIcon) -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.mysounds_icon), style = MaterialTheme.typography.titleSmall)
-        Text(
-            stringResource(R.string.mysounds_optional),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-    FlowRow {
-        SoundIcon.entries.forEach { icon ->
-            IconToggleButton(checked = icon == selected, onCheckedChange = { onSelect(icon) }) {
-                Icon(icon.imageVector, contentDescription = icon.name.lowercase())
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    Column {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) { expanded = !expanded },
+        ) {
+            Text(stringResource(R.string.mysounds_icon), style = MaterialTheme.typography.titleSmall)
+            Text(
+                stringResource(R.string.mysounds_optional),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f),
+            )
+            if (selected != null) Icon(selected.imageVector, contentDescription = selected.name.lowercase())
+            Text(
+                stringResource(R.string.mysounds_icon_change),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        AnimatedVisibility(visible = expanded) {
+            FlowRow {
+                SoundIcon.entries.forEach { icon ->
+                    IconToggleButton(checked = icon == selected, onCheckedChange = { onSelect(icon); expanded = false }) {
+                        Icon(icon.imageVector, contentDescription = icon.name.lowercase())
+                    }
+                }
             }
         }
     }

@@ -37,10 +37,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.Fireplace
 import androidx.compose.material.icons.rounded.Forest
-import androidx.compose.material.icons.rounded.LocalCafe
-import androidx.compose.material.icons.rounded.SelfImprovement
+import androidx.compose.material.icons.rounded.LocalLibrary
+import androidx.compose.material.icons.rounded.WbTwilight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -64,7 +64,6 @@ import com.mustafakoceerr.justrelax.core.ui.util.WindowWidthSize
 import com.mustafakoceerr.justrelax.core.ui.util.rememberIsCompactHeight
 import com.mustafakoceerr.justrelax.core.ui.util.rememberWindowSizeClass
 import com.mustafakoceerr.justrelax.feature.ai.components.AiComposer
-import com.mustafakoceerr.justrelax.feature.ai.components.AiDataNoticeDialog
 import com.mustafakoceerr.justrelax.feature.ai.components.AiMixHeader
 import com.mustafakoceerr.justrelax.feature.ai.components.AiOrb
 import com.mustafakoceerr.justrelax.feature.ai.components.AiSuggestion
@@ -82,21 +81,14 @@ fun AiRoute(onSaveScene: (suggestedName: String) -> Unit, viewModel: AiViewModel
 
     UserMessageEffect(uiState.userMessage?.text(), viewModel::onMessageShown) { snackbarController.showSnackbar(it) }
 
-    if (uiState.showAiDataNotice) {
-        AiDataNoticeDialog(
-            onAccept = viewModel::acceptAiDataNotice,
-            onDismiss = viewModel::dismissAiDataNotice,
-            onOpenPrivacyPolicy = viewModel::openPrivacyPolicy,
-        )
-    }
-
     AiScreen(
         uiState = uiState,
         volumeOf = volumeOf,
         onPromptChange = viewModel::updatePrompt,
-        onGenerateMix = viewModel::generateMix,
-        onSuggestionClick = viewModel::sendSuggestion,
-        onRegenerate = viewModel::regenerate,
+        onGenerateMix = viewModel::submitPrompt,
+        onSuggestionClick = viewModel::submitSuggestion,
+        onRegenerate = viewModel::submitAgain,
+        onOpenPrivacyPolicy = viewModel::openPrivacyPolicy,
         onClearMix = viewModel::clearMix,
         onSoundClick = viewModel::toggleSound,
         onVolumeChange = viewModel::changeVolume,
@@ -118,6 +110,7 @@ fun AiScreen(
     onGenerateMix: () -> Unit,
     onSuggestionClick: (String) -> Unit,
     onRegenerate: () -> Unit,
+    onOpenPrivacyPolicy: () -> Unit,
     onClearMix: () -> Unit,
     onSoundClick: (soundId: String) -> Unit,
     onVolumeChange: (soundId: String, volume: Float) -> Unit,
@@ -148,6 +141,7 @@ fun AiScreen(
                 isThinking = uiState.isLoading,
                 onPromptChange = onPromptChange,
                 onSend = onGenerateMix,
+                onOpenPrivacyPolicy = onOpenPrivacyPolicy,
                 modifier = modifier,
             )
         }
@@ -246,7 +240,7 @@ private fun AiIdleContent(
                                 )
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text(
-                                    text = stringResource(R.string.ai_greeting_body),
+                                    text = stringResource(R.string.ai_scene_greeting_body),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     textAlign = TextAlign.Center,
@@ -306,15 +300,15 @@ private fun AiLayerGrid(
 @Composable
 private fun rememberSuggestions(): List<AiSuggestion> {
     val rainforest = stringResource(R.string.ai_suggestion_rainforest)
-    val deepSleep = stringResource(R.string.ai_suggestion_deep_sleep)
-    val cafe = stringResource(R.string.ai_suggestion_cafe)
-    val meditation = stringResource(R.string.ai_suggestion_meditation)
-    return remember(rainforest, deepSleep, cafe, meditation) {
+    val fireplace = stringResource(R.string.ai_suggestion_fireplace)
+    val library = stringResource(R.string.ai_suggestion_library)
+    val lake = stringResource(R.string.ai_suggestion_lake)
+    return remember(rainforest, fireplace, library, lake) {
         listOf(
             AiSuggestion(rainforest, Icons.Rounded.Forest),
-            AiSuggestion(deepSleep, Icons.Rounded.Bedtime),
-            AiSuggestion(cafe, Icons.Rounded.LocalCafe),
-            AiSuggestion(meditation, Icons.Rounded.SelfImprovement),
+            AiSuggestion(fireplace, Icons.Rounded.Fireplace),
+            AiSuggestion(library, Icons.Rounded.LocalLibrary),
+            AiSuggestion(lake, Icons.Rounded.WbTwilight),
         )
     }
 }

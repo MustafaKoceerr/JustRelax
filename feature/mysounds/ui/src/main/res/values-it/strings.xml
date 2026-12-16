@@ -29,4 +29,5 @@
     <string name="mysounds_choice_event">Suona ogni tanto</string>
     <string name="mysounds_optional">Facoltativo</string>
     <string name="mysounds_event_frequency_hint">Mentre suona, imposta sulla sua scheda ogni quanto: raro, normale o spesso.</string>
+    <string name="mysounds_icon_change">Cambia</string>
 </resources>

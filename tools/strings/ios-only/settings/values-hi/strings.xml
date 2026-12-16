@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_all_completed_title">लाइब्रेरी पूरी हो गई</string>
+    <string name="download_all_subtitle_recommended">बिना रुकावट अनुभव के लिए अनुशंसित।</string>
+    <string name="download_all_title">सभी ध्वनियाँ डाउनलोड करें</string>
+    <string name="download_progress">डाउनलोड हो रहा है… %1$d%%</string>
+    <string name="section_sounds">आवाज़ें</string>
+    <string name="settings_my_sounds_title">मेरी आवाज़ें</string>
+    <string name="settings_my_sounds_subtitle">आपकी फ़ाइलें और Freesound से मिली आवाज़ें</string>
+</resources>

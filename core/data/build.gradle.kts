@@ -40,3 +40,11 @@ kotlin {
         }
     }
 }
+
+// PipelineCatalogContractTest reads the APK's sound pack; without this input a new pack would not
+// rerun it (the task would stay UP-TO-DATE or come from the build cache).
+tasks.matching { it.name == "testAndroidHostTest" }.configureEach {
+    inputs.dir(rootProject.layout.projectDirectory.dir("androidApp/src/main/assets/sounds"))
+        .withPropertyName("bundledSoundPack")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+}

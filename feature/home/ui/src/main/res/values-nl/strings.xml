@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting_morning">Goedemorgen</string>
+    <string name="home_greeting_afternoon">Goedemiddag</string>
+    <string name="home_greeting_evening">Goedenavond</string>
+    <string name="home_greeting_night">Een rustige nacht</string>
+    <string name="home_action_settings">Instellingen</string>
+    <string name="home_section_yours">Jouw scènes</string>
+    <string name="home_mood_sleep">Slapen</string>
+    <string name="home_mood_focus">Focus</string>
+    <string name="home_mood_unwind">Ontspannen</string>
+    <string name="home_state_playing">Speelt af</string>
+    <string name="home_state_paused">Gepauzeerd</string>
+    <string name="home_state_preparing">Wordt voorbereid…</string>
+    <string name="home_action_play">Afspelen</string>
+    <string name="home_action_pause">Pauzeren</string>
+    <string name="home_action_resume">Hervatten</string>
+    <string name="home_play_failed">Deze scène kon niet starten. Probeer het opnieuw.</string>
+    <string name="home_scene_deleted">‘%1$s’ verwijderd</string>
+    <string name="home_action_undo">Ongedaan maken</string>
+    <string name="home_more_options">Meer opties voor %1$s</string>
+    <string name="home_action_delete">Verwijderen</string>
+</resources>

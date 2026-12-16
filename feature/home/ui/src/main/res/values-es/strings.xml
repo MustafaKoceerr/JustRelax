@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting_morning">Buenos días</string>
+    <string name="home_greeting_afternoon">Buenas tardes</string>
+    <string name="home_greeting_evening">Buenas noches</string>
+    <string name="home_greeting_night">Una noche tranquila</string>
+    <string name="home_action_settings">Ajustes</string>
+    <string name="home_section_yours">Tus escenas</string>
+    <string name="home_mood_sleep">Dormir</string>
+    <string name="home_mood_focus">Concentración</string>
+    <string name="home_mood_unwind">Relajarse</string>
+    <string name="home_state_playing">Reproduciendo</string>
+    <string name="home_state_paused">En pausa</string>
+    <string name="home_state_preparing">Preparando…</string>
+    <string name="home_action_play">Reproducir</string>
+    <string name="home_action_pause">Pausar</string>
+    <string name="home_action_resume">Reanudar</string>
+    <string name="home_play_failed">No se pudo iniciar esta escena. Inténtalo de nuevo.</string>
+    <string name="home_scene_deleted">«%1$s» eliminada</string>
+    <string name="home_action_undo">Deshacer</string>
+    <string name="home_more_options">Más opciones para %1$s</string>
+    <string name="home_action_delete">Eliminar</string>
+</resources>

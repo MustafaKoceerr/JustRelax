@@ -1,11 +1,5 @@
 package com.mustafakoceerr.justrelax.feature.settings.components
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.Crossfade
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,14 +15,11 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Insights
 import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Mail
 import androidx.compose.material.icons.rounded.Palette
@@ -36,7 +27,6 @@ import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material.icons.rounded.SettingsBrightness
 import androidx.compose.material.icons.rounded.StarRate
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -47,7 +37,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.mustafakoceerr.justrelax.core.model.AppTheme
@@ -60,16 +49,14 @@ import androidx.annotation.StringRes
 import androidx.compose.ui.res.stringResource
 
 /**
- * The settings as an app card and four groups: appearance, sounds, privacy and support. On
+ * The settings as an app card and four groups: appearance, data, support and legal. On
  * expanded windows the groups split into two columns; otherwise they stack at a readable width.
  */
 @Composable
 fun SettingsContent(
     uiState: SettingsUiState,
     onThemeChange: (AppTheme) -> Unit,
-    onDownloadLibrary: () -> Unit,
     onOpenLanguageSelection: () -> Unit,
-    onOpenMySounds: () -> Unit,
     onRateApp: () -> Unit,
     onSendFeedback: () -> Unit,
     onOpenPrivacyPolicy: () -> Unit,
@@ -95,19 +82,6 @@ fun SettingsContent(
             }
         }
     }
-    val sounds = @Composable {
-        SettingsGroup(title = stringResource(R.string.section_sounds)) {
-            row { DownloadAllRow(uiState = uiState, onDownload = onDownloadLibrary) }
-            row {
-                SettingsRow(
-                    icon = Icons.Rounded.LibraryMusic,
-                    title = stringResource(R.string.settings_my_sounds_title),
-                    subtitle = stringResource(R.string.settings_my_sounds_subtitle),
-                    onClick = onOpenMySounds,
-                )
-            }
-        }
-    }
     val privacy = @Composable {
         SettingsGroup(title = stringResource(R.string.section_privacy)) {
             row {
@@ -119,6 +93,10 @@ fun SettingsContent(
                     trailing = { Switch(checked = uiState.isUsageDataEnabled, onCheckedChange = onUsageDataChange) },
                 )
             }
+        }
+    }
+    val legal = @Composable {
+        SettingsGroup(title = stringResource(R.string.section_legal)) {
             row { SettingsRow(icon = Icons.Rounded.PrivacyTip, title = stringResource(R.string.privacy_policy_title), onClick = onOpenPrivacyPolicy) }
             row { SettingsRow(icon = Icons.Rounded.Description, title = stringResource(R.string.terms_conditions_title), onClick = onOpenTermsAndConditions) }
         }
@@ -165,18 +143,18 @@ fun SettingsContent(
                 Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(24.dp)) {
                         appearance()
-                        sounds()
+                        privacy()
                     }
                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(24.dp)) {
-                        privacy()
                         support()
+                        legal()
                     }
                 }
             } else {
                 appearance()
-                sounds()
                 privacy()
                 support()
+                legal()
             }
             Spacer(modifier = Modifier.height(24.dp))
         }
@@ -220,40 +198,6 @@ private fun ThemeChoice(current: AppTheme, onSelect: (AppTheme) -> Unit) {
                 icon = { Icon(theme.icon, contentDescription = null, modifier = Modifier.size(18.dp)) },
                 label = { Text(stringResource(theme.label), maxLines = 1) },
             )
-        }
-    }
-}
-
-/** Downloads every sound: a tap starts it, the row shows its progress while it runs and a check when done. */
-@Composable
-private fun DownloadAllRow(uiState: SettingsUiState, onDownload: () -> Unit) {
-    val isDone = uiState.isLibraryComplete
-    val isRunning = uiState.isDownloadingLibrary
-    SettingsRow(
-        icon = if (isDone) Icons.Rounded.CheckCircle else Icons.Rounded.CloudDownload,
-        title = stringResource(if (isDone) R.string.download_all_completed_title else R.string.download_all_title),
-        subtitle = if (isDone) null else stringResource(R.string.download_all_subtitle_recommended),
-        onClick = if (isDone || isRunning) null else onDownload,
-        trailing = {
-            Crossfade(targetState = isDone, label = "DownloadTrailing") { done ->
-                if (done) Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-            }
-        },
-    ) {
-        AnimatedVisibility(visible = isRunning, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
-            Column(modifier = Modifier.padding(top = 12.dp)) {
-                LinearProgressIndicator(
-                    progress = { uiState.downloadProgress },
-                    strokeCap = StrokeCap.Round,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                Text(
-                    text = stringResource(R.string.download_progress, (uiState.downloadProgress * 100).toInt()),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.align(Alignment.End).padding(top = 4.dp),
-                )
-            }
         }
     }
 }
