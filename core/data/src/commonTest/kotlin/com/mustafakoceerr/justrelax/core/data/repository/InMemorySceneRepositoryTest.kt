@@ -133,4 +133,26 @@ class InMemorySceneRepositoryTest {
 
         assertEquals(Scene.EMPTY, repository.scene.value)
     }
+
+    @Test
+    fun restore_setsUpTheKeptScene_leavingOutSoundsThatAreNotDownloaded() = runTest {
+        val applied = repository.restore(
+            Scene(listOf(Layer.Bed("s1", 0.3f), Layer.Bed("cloud", 0.5f), Layer.Event("owl", 0.6f, EventFrequency.OFTEN))),
+            repository.userEdits,
+        )
+
+        assertTrue(applied)
+        assertEquals(listOf(Layer.Bed("s1", 0.3f), Layer.Event("owl", 0.6f, EventFrequency.OFTEN)), repository.scene.value.layers)
+    }
+
+    @Test
+    fun restore_givesWayToAnythingTheUserDidSince() = runTest {
+        val seen = repository.userEdits
+        repository.toggle("s2")
+
+        val applied = repository.restore(Scene(listOf(Layer.Bed("s1", 0.3f))), seen)
+
+        assertEquals(false, applied)
+        assertEquals(listOf("s2"), ids())
+    }
 }
