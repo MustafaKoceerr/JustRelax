@@ -7,4 +7,5 @@
     <string name="section_sounds">Sesler</string>
     <string name="settings_my_sounds_title">Seslerim</string>
     <string name="settings_my_sounds_subtitle">Kendi dosyaların ve Freesound’dan buldukların</string>
+    <string name="consent_later_hint">Bunu istediğin zaman Ayarlar\'dan değiştirebilirsin.</string>
 </resources>

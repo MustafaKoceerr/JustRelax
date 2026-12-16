@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="saved_empty_description">Gefällt dir eine Szene? Speichere sie, während sie läuft – hier wartet sie dann auf dich.</string>
+    <string name="saved_empty_title">Noch keine Einträge</string>
+    <string name="saved_mix_metadata">%1$d Sounds • %2$s</string>
+    <string name="saved_screen_title">Gespeicherte Mixe</string>
+    <string name="action_create_new_mix">Neuen Mix erstellen</string>
+    <string name="action_undo">Rückgängig</string>
+    <string name="msg_mix_deleted">Mix gelöscht</string>
+    <string name="err_play_mix_failed">Mix konnte nicht abgespielt werden</string>
+    <string name="saved_detail_placeholder">Wähle einen gespeicherten Mix, um seine Klänge zu sehen.</string>
+</resources>

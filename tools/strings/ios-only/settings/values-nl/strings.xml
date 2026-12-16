@@ -7,4 +7,5 @@
     <string name="section_sounds">Geluiden</string>
     <string name="settings_my_sounds_title">Mijn geluiden</string>
     <string name="settings_my_sounds_subtitle">Je eigen bestanden en vondsten van Freesound</string>
+    <string name="consent_later_hint">Je kunt dit altijd wijzigen in Instellingen.</string>
 </resources>

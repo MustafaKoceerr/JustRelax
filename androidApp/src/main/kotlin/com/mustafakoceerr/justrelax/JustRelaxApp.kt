@@ -7,9 +7,7 @@ import androidx.compose.runtime.getValue
 import com.mustafakoceerr.justrelax.core.model.AppTheme
 import com.mustafakoceerr.justrelax.core.ui.theme.JustRelaxTheme
 import com.mustafakoceerr.justrelax.feature.splash.SplashRoute
-import com.mustafakoceerr.justrelax.feature.timer.TimerRoute
 import com.mustafakoceerr.justrelax.feature.settings.SettingsRoute
-import com.mustafakoceerr.justrelax.feature.settings.consent.ConsentRoute
 import com.mustafakoceerr.justrelax.feature.settings.credits.CreditsRoute
 import com.mustafakoceerr.justrelax.feature.mysounds.MySoundsRoute
 import com.mustafakoceerr.justrelax.feature.mysounds.editor.SoundEditorRoute
@@ -83,30 +81,20 @@ private fun JustRelaxNavDisplay() {
         },
         entryProvider = entryProvider {
             entry<Route.Splash> {
-                SplashRoute(
-                    onNavigateToMain = { backStack.resetTo(Route.Main) },
-                    onNavigateToConsent = { backStack.resetTo(Route.Consent) },
-                )
-            }
-            entry<Route.Consent> {
-                ConsentRoute(onDone = { backStack.resetTo(Route.Main) })
+                SplashRoute(onNavigateToMain = { backStack.resetTo(Route.Main) })
             }
             entry<Route.Main> {
                 MainRoute(
                     onOpenSettings = { backStack.navigate(Route.Settings) },
                     onOpenMySounds = { backStack.navigate(Route.MySounds) },
-                    onOpenTimer = { backStack.navigate(Route.Timer) },
-                    onOpenSoundEditor = { backStack.navigate(it.toEditorRoute()) },
+                    onOpenFreesound = { backStack.navigate(Route.Freesound) },
+                    onOpenSoundEditor = { backStack.navigate(Route.SoundEditor(it.path, it.displayName)) },
                 )
-            }
-            entry<Route.Timer> {
-                TimerRoute(onBack = { backStack.goBack() })
             }
             entry<Route.Settings> {
                 SettingsRoute(
                     onBack = { backStack.goBack() },
                     onOpenCredits = { backStack.navigate(Route.Credits) },
-                    onOpenMySounds = { backStack.navigate(Route.MySounds) },
                 )
             }
             entry<Route.Credits> {

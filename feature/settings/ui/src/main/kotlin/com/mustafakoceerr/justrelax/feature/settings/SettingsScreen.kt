@@ -25,8 +25,6 @@ import androidx.compose.ui.res.stringResource
 fun SettingsRoute(
     onBack: () -> Unit,
     onOpenCredits: () -> Unit,
-    // Unused since the Settings screen dropped "My sounds"; the app shell still passes it.
-    onOpenMySounds: () -> Unit = {},
     viewModel: SettingsViewModel = koinViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()

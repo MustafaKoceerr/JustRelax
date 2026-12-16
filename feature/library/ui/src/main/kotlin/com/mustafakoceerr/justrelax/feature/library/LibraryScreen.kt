@@ -40,8 +40,8 @@ import com.mustafakoceerr.justrelax.feature.mysounds.ui.R as MySoundsR
 fun LibraryRoute(
     onOpenSettings: () -> Unit,
     onOpenMySounds: () -> Unit,
-    onOpenFreesound: () -> Unit = {},
-    onOpenEditor: (ImportedAudio) -> Unit = {},
+    onOpenFreesound: () -> Unit,
+    onOpenEditor: (ImportedAudio) -> Unit,
     viewModel: LibraryViewModel = koinViewModel(),
     mySoundsViewModel: MySoundsViewModel = koinViewModel(),
 ) {

@@ -10,8 +10,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Frame times on the Home tab. Needs the built-in pack downloaded (one normal launch with internet
- * is enough), so the first card plays when tapped.
+ * Frame times on the Sounds tab. The sounds come with the app, so the first card plays when tapped.
  */
 @RunWith(AndroidJUnit4::class)
 class LibraryBenchmark {
@@ -20,15 +19,18 @@ class LibraryBenchmark {
     val rule = MacrobenchmarkRule()
 
     @Test
-    fun switchCategories() = rule.measureRepeated(
+    fun scrollSounds() = rule.measureRepeated(
         packageName = PACKAGE_NAME,
         metrics = listOf(FrameTimingMetric()),
         compilationMode = CompilationMode.Partial(),
         startupMode = StartupMode.WARM,
         iterations = 5,
-        setupBlock = { startApp() },
+        setupBlock = {
+            startApp()
+            openTab("library")
+        },
     ) {
-        switchCategories()
+        scrollSounds()
     }
 
     /** Every drag step changes the scene; this shows how much of the screen redraws for it. */
@@ -41,6 +43,7 @@ class LibraryBenchmark {
         iterations = 5,
         setupBlock = {
             startApp()
+            openTab("library")
             waitFor(Tags.SOUND_CARD).click()
         },
     ) {
