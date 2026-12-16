@@ -1,8 +1,6 @@
 package com.mustafakoceerr.justrelax.di
 
 import com.mustafakoceerr.justrelax.core.common.AppInfo
-import com.mustafakoceerr.justrelax.core.data.repository.PreviewTipRepository
-import com.mustafakoceerr.justrelax.core.data.repository.TipRepository
 import com.mustafakoceerr.justrelax.core.media.ScenePauser
 import com.mustafakoceerr.justrelax.core.network.api.IntegrityTokenProvider
 import com.mustafakoceerr.justrelax.core.playback.PlaybackController
@@ -25,7 +23,5 @@ val iosPlatformModule: Module = module {
     if (isDebugBuild) {
         // The local API proxy runs with INTEGRITY_REQUIRED=false, and the simulator has no App Attest.
         single<IntegrityTokenProvider> { IntegrityTokenProvider { "debug" } }
-        // Sample tip prices until the store products exist, as on Android.
-        single<TipRepository> { PreviewTipRepository() }
     }
 }

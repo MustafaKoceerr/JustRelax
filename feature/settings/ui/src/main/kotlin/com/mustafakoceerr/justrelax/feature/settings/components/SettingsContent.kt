@@ -30,7 +30,6 @@ import androidx.compose.material.icons.rounded.Insights
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.LightMode
-import androidx.compose.material.icons.rounded.LocalCafe
 import androidx.compose.material.icons.rounded.Mail
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.PrivacyTip
@@ -76,7 +75,6 @@ fun SettingsContent(
     onOpenPrivacyPolicy: () -> Unit,
     onOpenTermsAndConditions: () -> Unit,
     onOpenCredits: () -> Unit,
-    onOpenSupport: () -> Unit,
     onUsageDataChange: (Boolean) -> Unit,
 ) {
     val appearance = @Composable {
@@ -127,16 +125,6 @@ fun SettingsContent(
     }
     val support = @Composable {
         SettingsGroup(title = stringResource(R.string.section_support)) {
-            if (uiState.canTip) {
-                row {
-                    SettingsRow(
-                        icon = Icons.Rounded.LocalCafe,
-                        title = stringResource(R.string.settings_support_title),
-                        subtitle = stringResource(R.string.settings_support_subtitle),
-                        onClick = onOpenSupport,
-                    )
-                }
-            }
             row {
                 SettingsRow(
                     icon = Icons.Rounded.StarRate,

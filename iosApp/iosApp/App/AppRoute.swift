@@ -4,7 +4,6 @@ import Shared
 enum AppRoute: Hashable {
     case settings
     case credits
-    case support
     case mySounds
     case freesound
     case soundEditor(EditorRequest)

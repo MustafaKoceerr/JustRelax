@@ -8,7 +8,6 @@ import com.mustafakoceerr.justrelax.core.data.repository.UserPreferencesReposito
 import com.mustafakoceerr.justrelax.core.model.ConsentStatus
 import com.mustafakoceerr.justrelax.core.data.repository.LegalRepository
 import com.mustafakoceerr.justrelax.core.data.repository.SoundRepository
-import com.mustafakoceerr.justrelax.core.data.repository.TipRepository
 import com.mustafakoceerr.justrelax.core.data.language.LanguageController
 import com.mustafakoceerr.justrelax.core.data.language.LanguageStrategy
 import com.mustafakoceerr.justrelax.core.presentation.system.SystemLauncher
@@ -31,7 +30,6 @@ class SettingsViewModel(
     private val systemLauncher: SystemLauncher,
     private val languageController: LanguageController,
     private val consentRepository: ConsentRepository,
-    tipRepository: TipRepository,
     private val appInfo: AppInfo,
 ) : ViewModel() {
 
@@ -48,19 +46,13 @@ class SettingsViewModel(
     private val isLibraryComplete = soundRepository.getSounds()
         .map { sounds -> sounds.isNotEmpty() && sounds.all { it.isDownloaded } }
 
-    private val usageDataAndTips = combine(
-        consentRepository.consent.map { it == ConsentStatus.GRANTED },
-        tipRepository.products.map { it.isNotEmpty() },
-        ::Pair,
-    )
-
     val uiState: StateFlow<SettingsUiState> = combine(
         preferences.getTheme(),
         preferences.getLanguage(),
         isLibraryComplete,
-        usageDataAndTips,
+        consentRepository.consent.map { it == ConsentStatus.GRANTED },
         screenState,
-    ) { theme, language, libraryComplete, (usageDataEnabled, canTip), screen ->
+    ) { theme, language, libraryComplete, usageDataEnabled, screen ->
         SettingsUiState(
             theme = theme,
             language = language,
@@ -69,7 +61,6 @@ class SettingsViewModel(
             downloadProgress = screen.downloadProgress,
             isLibraryComplete = libraryComplete,
             isUsageDataEnabled = usageDataEnabled,
-            canTip = canTip,
             versionName = appInfo.versionName,
             userMessage = screen.userMessage,
         )
