@@ -29,6 +29,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.scan
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -56,9 +57,26 @@ class SceneViewModel(
     /** At most one of the two is set; the order is in [nameOf]. */
     private data class SceneName(val presetId: String? = null, val savedName: String? = null)
 
-    private val sceneName = combine(sceneRepository.scene, savedSceneRepository.getSavedScenes()) { scene, saved ->
-        nameOf(scene, saved, PresetScenes.all)
-    }.distinctUntilChanged()
+    /** Which scene gave the name, by id, so a renamed saved scene shows its new name. */
+    private sealed interface NameRef {
+        data class Preset(val id: String) : NameRef
+        data class Saved(val id: Long) : NameRef
+    }
+
+    /** [ref] and the sounds it was chosen for are carried from one scene to the next. */
+    private data class NameState(
+        val ref: NameRef? = null,
+        val sounds: Set<String> = emptySet(),
+        val name: SceneName = SceneName(),
+    )
+
+    /** Eagerly, so the name that sticks is not forgotten when nothing is collecting for a while. */
+    private val sceneName: StateFlow<SceneName> =
+        combine(sceneRepository.scene, savedSceneRepository.getSavedScenes(), ::Pair)
+            .scan(NameState()) { previous, (scene, saved) -> nameOf(previous, scene, saved, PresetScenes.all) }
+            .map { it.name }
+            .distinctUntilChanged()
+            .stateIn(viewModelScope, SharingStarted.Eagerly, SceneName())
 
     val uiState: StateFlow<SceneUiState> = combine(
         soundRepository.getSounds(),
@@ -191,16 +209,31 @@ class SceneViewModel(
 
     /**
      * What the scene is called: a saved scene with the same levels and frequencies, the same
-     * ready-made scene, a saved scene with the same sounds (the newest), a ready-made scene with the
-     * same sounds. The order of the layers never matters.
+     * ready-made scene, the name it already had (if the sounds are the same and that scene still
+     * has them), a saved scene with the same sounds (the newest), a ready-made scene with the same
+     * sounds. The order of the layers never matters. Keeping the old name is what stops a change of
+     * level from moving the title to another scene that happens to have the same sounds.
      */
-    private fun nameOf(scene: Scene, saved: List<SavedScene>, presets: List<PresetScene>): SceneName {
+    private fun nameOf(previous: NameState, scene: Scene, saved: List<SavedScene>, presets: List<PresetScene>): NameState {
         fun Scene.sameLevelsAs(other: Scene) = layers.toSet() == other.layers.toSet()
-        saved.firstOrNull { it.scene.sameLevelsAs(scene) }?.let { return SceneName(savedName = it.name) }
-        presets.firstOrNull { it.scene.sameLevelsAs(scene) }?.let { return SceneName(presetId = it.id) }
-        saved.firstOrNull { it.scene.hasSameSoundsAs(scene) }?.let { return SceneName(savedName = it.name) }
-        presets.firstOrNull { it.scene.hasSameSoundsAs(scene) }?.let { return SceneName(presetId = it.id) }
-        return SceneName()
+        val sounds = scene.layers.map { it.soundId }.toSet()
+        val kept = previous.ref?.takeIf { ref ->
+            sounds == previous.sounds && when (ref) {
+                is NameRef.Saved -> saved.any { it.id == ref.id && it.scene.hasSameSoundsAs(scene) }
+                is NameRef.Preset -> presets.any { it.id == ref.id && it.scene.hasSameSoundsAs(scene) }
+            }
+        }
+        val ref = saved.firstOrNull { it.scene.sameLevelsAs(scene) }?.let { NameRef.Saved(it.id) }
+            ?: presets.firstOrNull { it.scene.sameLevelsAs(scene) }?.let { NameRef.Preset(it.id) }
+            ?: kept
+            ?: saved.firstOrNull { it.scene.hasSameSoundsAs(scene) }?.let { NameRef.Saved(it.id) }
+            ?: presets.firstOrNull { it.scene.hasSameSoundsAs(scene) }?.let { NameRef.Preset(it.id) }
+        val name = when (ref) {
+            is NameRef.Saved -> SceneName(savedName = saved.first { it.id == ref.id }.name)
+            is NameRef.Preset -> SceneName(presetId = ref.id)
+            null -> SceneName()
+        }
+        return NameState(ref, sounds, name)
     }
 
     private companion object {

@@ -30,6 +30,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -82,13 +83,16 @@ fun MiniPlayerBar(
             modifier = Modifier.padding(start = 12.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconStack(icons = activeIcons)
-            Spacer(modifier = Modifier.width(12.dp))
+            // With large text the icons would squeeze the name to a few letters, so the name wins.
+            if (LocalDensity.current.fontScale <= LARGE_TEXT_SCALE) {
+                IconStack(icons = activeIcons)
+                Spacer(modifier = Modifier.width(12.dp))
+            }
             Text(
                 text = sceneName(presetId, savedName, fallback = names.joinToString(", ")),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
@@ -183,3 +187,4 @@ private fun TimerChipText(timerRemaining: () -> Long?) {
 }
 
 private const val MAX_ICONS = 3
+private const val LARGE_TEXT_SCALE = 1.3f

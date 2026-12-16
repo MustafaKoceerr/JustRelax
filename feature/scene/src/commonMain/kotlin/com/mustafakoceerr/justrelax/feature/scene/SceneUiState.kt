@@ -36,7 +36,7 @@ data class MiniPlayerUiState(
     /** In the app's language, in the scene's order. */
     val names: List<String> = emptyList(),
     val isPlaying: Boolean = false,
-    /** Like [SceneUiState.presetId]. Changing a volume may change it; adding or removing a sound does. */
+    /** Like [SceneUiState.presetId]. Changing a volume or frequency keeps it; adding or removing a sound drops it. */
     val presetId: String? = null,
     val savedName: String? = null,
 ) {

@@ -396,12 +396,12 @@ class SceneViewModelTest {
 
     @Test
     fun step3_aSavedScene_withTheSameSounds_beatsAPresetWithOtherLevels_newestFirst() = runMainTest {
-        val viewModel = tentRain()
-        viewModel.changeVolume("rain_tent", 0.2f)
         savedScenes.scenes.value = listOf(
             saved("Newer", listOf(Layer.Bed("rain_tent", 0.9f), Layer.Bed("nature_crickets", 0.9f), Layer.Event("rain_thunder", 0.9f, EventFrequency.NORMAL)), id = 2),
             saved("Older", listOf(Layer.Bed("rain_tent", 0.8f), Layer.Bed("nature_crickets", 0.8f), Layer.Event("rain_thunder", 0.8f, EventFrequency.NORMAL)), id = 1),
         )
+        val viewModel = tentRain()
+        viewModel.changeVolume("rain_tent", 0.2f)
         advanceUntilIdle()
 
         assertEquals("Newer", viewModel.miniPlayer.value.savedName)
@@ -426,6 +426,104 @@ class SceneViewModelTest {
 
         assertNull(viewModel.miniPlayer.value.presetId)
         assertNull(viewModel.miniPlayer.value.savedName)
+    }
+
+    // --- The name sticks while only the levels change
+
+    /** Sets the playing tent rain sounds to exactly [volume] each, thunder at normal frequency. */
+    private suspend fun TestScope.setLevels(volume: Float) {
+        listOf("rain_tent", "nature_crickets", "rain_thunder").forEach { scene.setVolume(it, volume) }
+        scene.setFrequency("rain_thunder", EventFrequency.NORMAL)
+        advanceUntilIdle()
+    }
+
+    private fun savedTent(name: String, volume: Float, id: Long) = saved(
+        name,
+        listOf(Layer.Bed("rain_tent", volume), Layer.Bed("nature_crickets", volume), Layer.Event("rain_thunder", volume, EventFrequency.NORMAL)),
+        id,
+    )
+
+    @Test
+    fun a_aPresetKeepsItsName_whenLevelsChange_evenWithASavedSceneOfTheSameSounds() = runMainTest {
+        savedScenes.scenes.value = listOf(savedTent("Mine", 0.9f, 1))
+        val viewModel = playingPresetLevels()
+        assertEquals("tent_rain", viewModel.miniPlayer.value.presetId)
+
+        viewModel.changeVolume("nature_crickets", 0.05f)
+        advanceUntilIdle()
+
+        assertEquals("tent_rain", viewModel.miniPlayer.value.presetId)
+        assertNull(viewModel.miniPlayer.value.savedName)
+    }
+
+    @Test
+    fun b_theOlderOfTwoSavedScenes_isNotReplacedByTheNewer_whenLevelsChange() = runMainTest {
+        savedScenes.scenes.value = listOf(savedTent("Newer", 0.9f, 2), savedTent("Older", 0.8f, 1))
+        val viewModel = tentRain()
+        setLevels(0.8f)
+        assertEquals("Older", viewModel.miniPlayer.value.savedName)
+
+        viewModel.changeVolume("rain_tent", 0.1f)
+        advanceUntilIdle()
+
+        assertEquals("Older", viewModel.miniPlayer.value.savedName)
+    }
+
+    @Test
+    fun c_anotherSceneWithTheSameSounds_loadedExactly_takesTheName() = runMainTest {
+        savedScenes.scenes.value = listOf(savedTent("Newer", 0.9f, 2), savedTent("Older", 0.8f, 1))
+        val viewModel = tentRain()
+        setLevels(0.8f)
+        viewModel.changeVolume("rain_tent", 0.1f)
+        advanceUntilIdle()
+        assertEquals("Older", viewModel.miniPlayer.value.savedName)
+
+        setLevels(0.9f)
+
+        assertEquals("Newer", viewModel.miniPlayer.value.savedName)
+    }
+
+    @Test
+    fun d_whenTheSceneGivingTheNameIsDeleted_theRulesApplyAgain() = runMainTest {
+        savedScenes.scenes.value = listOf(savedTent("Newer", 0.9f, 2), savedTent("Older", 0.8f, 1))
+        val viewModel = tentRain()
+        setLevels(0.8f)
+        viewModel.changeVolume("rain_tent", 0.1f)
+        advanceUntilIdle()
+        assertEquals("Older", viewModel.miniPlayer.value.savedName)
+
+        savedScenes.delete(1)
+        advanceUntilIdle()
+
+        assertEquals("Newer", viewModel.miniPlayer.value.savedName)
+    }
+
+    @Test
+    fun e_addingASound_dropsASavedName() = runMainTest {
+        savedScenes.scenes.value = listOf(savedTent("Mine", 0.8f, 1))
+        val viewModel = tentRain()
+        setLevels(0.8f)
+        assertEquals("Mine", viewModel.miniPlayer.value.savedName)
+
+        scene.toggle("fire")
+        advanceUntilIdle()
+
+        assertNull(viewModel.miniPlayer.value.savedName)
+        assertNull(viewModel.miniPlayer.value.presetId)
+    }
+
+    @Test
+    fun aRenamedSavedScene_showsItsNewName() = runMainTest {
+        savedScenes.scenes.value = listOf(savedTent("Mine", 0.8f, 1))
+        val viewModel = tentRain()
+        setLevels(0.8f)
+        viewModel.changeVolume("rain_tent", 0.1f)
+        advanceUntilIdle()
+
+        savedScenes.scenes.value = listOf(savedTent("Rainy", 0.8f, 1))
+        advanceUntilIdle()
+
+        assertEquals("Rainy", viewModel.miniPlayer.value.savedName)
     }
 
     // --- The sleep timer
