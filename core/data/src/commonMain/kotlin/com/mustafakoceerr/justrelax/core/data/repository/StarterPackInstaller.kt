@@ -9,8 +9,8 @@ import kotlinx.coroutines.flow.last
 import kotlinx.coroutines.launch
 
 /**
- * Once per app start, syncs the catalog and prepares the built-in sounds that are not on the
- * device yet (a fresh install, or sounds an update brought). A failed run is tried again on the
+ * Once per app start, syncs the catalog and prepares the starter pack sounds that are not on
+ * the device yet (a fresh install, or sounds an update brought). A failed run is tried again on the
  * next [install]; one that succeeded is not repeated. [scope] outlives any screen.
  */
 class StarterPackInstaller(
@@ -31,7 +31,7 @@ class StarterPackInstaller(
             if (current != null && (!current.isCompleted || succeeded)) return current
             val fresh = scope.launch(start = CoroutineStart.LAZY) {
                 succeeded = false
-                succeeded = soundRepository.downloadAll().last() == DownloadStatus.Completed
+                succeeded = soundRepository.downloadStarterPack().last() == DownloadStatus.Completed
                 if (succeeded) appSetupRepository.setStarterPackInstalled(true)
             }
             if (job.compareAndSet(current, fresh)) {

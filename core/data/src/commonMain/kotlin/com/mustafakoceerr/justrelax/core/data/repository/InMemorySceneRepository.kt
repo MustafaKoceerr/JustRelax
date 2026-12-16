@@ -8,6 +8,7 @@ import com.mustafakoceerr.justrelax.core.model.soundscape.EventFrequency
 import com.mustafakoceerr.justrelax.core.model.soundscape.Layer
 import com.mustafakoceerr.justrelax.core.model.soundscape.Scene
 import com.mustafakoceerr.justrelax.core.model.soundscape.SoundKind
+import com.mustafakoceerr.justrelax.core.model.soundscape.hasSameSoundsAs
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -32,25 +33,45 @@ class InMemorySceneRepository(
 
     /**
      * Sets up [saved] (sounds that are gone or not downloaded are left out) unless the user has
-     * changed the scene since [userEditsSeen]. Returns whether it was set up. Never plays anything.
+     * changed the scene since [userEditsSeen]. Returns the scene it set up, or null if the user's
+     * own scene stands. Never plays anything.
      */
-    suspend fun restore(saved: Scene, userEditsSeen: Int): Boolean {
+    suspend fun restore(saved: Scene, userEditsSeen: Int): Scene? {
+        val layers = downloadedLayers(saved).values.take(Scene.MAX_LAYERS)
+        var restored: Scene? = null
+        _scene.update { current ->
+            restored = if (edits.value == userEditsSeen) Scene(layers) else null
+            restored ?: current
+        }
+        return restored?.also { rememberLevels(layers) }
+    }
+
+    /**
+     * Adds the sounds of [saved] that have become downloaded since, if the scene still holds exactly
+     * the sounds of [baseline] (the user may have changed levels, not sounds). Sounds already in the
+     * scene keep their current levels. Returns the new scene, or null if the user's scene stands.
+     */
+    suspend fun restoreMissing(saved: Scene, baseline: Scene): Scene? {
+        val downloaded = downloadedLayers(saved)
+        var result: Scene? = null
+        _scene.update { current ->
+            result = if (current.hasSameSoundsAs(baseline)) {
+                Scene(saved.layers.mapNotNull { current.layer(it.soundId) ?: downloaded[it.soundId] }.take(Scene.MAX_LAYERS))
+            } else null
+            result ?: current
+        }
+        return result?.also { scene -> rememberLevels(scene.layers) }
+    }
+
+    private suspend fun downloadedLayers(saved: Scene): Map<String, Layer> {
         val soundsById = soundRepository.getSounds().first().associateBy { it.id }
-        val layers = saved.layers.mapNotNull { layer ->
+        return saved.layers.mapNotNull { layer ->
             val sound = soundsById[layer.soundId]?.takeIf { it.isDownloaded } ?: return@mapNotNull null
             when (sound.kind) {
                 SoundKind.BED -> Layer.Bed(sound.id, layer.volume)
                 SoundKind.EVENT -> Layer.Event(sound.id, layer.volume, (layer as? Layer.Event)?.frequency ?: sound.defaultFrequency)
             }
-        }.take(Scene.MAX_LAYERS)
-
-        var applied = false
-        _scene.update { current ->
-            applied = edits.value == userEditsSeen
-            if (applied) Scene(layers) else current
-        }
-        if (applied) rememberLevels(layers)
-        return applied
+        }.associateBy { it.soundId }
     }
 
     override suspend fun toggle(soundId: String): Resource<Unit> {

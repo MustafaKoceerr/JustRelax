@@ -22,6 +22,7 @@ class SceneKeeperTest {
 
     private val rain = testSound("rain", localPath = "/sounds/rain.ogg")
     private val owl = testSound("owl", localPath = "/sounds/owl.ogg", kind = SoundKind.EVENT)
+    private val lateOwl = testSound("owl", isInitial = true, kind = SoundKind.EVENT)
     private val sounds = FakeSoundRepository(listOf(rain, owl, testSound("sea", localPath = "/sounds/sea.ogg")))
     private val scenes = InMemorySceneRepository(sounds)
     private val store = FakeLastSceneStore()
@@ -62,7 +63,7 @@ class SceneKeeperTest {
     fun theEmptySceneAtStart_doesNotDeleteTheRecord_beforeTheRestore() = runTest {
         store.kept = kept
         sounds.onDownload = { delay(5_000); true }
-        sounds.sounds.value = listOf(testSound("rain"), owl.copy(clips = testSound("owl").clips))
+        sounds.sounds.value = listOf(testSound("rain", isInitial = true), lateOwl)
         keeper().start()
         advanceTimeBy(3_000)
         runCurrent()
@@ -76,7 +77,7 @@ class SceneKeeperTest {
         store.kept = kept
         sounds.syncResult = Resource.Success(Unit)
         sounds.onDownload = { delay(5_000); true }
-        sounds.sounds.value = listOf(testSound("rain"), testSound("sea", localPath = "/sounds/sea.ogg"), owl)
+        sounds.sounds.value = listOf(testSound("rain", isInitial = true), testSound("sea", localPath = "/sounds/sea.ogg"), owl)
         keeper().start()
         advanceTimeBy(1_000)
         runCurrent()
@@ -91,7 +92,7 @@ class SceneKeeperTest {
     @Test
     fun aSoundStillBeingPrepared_waitsForTheInstall_andIsNotDropped() = runTest {
         store.kept = kept
-        sounds.sounds.value = listOf(testSound("rain"), owl)
+        sounds.sounds.value = listOf(testSound("rain", isInitial = true), owl)
         keeper().start()
         settle()
 
@@ -101,7 +102,7 @@ class SceneKeeperTest {
     @Test
     fun aSoundThatCouldNotBePrepared_isLeftOut_butStaysInTheRecord() = runTest {
         store.kept = kept
-        sounds.sounds.value = listOf(testSound("rain"), owl)
+        sounds.sounds.value = listOf(testSound("rain", isInitial = true), owl)
         sounds.onDownload = { false }
         keeper().start()
         settle()
@@ -173,5 +174,86 @@ class SceneKeeperTest {
         settle()
 
         assertNull(store.kept)
+    }
+
+    @Test
+    fun whenEverySoundIsAlreadyOnTheDevice_itDoesNotWaitForTheInstall() = runTest {
+        store.kept = kept
+        sounds.sounds.value = listOf(rain, owl, testSound("extra", isInitial = true))
+        sounds.onDownload = { delay(5_000); true }
+        keeper().start()
+        advanceTimeBy(100)
+        runCurrent()
+
+        assertEquals(kept, scenes.scene.value)
+    }
+
+    private fun TestScope.lateSetup() {
+        store.kept = kept
+        sounds.sounds.value = listOf(rain, lateOwl)
+        sounds.onDownload = { delay(20_000); true }
+    }
+
+    private fun TestScope.untilAfterTheWait() {
+        advanceTimeBy(11_000)
+        runCurrent()
+    }
+
+    @Test
+    fun aSoundLateBeyondTheWait_joinsTheSceneWhenItArrives_ifTheUserChangedNothing() = runTest {
+        lateSetup()
+        keeper().start()
+        untilAfterTheWait()
+        assertEquals(listOf("rain"), scenes.scene.value.layers.map { it.soundId })
+
+        advanceTimeBy(15_000)
+        runCurrent()
+
+        assertEquals(kept, scenes.scene.value)
+    }
+
+    @Test
+    fun changingOnlyLevelsDuringTheWait_keepsTheLateSoundInTheRecord_andInTheScene() = runTest {
+        lateSetup()
+        keeper().start()
+        untilAfterTheWait()
+
+        scenes.setVolume("rain", 0.9f)
+        advanceTimeBy(2_000)
+        runCurrent()
+        assertEquals(Scene(listOf(Layer.Bed("rain", 0.9f), Layer.Event("owl", 0.6f, EventFrequency.OFTEN))), store.kept)
+
+        advanceTimeBy(15_000)
+        runCurrent()
+        assertEquals(Scene(listOf(Layer.Bed("rain", 0.9f), Layer.Event("owl", 0.6f, EventFrequency.OFTEN))), scenes.scene.value)
+    }
+
+    @Test
+    fun changingTheSoundsDuringTheWait_makesTheUsersSceneTheOnlyOne() = runTest {
+        lateSetup()
+        keeper().start()
+        untilAfterTheWait()
+
+        scenes.toggle("rain")
+        advanceTimeBy(20_000)
+        runCurrent()
+
+        assertEquals(Scene.EMPTY, scenes.scene.value)
+        assertNull(store.kept)
+    }
+
+    @Test
+    fun aFailingSave_doesNotStopLaterSaves() = runTest {
+        keeper().start()
+        settle()
+        store.failure = Exception("disk full")
+        scenes.toggle("rain")
+        settle()
+
+        store.failure = null
+        scenes.toggle("sea")
+        settle()
+
+        assertEquals(listOf("rain", "sea"), store.kept?.layers?.map { it.soundId })
     }
 }

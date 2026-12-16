@@ -13,6 +13,7 @@ import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class InMemorySceneRepositoryTest {
@@ -136,13 +137,13 @@ class InMemorySceneRepositoryTest {
 
     @Test
     fun restore_setsUpTheKeptScene_leavingOutSoundsThatAreNotDownloaded() = runTest {
-        val applied = repository.restore(
+        val restored = repository.restore(
             Scene(listOf(Layer.Bed("s1", 0.3f), Layer.Bed("cloud", 0.5f), Layer.Event("owl", 0.6f, EventFrequency.OFTEN))),
             repository.userEdits,
         )
 
-        assertTrue(applied)
-        assertEquals(listOf(Layer.Bed("s1", 0.3f), Layer.Event("owl", 0.6f, EventFrequency.OFTEN)), repository.scene.value.layers)
+        assertEquals(listOf(Layer.Bed("s1", 0.3f), Layer.Event("owl", 0.6f, EventFrequency.OFTEN)), restored?.layers)
+        assertEquals(restored, repository.scene.value)
     }
 
     @Test
@@ -150,9 +151,9 @@ class InMemorySceneRepositoryTest {
         val seen = repository.userEdits
         repository.toggle("s2")
 
-        val applied = repository.restore(Scene(listOf(Layer.Bed("s1", 0.3f))), seen)
+        val restored = repository.restore(Scene(listOf(Layer.Bed("s1", 0.3f))), seen)
 
-        assertEquals(false, applied)
+        assertNull(restored)
         assertEquals(listOf("s2"), ids())
     }
 }

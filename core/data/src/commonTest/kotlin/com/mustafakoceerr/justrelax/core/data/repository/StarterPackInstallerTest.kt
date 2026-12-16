@@ -24,18 +24,18 @@ class StarterPackInstallerTest {
     private fun TestScope.installer() = StarterPackInstaller(sounds, setup, scope = this)
 
     @Test
-    fun aFreshInstall_preparesEveryMissingSoundInTheBackground_andRemembersIt() = runTest {
+    fun aFreshInstall_preparesTheStarterPackInTheBackground_andRemembersIt() = runTest {
         installer().install()
         advanceUntilIdle()
 
-        assertEquals(listOf("rain", "owl", "city"), sounds.downloadRequests)
+        assertEquals(listOf("rain", "owl"), sounds.downloadRequests)
         assertTrue(setup.isStarterPackInstalled.value)
     }
 
     @Test
-    fun everyStart_preparesOnlyTheSoundsThatAreMissing() = runTest {
+    fun everyStart_preparesOnlyTheStarterSoundsThatAreMissing() = runTest {
         setup.isStarterPackInstalled.value = true
-        sounds.sounds.value = listOf(testSound("rain", localPath = "/sounds/rain.ogg"), testSound("new_sound"))
+        sounds.sounds.value = listOf(testSound("rain", localPath = "/sounds/rain.ogg", isInitial = true), testSound("new_sound", isInitial = true), testSound("optional"))
 
         installer().install()
         advanceUntilIdle()
@@ -81,7 +81,7 @@ class StarterPackInstallerTest {
         installer.install()
         advanceUntilIdle()
 
-        assertEquals(listOf("rain", "owl", "city"), sounds.downloadRequests)
+        assertEquals(listOf("rain", "owl"), sounds.downloadRequests)
     }
 
     @Test
