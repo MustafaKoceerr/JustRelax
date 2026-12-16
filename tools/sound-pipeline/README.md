@@ -21,7 +21,7 @@ python3 tools/sound-pipeline/pipeline.py tools/sound-pipeline/manifest.json --su
 ```
 
 Rapor ve dinleme sayfası `tools/sound-pipeline/dist/v2/` altına yazılır (`--report-dir` ile değişir; `dist/` git'te yok sayılır). Paketi yeniden ürettikten sonra sözleşme testini çalıştır:
-`./gradlew :core:data:testAndroidHostTest --tests '*PipelineCatalogContractTest'`. Bu test her hazır sahnenin seslerinin pakette olduğunu ve türlerinin uyduğunu da sınar.
+`./gradlew :core:data:testAndroidHostTest --tests '*PipelineCatalogContractTest'`. Bu test her hazır sahnenin seslerinin pakette olduğunu ve türlerinin uyduğunu da sınar. Paket klasörü test görevinin girdisi olduğu için paket değişince test kendiliğinden yeniden koşar; `--rerun` gerekmez.
 
 ## Nasıl işliyor
 

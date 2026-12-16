@@ -5,6 +5,10 @@ import com.mustafakoceerr.justrelax.core.model.DownloadStatus
 import com.mustafakoceerr.justrelax.core.testing.testClip
 import com.mustafakoceerr.justrelax.core.testing.testSound
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
@@ -119,6 +123,44 @@ class SoundDownloaderTest {
         fileDownloader.onDownload = { throw CancellationException("cancelled") }
 
         assertFailsWith<CancellationException> { downloader.download(rain) }
+    }
+
+    // --- the same sound asked for twice at once (the starter pack and a tapped scene)
+
+    /** Writes the destination, then finishes later; fails if someone removed its file meanwhile. */
+    private fun slowWriter(writes: MutableList<String>) = FileDownloader { url, destination ->
+        writes += url
+        storage.files += destination
+        delay(100)
+        destination in storage.files
+    }
+
+    @Test
+    fun twoRequestsForTheSameSound_downloadItOnce_andBothGetTheFinishedFile() = runTest {
+        val writes = mutableListOf<String>()
+        val downloader = SoundDownloader(storage, slowWriter(writes))
+
+        val results = listOf(async { downloader.download(rain) }, async { downloader.download(rain) }).awaitAll()
+
+        assertEquals(listOf("/sounds/rain_0.mp3", "/sounds/rain_0.mp3"), results.map { it?.single() })
+        assertEquals(1, writes.size)
+        assertEquals(setOf("/sounds/rain_0.mp3"), storage.files)
+    }
+
+    @Test
+    fun aTappedSound_doesNotWaitForTheRestOfTheStarterPack() = runTest {
+        val packBlocked = CompletableDeferred<Boolean>()
+        val downloader = SoundDownloader(storage, FileDownloader { url, destination ->
+            if ("rain" !in url) packBlocked.await()
+            storage.files += destination
+            true
+        })
+        val pack = launch { downloader.downloadAll(sounds) { _, _ -> }.toList() }
+
+        assertEquals(listOf("/sounds/rain_0.mp3"), downloader.download(rain))
+
+        packBlocked.complete(true)
+        pack.join()
     }
 
     // --- many sounds
