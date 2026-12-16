@@ -1,0 +1,1937 @@
+{
+  "version": 2,
+  "sounds": [
+    {
+      "id": "rain_light",
+      "names": {
+        "en": "Light Rain",
+        "tr": "Hafif Yağmur",
+        "es": "Lluvia Suave",
+        "de": "Leichter Regen",
+        "fr": "Pluie légère",
+        "pt": "Chuva leve",
+        "it": "Pioggia leggera",
+        "nl": "Lichte regen",
+        "sv": "Lätt regn",
+        "hi": "हल्की बारिश",
+        "ja": "小雨",
+        "ko": "가벼운 비"
+      },
+      "category": "RAIN",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/rain_light.ogg",
+          "duration_ms": 29994,
+          "size_bytes": 215568
+        }
+      ],
+      "tags": [
+        "rain",
+        "light",
+        "calm",
+        "sleep"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "water_ocean",
+      "names": {
+        "en": "Ocean Waves",
+        "tr": "Okyanus Dalgaları",
+        "es": "Olas del Océano",
+        "de": "Ozeanwellen",
+        "fr": "Vagues de l’océan",
+        "pt": "Ondas do oceano",
+        "it": "Onde dell’oceano",
+        "nl": "Oceaangolven",
+        "sv": "Havsvågor",
+        "hi": "समुद्र की लहरें",
+        "ja": "海の波",
+        "ko": "바다 파도"
+      },
+      "category": "WATER",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/water_ocean.ogg",
+          "duration_ms": 59994,
+          "size_bytes": 415980
+        }
+      ],
+      "icon": "WAVES",
+      "tags": [
+        "ocean",
+        "waves",
+        "beach",
+        "sea"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "water_creek",
+      "names": {
+        "en": "Mountain Creek",
+        "tr": "Dağ Deresi",
+        "es": "Arroyo de Montaña",
+        "de": "Gebirgsbach",
+        "fr": "Ruisseau de montagne",
+        "pt": "Córrego de montanha",
+        "it": "Ruscello di montagna",
+        "nl": "Bergbeek",
+        "sv": "Bergsbäck",
+        "hi": "पहाड़ी झरना",
+        "ja": "山の小川",
+        "ko": "산골짜기 개울"
+      },
+      "category": "WATER",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/water_creek.ogg",
+          "duration_ms": 49994,
+          "size_bytes": 448977
+        }
+      ],
+      "icon": "STREAM",
+      "tags": [
+        "water",
+        "stream",
+        "forest",
+        "flowing"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "air_breeze",
+      "names": {
+        "en": "Soft Breeze",
+        "tr": "Hafif Esinti",
+        "es": "Brisa Suave",
+        "de": "Sanfte Brise",
+        "fr": "Brise légère",
+        "pt": "Brisa suave",
+        "it": "Brezza leggera",
+        "nl": "Zachte bries",
+        "sv": "Mjuk bris",
+        "hi": "हल्की बयार",
+        "ja": "そよ風",
+        "ko": "부드러운 산들바람"
+      },
+      "category": "AIR",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/air_breeze.ogg",
+          "duration_ms": 40754,
+          "size_bytes": 290673
+        }
+      ],
+      "tags": [
+        "wind",
+        "breeze",
+        "calm",
+        "outdoors"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "nature_crickets",
+      "names": {
+        "en": "Crickets",
+        "tr": "Cırcır Böcekleri",
+        "es": "Grillos",
+        "de": "Grillen",
+        "fr": "Grillons",
+        "pt": "Grilos",
+        "it": "Grilli",
+        "nl": "Krekels",
+        "sv": "Syrsor",
+        "hi": "झींगुर",
+        "ja": "コオロギ",
+        "ko": "귀뚜라미"
+      },
+      "category": "NATURE",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/nature_crickets.ogg",
+          "duration_ms": 22994,
+          "size_bytes": 232732
+        }
+      ],
+      "icon": "INSECT",
+      "tags": [
+        "crickets",
+        "night",
+        "summer",
+        "insects"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "nature_campfire",
+      "names": {
+        "en": "Campfire",
+        "tr": "Kamp Ateşi",
+        "es": "Fogata",
+        "de": "Lagerfeuer",
+        "fr": "Feu de camp",
+        "pt": "Fogueira",
+        "it": "Falò",
+        "nl": "Kampvuur",
+        "sv": "Lägereld",
+        "hi": "अलाव",
+        "ja": "焚き火",
+        "ko": "모닥불"
+      },
+      "category": "NATURE",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/nature_campfire.ogg",
+          "duration_ms": 49994,
+          "size_bytes": 446493
+        }
+      ],
+      "icon": "FIRE",
+      "tags": [
+        "fire",
+        "campfire",
+        "crackle",
+        "warm",
+        "night"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "city_cafe",
+      "names": {
+        "en": "Cafe",
+        "tr": "Kafe",
+        "es": "Café",
+        "de": "Café",
+        "fr": "Café",
+        "pt": "Café",
+        "it": "Caffè",
+        "nl": "Café",
+        "sv": "Café",
+        "hi": "कैफ़े",
+        "ja": "カフェ",
+        "ko": "카페"
+      },
+      "category": "CITY",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/city_cafe.ogg",
+          "duration_ms": 39994,
+          "size_bytes": 294564
+        }
+      ],
+      "icon": "CAFE",
+      "tags": [
+        "cafe",
+        "coffee",
+        "people",
+        "chatter",
+        "focus"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "travel_train",
+      "names": {
+        "en": "Train",
+        "tr": "Tren",
+        "es": "Tren",
+        "de": "Zug",
+        "fr": "Train",
+        "pt": "Trem",
+        "it": "Treno",
+        "nl": "Trein",
+        "sv": "Tåg",
+        "hi": "ट्रेन",
+        "ja": "電車",
+        "ko": "기차"
+      },
+      "category": "TRAVEL",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/travel_train.ogg",
+          "duration_ms": 53494,
+          "size_bytes": 396135
+        }
+      ],
+      "icon": "TRAIN",
+      "tags": [
+        "train",
+        "journey",
+        "rhythm",
+        "travel"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "noise_brown",
+      "names": {
+        "en": "Brown Noise",
+        "tr": "Kahverengi Gürültü",
+        "es": "Ruido Marrón",
+        "de": "Braunes Rauschen",
+        "fr": "Bruit brun",
+        "pt": "Ruído marrom",
+        "it": "Rumore marrone",
+        "nl": "Bruine ruis",
+        "sv": "Brunt brus",
+        "hi": "ब्राउन नॉइज़",
+        "ja": "ブラウンノイズ",
+        "ko": "브라운 노이즈"
+      },
+      "category": "NOISE",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/noise_brown.ogg",
+          "duration_ms": 29994,
+          "size_bytes": 212450
+        }
+      ],
+      "tags": [
+        "brown noise",
+        "deep",
+        "focus",
+        "sleep"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "noise_fan",
+      "names": {
+        "en": "Fan",
+        "tr": "Vantilatör",
+        "es": "Ventilador",
+        "de": "Ventilator",
+        "fr": "Ventilateur",
+        "pt": "Ventilador",
+        "it": "Ventilatore",
+        "nl": "Ventilator",
+        "sv": "Fläkt",
+        "hi": "पंखा",
+        "ja": "扇風機",
+        "ko": "선풍기"
+      },
+      "category": "NOISE",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/noise_fan.ogg",
+          "duration_ms": 17494,
+          "size_bytes": 127024
+        }
+      ],
+      "icon": "FAN",
+      "tags": [
+        "fan",
+        "hum",
+        "white noise",
+        "sleep"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "nature_birds",
+      "names": {
+        "en": "Forest Birds",
+        "tr": "Orman Kuşları",
+        "es": "Aves del Bosque",
+        "de": "Waldvögel",
+        "fr": "Oiseaux de la forêt",
+        "pt": "Pássaros da floresta",
+        "it": "Uccelli del bosco",
+        "nl": "Bosvogels",
+        "sv": "Skogsfåglar",
+        "hi": "जंगल के पक्षी",
+        "ja": "森の鳥",
+        "ko": "숲의 새소리"
+      },
+      "category": "NATURE",
+      "kind": "EVENT",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/nature_birds_0.ogg",
+          "duration_ms": 4000,
+          "size_bytes": 26703
+        },
+        {
+          "url": "audio/nature_birds_1.ogg",
+          "duration_ms": 3450,
+          "size_bytes": 22416
+        },
+        {
+          "url": "audio/nature_birds_2.ogg",
+          "duration_ms": 4000,
+          "size_bytes": 24515
+        },
+        {
+          "url": "audio/nature_birds_3.ogg",
+          "duration_ms": 2450,
+          "size_bytes": 15748
+        }
+      ],
+      "icon": "BIRD",
+      "tags": [
+        "birds",
+        "forest",
+        "morning",
+        "birdsong"
+      ],
+      "default_frequency": "NORMAL",
+      "is_initial": true
+    },
+    {
+      "id": "rain_thunder",
+      "names": {
+        "en": "Thunder",
+        "tr": "Gök Gürültüsü",
+        "es": "Truenos",
+        "de": "Donner",
+        "fr": "Tonnerre",
+        "pt": "Trovão",
+        "it": "Tuono",
+        "nl": "Donder",
+        "sv": "Åska",
+        "hi": "गरज",
+        "ja": "雷",
+        "ko": "천둥"
+      },
+      "category": "RAIN",
+      "kind": "EVENT",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/rain_thunder_0.ogg",
+          "duration_ms": 4250,
+          "size_bytes": 24345
+        },
+        {
+          "url": "audio/rain_thunder_1.ogg",
+          "duration_ms": 4350,
+          "size_bytes": 23832
+        },
+        {
+          "url": "audio/rain_thunder_2.ogg",
+          "duration_ms": 2000,
+          "size_bytes": 11782
+        }
+      ],
+      "icon": "THUNDER",
+      "tags": [
+        "thunder",
+        "storm",
+        "rumble"
+      ],
+      "default_frequency": "RARE",
+      "is_initial": true
+    },
+    {
+      "id": "zen_wind_chime",
+      "names": {
+        "en": "Wind Chime",
+        "tr": "Rüzgar Çanı",
+        "es": "Campanillas",
+        "de": "Windspiel",
+        "fr": "Carillon",
+        "pt": "Sino dos ventos",
+        "it": "Campanelli a vento",
+        "nl": "Windgong",
+        "sv": "Vindspel",
+        "hi": "विंड चाइम",
+        "ja": "風鈴",
+        "ko": "풍경"
+      },
+      "category": "ZEN",
+      "kind": "EVENT",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/zen_wind_chime_0.ogg",
+          "duration_ms": 3000,
+          "size_bytes": 24754
+        },
+        {
+          "url": "audio/zen_wind_chime_1.ogg",
+          "duration_ms": 2350,
+          "size_bytes": 14642
+        },
+        {
+          "url": "audio/zen_wind_chime_2.ogg",
+          "duration_ms": 1250,
+          "size_bytes": 8858
+        }
+      ],
+      "icon": "BELL",
+      "tags": [
+        "wind chime",
+        "chimes",
+        "porch",
+        "calm"
+      ],
+      "default_frequency": "NORMAL",
+      "is_initial": true
+    },
+    {
+      "id": "city_bells",
+      "names": {
+        "en": "Church Bells",
+        "tr": "Kilise Çanları",
+        "es": "Campanas",
+        "de": "Kirchenglocken",
+        "fr": "Cloches d’église",
+        "pt": "Sinos da igreja",
+        "it": "Campane della chiesa",
+        "nl": "Kerkklokken",
+        "sv": "Kyrkklockor",
+        "hi": "चर्च की घंटियाँ",
+        "ja": "教会の鐘",
+        "ko": "교회 종소리"
+      },
+      "category": "CITY",
+      "kind": "EVENT",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/city_bells_0.ogg",
+          "duration_ms": 9500,
+          "size_bytes": 53526
+        }
+      ],
+      "icon": "BELL",
+      "tags": [
+        "church bells",
+        "town",
+        "distant"
+      ],
+      "default_frequency": "RARE",
+      "is_initial": true
+    },
+    {
+      "id": "zen_tibetan_bowl",
+      "names": {
+        "en": "Tibetan Bowl",
+        "tr": "Tibet Kasesi",
+        "es": "Cuenco Tibetano",
+        "de": "Tibetische Klangschale",
+        "fr": "Bol tibétain",
+        "pt": "Tigela tibetana",
+        "it": "Campana tibetana",
+        "nl": "Tibetaanse klankschaal",
+        "sv": "Tibetansk klangskål",
+        "hi": "तिब्बती बाउल",
+        "ja": "チベタンボウル",
+        "ko": "티베트 싱잉볼"
+      },
+      "category": "ZEN",
+      "kind": "EVENT",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/zen_tibetan_bowl_0.ogg",
+          "duration_ms": 8000,
+          "size_bytes": 60361
+        },
+        {
+          "url": "audio/zen_tibetan_bowl_1.ogg",
+          "duration_ms": 9000,
+          "size_bytes": 71768
+        },
+        {
+          "url": "audio/zen_tibetan_bowl_2.ogg",
+          "duration_ms": 9000,
+          "size_bytes": 62131
+        }
+      ],
+      "icon": "MEDITATION",
+      "tags": [
+        "singing bowl",
+        "meditation",
+        "ring"
+      ],
+      "default_frequency": "RARE",
+      "is_initial": true
+    },
+    {
+      "id": "rain_tent",
+      "names": {
+        "en": "Rain on Tent",
+        "tr": "Çadırda Yağmur",
+        "es": "Lluvia en la Tienda",
+        "de": "Regen auf dem Zelt",
+        "fr": "Pluie sur la tente",
+        "pt": "Chuva na barraca",
+        "it": "Pioggia sulla tenda",
+        "nl": "Regen op de tent",
+        "sv": "Regn på tältet",
+        "hi": "टेंट पर बारिश",
+        "ja": "テントに降る雨",
+        "ko": "텐트에 내리는 비"
+      },
+      "category": "RAIN",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/rain_tent.ogg",
+          "duration_ms": 35994,
+          "size_bytes": 264171
+        }
+      ],
+      "icon": "RAIN",
+      "tags": [
+        "rain",
+        "tent",
+        "camping",
+        "sleep"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "rain_heavy",
+      "names": {
+        "en": "Heavy Rain",
+        "tr": "Sağanak Yağmur",
+        "es": "Lluvia Fuerte",
+        "de": "Starker Regen",
+        "fr": "Pluie forte",
+        "pt": "Chuva forte",
+        "it": "Pioggia intensa",
+        "nl": "Zware regen",
+        "sv": "Kraftigt regn",
+        "hi": "तेज़ बारिश",
+        "ja": "強い雨",
+        "ko": "폭우"
+      },
+      "category": "RAIN",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/rain_heavy.ogg",
+          "duration_ms": 13994,
+          "size_bytes": 101615
+        }
+      ],
+      "icon": "RAIN",
+      "tags": [
+        "rain",
+        "heavy",
+        "downpour",
+        "storm"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "rain_window",
+      "names": {
+        "en": "Rain on Window",
+        "tr": "Pencerede Yağmur",
+        "es": "Lluvia en Ventana",
+        "de": "Regen am Fenster",
+        "fr": "Pluie sur la fenêtre",
+        "pt": "Chuva na janela",
+        "it": "Pioggia sulla finestra",
+        "nl": "Regen op het raam",
+        "sv": "Regn på fönstret",
+        "hi": "खिड़की पर बारिश",
+        "ja": "窓に降る雨",
+        "ko": "창문에 내리는 비"
+      },
+      "category": "RAIN",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/rain_window.ogg",
+          "duration_ms": 49994,
+          "size_bytes": 371639
+        }
+      ],
+      "icon": "WATER_DROP",
+      "tags": [
+        "rain",
+        "window",
+        "indoors",
+        "cozy"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "rain_roof",
+      "names": {
+        "en": "Rain on Roof",
+        "tr": "Çatıya Yağan Yağmur",
+        "es": "Lluvia en el Tejado",
+        "de": "Regen auf dem Dach",
+        "fr": "Pluie sur le toit",
+        "pt": "Chuva no telhado",
+        "it": "Pioggia sul tetto",
+        "nl": "Regen op het dak",
+        "sv": "Regn på taket",
+        "hi": "छत पर बारिश",
+        "ja": "屋根に降る雨",
+        "ko": "지붕에 내리는 비"
+      },
+      "category": "RAIN",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/rain_roof.ogg",
+          "duration_ms": 54994,
+          "size_bytes": 406180
+        }
+      ],
+      "icon": "RAIN",
+      "tags": [
+        "rain",
+        "roof",
+        "drops",
+        "sleep"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "rain_forest",
+      "names": {
+        "en": "Forest Rain",
+        "tr": "Orman Yağmuru",
+        "es": "Lluvia en el Bosque",
+        "de": "Waldregen",
+        "fr": "Pluie en forêt",
+        "pt": "Chuva na floresta",
+        "it": "Pioggia nel bosco",
+        "nl": "Bosregen",
+        "sv": "Skogsregn",
+        "hi": "जंगल की बारिश",
+        "ja": "森の雨",
+        "ko": "숲속 비"
+      },
+      "category": "RAIN",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/rain_forest.ogg",
+          "duration_ms": 49994,
+          "size_bytes": 366738
+        }
+      ],
+      "icon": "FOREST",
+      "tags": [
+        "rain",
+        "forest",
+        "leaves",
+        "nature"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "air_howling",
+      "names": {
+        "en": "Howling Wind",
+        "tr": "Uğultulu Rüzgar",
+        "es": "Viento Aullador",
+        "de": "Heulender Wind",
+        "fr": "Vent hurlant",
+        "pt": "Vento uivante",
+        "it": "Vento ululante",
+        "nl": "Huilende wind",
+        "sv": "Ylande vind",
+        "hi": "सीटी जैसी हवा",
+        "ja": "うなる風",
+        "ko": "울부짖는 바람"
+      },
+      "category": "AIR",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/air_howling.ogg",
+          "duration_ms": 31254,
+          "size_bytes": 230362
+        }
+      ],
+      "icon": "STORM",
+      "tags": [
+        "wind",
+        "howling",
+        "winter",
+        "storm"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "air_strong",
+      "names": {
+        "en": "Strong Wind",
+        "tr": "Güçlü Rüzgar",
+        "es": "Viento Fuerte",
+        "de": "Starker Wind",
+        "fr": "Vent fort",
+        "pt": "Vento forte",
+        "it": "Vento forte",
+        "nl": "Harde wind",
+        "sv": "Stark vind",
+        "hi": "तेज़ हवा",
+        "ja": "強い風",
+        "ko": "강한 바람"
+      },
+      "category": "AIR",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/air_strong.ogg",
+          "duration_ms": 54994,
+          "size_bytes": 389500
+        }
+      ],
+      "icon": "WIND",
+      "tags": [
+        "wind",
+        "strong",
+        "gusts",
+        "outdoors"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "air_snowstorm",
+      "names": {
+        "en": "Snowstorm",
+        "tr": "Kar Fırtınası",
+        "es": "Tormenta de Nieve",
+        "de": "Schneesturm",
+        "fr": "Tempête de neige",
+        "pt": "Tempestade de neve",
+        "it": "Tempesta di neve",
+        "nl": "Sneeuwstorm",
+        "sv": "Snöstorm",
+        "hi": "बर्फ़ीला तूफ़ान",
+        "ja": "吹雪",
+        "ko": "눈보라"
+      },
+      "category": "AIR",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/air_snowstorm.ogg",
+          "duration_ms": 12754,
+          "size_bytes": 94951
+        }
+      ],
+      "icon": "SNOW",
+      "tags": [
+        "snow",
+        "blizzard",
+        "wind",
+        "winter"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "water_deep",
+      "names": {
+        "en": "Deep Underwater",
+        "tr": "Su Altı",
+        "es": "Bajo el Agua",
+        "de": "Tief unter Wasser",
+        "fr": "Sous l’eau (profonde)",
+        "pt": "Profundo debaixo d’água",
+        "it": "Sott’acqua (profondo)",
+        "nl": "Diep onder water",
+        "sv": "Djupt under vatten",
+        "hi": "गहरे पानी के नीचे",
+        "ja": "深い水中",
+        "ko": "깊은 수중"
+      },
+      "category": "WATER",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/water_deep.ogg",
+          "duration_ms": 39494,
+          "size_bytes": 334971
+        }
+      ],
+      "icon": "WATER_DROP",
+      "tags": [
+        "underwater",
+        "deep",
+        "muffled",
+        "sleep"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "water_river",
+      "names": {
+        "en": "Gentle River",
+        "tr": "Sakin Nehir",
+        "es": "Río Suave",
+        "de": "Sanfter Fluss",
+        "fr": "Rivière douce",
+        "pt": "Rio suave",
+        "it": "Fiume lieve",
+        "nl": "Rustige rivier",
+        "sv": "Lugn flod",
+        "hi": "शांत नदी",
+        "ja": "穏やかな川",
+        "ko": "잔잔한 강"
+      },
+      "category": "WATER",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/water_river.ogg",
+          "duration_ms": 17254,
+          "size_bytes": 142602
+        }
+      ],
+      "icon": "STREAM",
+      "tags": [
+        "river",
+        "flowing",
+        "water",
+        "calm"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "water_waterfall",
+      "names": {
+        "en": "Waterfall",
+        "tr": "Şelale",
+        "es": "Cascada",
+        "de": "Wasserfall",
+        "fr": "Cascade",
+        "pt": "Cachoeira",
+        "it": "Cascata",
+        "nl": "Waterval",
+        "sv": "Vattenfall",
+        "hi": "झरना",
+        "ja": "滝",
+        "ko": "폭포"
+      },
+      "category": "WATER",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/water_waterfall.ogg",
+          "duration_ms": 25994,
+          "size_bytes": 185511
+        }
+      ],
+      "icon": "STREAM",
+      "tags": [
+        "waterfall",
+        "rushing",
+        "water",
+        "nature"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "city_library",
+      "names": {
+        "en": "Library",
+        "tr": "Kütüphane",
+        "es": "Biblioteca",
+        "de": "Bibliothek",
+        "fr": "Bibliothèque",
+        "pt": "Biblioteca",
+        "it": "Biblioteca",
+        "nl": "Bibliotheek",
+        "sv": "Bibliotek",
+        "hi": "पुस्तकालय",
+        "ja": "図書館",
+        "ko": "도서관"
+      },
+      "category": "CITY",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/city_library.ogg",
+          "duration_ms": 18754,
+          "size_bytes": 135619
+        }
+      ],
+      "icon": "CITY",
+      "tags": [
+        "library",
+        "quiet",
+        "study",
+        "focus"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "travel_ship",
+      "names": {
+        "en": "Ship Engine",
+        "tr": "Gemi Motoru",
+        "es": "Motor de Barco",
+        "de": "Schiffsmotor",
+        "fr": "Moteur de bateau",
+        "pt": "Motor do navio",
+        "it": "Motore della nave",
+        "nl": "Scheepsmotor",
+        "sv": "Fartygsmotor",
+        "hi": "जहाज़ का इंजन",
+        "ja": "船のエンジン",
+        "ko": "선박 엔진"
+      },
+      "category": "TRAVEL",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/travel_ship.ogg",
+          "duration_ms": 4494,
+          "size_bytes": 32198
+        }
+      ],
+      "icon": "BOAT",
+      "tags": [
+        "ship",
+        "engine",
+        "hum",
+        "sea"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "travel_plane_cabin",
+      "names": {
+        "en": "Plane Cabin",
+        "tr": "Uçak Kabini",
+        "es": "Cabina de Avión",
+        "de": "Flugzeugkabine",
+        "fr": "Cabine d’avion",
+        "pt": "Cabine do avião",
+        "it": "Cabina dell’aereo",
+        "nl": "Vliegtuigcabine",
+        "sv": "Flygvagn",
+        "hi": "विमान केबिन",
+        "ja": "機内",
+        "ko": "기내"
+      },
+      "category": "TRAVEL",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/travel_plane_cabin.ogg",
+          "duration_ms": 49994,
+          "size_bytes": 367781
+        }
+      ],
+      "icon": "PLANE",
+      "tags": [
+        "plane",
+        "cabin",
+        "hum",
+        "flight"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "travel_car",
+      "names": {
+        "en": "Car Ride",
+        "tr": "Araba Yolculuğu",
+        "es": "Viaje en Coche",
+        "de": "Autofahrt",
+        "fr": "Trajet en voiture",
+        "pt": "Passeio de carro",
+        "it": "Giro in auto",
+        "nl": "Autorit",
+        "sv": "Biltur",
+        "hi": "कार की सवारी",
+        "ja": "ドライブ",
+        "ko": "차량 이동"
+      },
+      "category": "TRAVEL",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/travel_car.ogg",
+          "duration_ms": 12994,
+          "size_bytes": 92683
+        }
+      ],
+      "icon": "CAR",
+      "tags": [
+        "car",
+        "road",
+        "drive",
+        "night"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "nature_leaves",
+      "names": {
+        "en": "Leaves",
+        "tr": "Yaprak Hışırtısı",
+        "es": "Hojas",
+        "de": "Blätter",
+        "fr": "Feuilles",
+        "pt": "Folhas",
+        "it": "Foglie",
+        "nl": "Bladeren",
+        "sv": "Löv",
+        "hi": "पत्ते",
+        "ja": "葉",
+        "ko": "나뭇잎"
+      },
+      "category": "NATURE",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/nature_leaves.ogg",
+          "duration_ms": 44254,
+          "size_bytes": 321872
+        }
+      ],
+      "icon": "LEAF",
+      "tags": [
+        "leaves",
+        "rustling",
+        "trees",
+        "wind"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "nature_meadow",
+      "names": {
+        "en": "Meadow",
+        "tr": "Çayır",
+        "es": "Pradera",
+        "de": "Wiese",
+        "fr": "Prairie",
+        "pt": "Pradaria",
+        "it": "Prato",
+        "nl": "Weide",
+        "sv": "Äng",
+        "hi": "घास का मैदान",
+        "ja": "草原",
+        "ko": "초원"
+      },
+      "category": "NATURE",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/nature_meadow.ogg",
+          "duration_ms": 9994,
+          "size_bytes": 75618
+        }
+      ],
+      "icon": "GRASS",
+      "tags": [
+        "meadow",
+        "grass",
+        "summer",
+        "insects"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "noise_white",
+      "names": {
+        "en": "White Noise",
+        "tr": "Beyaz Gürültü",
+        "es": "Ruido Blanco",
+        "de": "Weißes Rauschen",
+        "fr": "Bruit blanc",
+        "pt": "Ruído branco",
+        "it": "Rumore bianco",
+        "nl": "Witte ruis",
+        "sv": "Vitt brus",
+        "hi": "व्हाइट नॉइज़",
+        "ja": "ホワイトノイズ",
+        "ko": "화이트 노이즈"
+      },
+      "category": "NOISE",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/noise_white.ogg",
+          "duration_ms": 25994,
+          "size_bytes": 186185
+        }
+      ],
+      "icon": "NOISE",
+      "tags": [
+        "white noise",
+        "static",
+        "focus",
+        "sleep"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "noise_ac",
+      "names": {
+        "en": "Air Conditioner",
+        "tr": "Klima",
+        "es": "Aire Acondicionado",
+        "de": "Klimaanlage",
+        "fr": "Climatiseur",
+        "pt": "Ar-condicionado",
+        "it": "Condizionatore",
+        "nl": "Airco",
+        "sv": "Luftkonditionering",
+        "hi": "एयर कंडीशनर",
+        "ja": "エアコン",
+        "ko": "에어컨"
+      },
+      "category": "NOISE",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/noise_ac.ogg",
+          "duration_ms": 17994,
+          "size_bytes": 138455
+        }
+      ],
+      "icon": "FAN",
+      "tags": [
+        "air conditioner",
+        "hum",
+        "office",
+        "focus"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "noise_washing_machine",
+      "names": {
+        "en": "Washing Machine",
+        "tr": "Çamaşır Makinesi",
+        "es": "Lavadora",
+        "de": "Waschmaschine",
+        "fr": "Machine à laver",
+        "pt": "Máquina de lavar",
+        "it": "Lavatrice",
+        "nl": "Wasmachine",
+        "sv": "Tvättmaskin",
+        "hi": "वॉशिंग मशीन",
+        "ja": "洗濯機",
+        "ko": "세탁기"
+      },
+      "category": "NOISE",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/noise_washing_machine.ogg",
+          "duration_ms": 11754,
+          "size_bytes": 86198
+        }
+      ],
+      "icon": "NOISE",
+      "tags": [
+        "washing machine",
+        "hum",
+        "home",
+        "rhythm"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "asmr_cat_purr",
+      "names": {
+        "en": "Cat Purr",
+        "tr": "Kedi Mırlaması",
+        "es": "Ronroneo",
+        "de": "Katzenschnurren",
+        "fr": "Ronronnement",
+        "pt": "Ronronar de gato",
+        "it": "Fusa del gatto",
+        "nl": "Kattengesnor",
+        "sv": "Kattspinn",
+        "hi": "बिल्ली की घरघराहट",
+        "ja": "猫のゴロゴロ",
+        "ko": "고양이 그르렁"
+      },
+      "category": "ASMR",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/asmr_cat_purr.ogg",
+          "duration_ms": 49994,
+          "size_bytes": 358635
+        }
+      ],
+      "icon": "ANIMAL",
+      "tags": [
+        "cat",
+        "purr",
+        "cozy",
+        "calm"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "asmr_typing",
+      "names": {
+        "en": "Typing",
+        "tr": "Klavye Sesi",
+        "es": "Teclado",
+        "de": "Tippen",
+        "fr": "Frappe au clavier",
+        "pt": "Digitação",
+        "it": "Digitazione",
+        "nl": "Typen",
+        "sv": "Tangentbordsknatter",
+        "hi": "टाइपिंग",
+        "ja": "タイピング",
+        "ko": "타이핑"
+      },
+      "category": "ASMR",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/asmr_typing.ogg",
+          "duration_ms": 39754,
+          "size_bytes": 331510
+        }
+      ],
+      "icon": "KEYBOARD",
+      "tags": [
+        "typing",
+        "keyboard",
+        "office",
+        "focus"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "music_piano",
+      "names": {
+        "en": "Piano Lullaby",
+        "tr": "Piyano Ninnisi",
+        "es": "Piano de Cuna",
+        "de": "Klavier-Wiegenlied",
+        "fr": "Berceuse au piano",
+        "pt": "Canção de ninar ao piano",
+        "it": "Ninna nanna al pianoforte",
+        "nl": "Pianoliedje",
+        "sv": "Pianovaggvisa",
+        "hi": "पियानो लोरी",
+        "ja": "ピアノの子守唄",
+        "ko": "피아노 자장가"
+      },
+      "category": "MUSIC",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/music_piano.ogg",
+          "duration_ms": 14454,
+          "size_bytes": 134486
+        }
+      ],
+      "icon": "PIANO",
+      "tags": [
+        "piano",
+        "music",
+        "calm",
+        "lullaby"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "music_lofi",
+      "names": {
+        "en": "Lo-Fi Beats",
+        "tr": "Lo-Fi Ritimler",
+        "es": "Ritmos Lo-Fi",
+        "de": "Lo-Fi Beats",
+        "fr": "Beats lo-fi",
+        "pt": "Batidas lo-fi",
+        "it": "Beat lo-fi",
+        "nl": "Lo-fi beats",
+        "sv": "Lo-fi beats",
+        "hi": "लो-फाई बीट्स",
+        "ja": "ローファイ・ビーツ",
+        "ko": "로파이 비트"
+      },
+      "category": "MUSIC",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/music_lofi.ogg",
+          "duration_ms": 5654,
+          "size_bytes": 52205
+        }
+      ],
+      "icon": "MUSIC",
+      "tags": [
+        "lofi",
+        "beats",
+        "music",
+        "study"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "music_ambient",
+      "names": {
+        "en": "Ambient",
+        "tr": "Ambiyans",
+        "es": "Ambiente",
+        "de": "Ambient",
+        "fr": "Ambiant",
+        "pt": "Ambiente",
+        "it": "Ambient",
+        "nl": "Ambient",
+        "sv": "Ambient",
+        "hi": "एम्बिएंट",
+        "ja": "アンビエント",
+        "ko": "앰비언트"
+      },
+      "category": "MUSIC",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/music_ambient.ogg",
+          "duration_ms": 13354,
+          "size_bytes": 103044
+        }
+      ],
+      "icon": "MUSIC",
+      "tags": [
+        "ambient",
+        "pads",
+        "music",
+        "meditation"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "music_box",
+      "names": {
+        "en": "Music Box",
+        "tr": "Müzik Kutusu",
+        "es": "Caja de Música",
+        "de": "Spieluhr",
+        "fr": "Boîte à musique",
+        "pt": "Caixa de música",
+        "it": "Carillon",
+        "nl": "Muziekdoosje",
+        "sv": "Speldosa",
+        "hi": "म्यूज़िक बॉक्स",
+        "ja": "オルゴール",
+        "ko": "오르골"
+      },
+      "category": "MUSIC",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/music_box.ogg",
+          "duration_ms": 40814,
+          "size_bytes": 473841
+        }
+      ],
+      "icon": "MUSIC",
+      "tags": [
+        "music box",
+        "lullaby",
+        "melody",
+        "sleep"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "music_handpan",
+      "names": {
+        "en": "Handpan",
+        "tr": "Handpan",
+        "es": "Handpan",
+        "de": "Handpan",
+        "fr": "Handpan",
+        "pt": "Handpan",
+        "it": "Handpan",
+        "nl": "Handpan",
+        "sv": "Handpan",
+        "hi": "हैंडपैन",
+        "ja": "ハンドパン",
+        "ko": "핸드팬"
+      },
+      "category": "MUSIC",
+      "kind": "BED",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/music_handpan.ogg",
+          "duration_ms": 39194,
+          "size_bytes": 350446
+        }
+      ],
+      "icon": "MUSIC",
+      "tags": [
+        "handpan",
+        "music",
+        "calm",
+        "meditation"
+      ],
+      "is_initial": true
+    },
+    {
+      "id": "nature_frogs",
+      "names": {
+        "en": "Frogs",
+        "tr": "Kurbağalar",
+        "es": "Ranas",
+        "de": "Frösche",
+        "fr": "Grenouilles",
+        "pt": "Sapos",
+        "it": "Rane",
+        "nl": "Kikkers",
+        "sv": "Grodor",
+        "hi": "मेंढक",
+        "ja": "カエル",
+        "ko": "개구리"
+      },
+      "category": "NATURE",
+      "kind": "EVENT",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/nature_frogs_0.ogg",
+          "duration_ms": 1850,
+          "size_bytes": 14036
+        },
+        {
+          "url": "audio/nature_frogs_1.ogg",
+          "duration_ms": 1300,
+          "size_bytes": 8946
+        },
+        {
+          "url": "audio/nature_frogs_2.ogg",
+          "duration_ms": 1650,
+          "size_bytes": 11319
+        },
+        {
+          "url": "audio/nature_frogs_3.ogg",
+          "duration_ms": 1450,
+          "size_bytes": 9584
+        }
+      ],
+      "icon": "ANIMAL",
+      "tags": [
+        "frogs",
+        "night",
+        "pond",
+        "summer"
+      ],
+      "default_frequency": "NORMAL",
+      "is_initial": true
+    },
+    {
+      "id": "nature_seagulls",
+      "names": {
+        "en": "Seagulls",
+        "tr": "Martılar",
+        "es": "Gaviotas",
+        "de": "Möwen",
+        "fr": "Mouettes",
+        "pt": "Gaivotas",
+        "it": "Gabbiani",
+        "nl": "Meeuwen",
+        "sv": "Måsar",
+        "hi": "समुद्री पक्षी",
+        "ja": "カモメ",
+        "ko": "갈매기"
+      },
+      "category": "NATURE",
+      "kind": "EVENT",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/nature_seagulls_0.ogg",
+          "duration_ms": 4000,
+          "size_bytes": 22838
+        },
+        {
+          "url": "audio/nature_seagulls_1.ogg",
+          "duration_ms": 1450,
+          "size_bytes": 8932
+        },
+        {
+          "url": "audio/nature_seagulls_2.ogg",
+          "duration_ms": 950,
+          "size_bytes": 5879
+        },
+        {
+          "url": "audio/nature_seagulls_3.ogg",
+          "duration_ms": 1000,
+          "size_bytes": 6154
+        }
+      ],
+      "icon": "BIRD",
+      "tags": [
+        "seagulls",
+        "beach",
+        "sea",
+        "birds"
+      ],
+      "default_frequency": "NORMAL",
+      "is_initial": true
+    },
+    {
+      "id": "asmr_page_turn",
+      "names": {
+        "en": "Page Turn",
+        "tr": "Sayfa Çevirme",
+        "es": "Pasar Página",
+        "de": "Seiten umblättern",
+        "fr": "Tourner une page",
+        "pt": "Virar página",
+        "it": "Pagina che si gira",
+        "nl": "Pagina omslaan",
+        "sv": "Bläddra sida",
+        "hi": "पन्ना पलटना",
+        "ja": "ページめくり",
+        "ko": "페이지 넘기기"
+      },
+      "category": "ASMR",
+      "kind": "EVENT",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/asmr_page_turn_0.ogg",
+          "duration_ms": 1600,
+          "size_bytes": 9005
+        },
+        {
+          "url": "audio/asmr_page_turn_1.ogg",
+          "duration_ms": 1400,
+          "size_bytes": 7978
+        },
+        {
+          "url": "audio/asmr_page_turn_2.ogg",
+          "duration_ms": 1400,
+          "size_bytes": 7805
+        },
+        {
+          "url": "audio/asmr_page_turn_3.ogg",
+          "duration_ms": 1650,
+          "size_bytes": 8540
+        }
+      ],
+      "icon": "ASMR",
+      "tags": [
+        "page",
+        "book",
+        "paper",
+        "study"
+      ],
+      "default_frequency": "NORMAL",
+      "is_initial": true
+    },
+    {
+      "id": "asmr_pencil",
+      "names": {
+        "en": "Pencil",
+        "tr": "Kalem Sesi",
+        "es": "Lápiz",
+        "de": "Bleistift",
+        "fr": "Crayon",
+        "pt": "Lápis",
+        "it": "Matita",
+        "nl": "Potlood",
+        "sv": "Penna",
+        "hi": "पेंसिल",
+        "ja": "鉛筆",
+        "ko": "연필"
+      },
+      "category": "ASMR",
+      "kind": "EVENT",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/asmr_pencil_0.ogg",
+          "duration_ms": 2500,
+          "size_bytes": 16432
+        },
+        {
+          "url": "audio/asmr_pencil_1.ogg",
+          "duration_ms": 2500,
+          "size_bytes": 15731
+        },
+        {
+          "url": "audio/asmr_pencil_2.ogg",
+          "duration_ms": 2500,
+          "size_bytes": 16255
+        }
+      ],
+      "icon": "ASMR",
+      "tags": [
+        "pencil",
+        "writing",
+        "paper",
+        "study"
+      ],
+      "default_frequency": "NORMAL",
+      "is_initial": true
+    },
+    {
+      "id": "zen_crystal_bowl",
+      "names": {
+        "en": "Crystal Bowl",
+        "tr": "Kristal Kase",
+        "es": "Cuenco de Cristal",
+        "de": "Kristall-Klangschale",
+        "fr": "Bol de cristal",
+        "pt": "Tigela de cristal",
+        "it": "Campana di cristallo",
+        "nl": "Kristallen klankschaal",
+        "sv": "Kristallklangskål",
+        "hi": "क्रिस्टल बाउल",
+        "ja": "クリスタルボウル",
+        "ko": "크리스탈 싱잉볼"
+      },
+      "category": "ZEN",
+      "kind": "EVENT",
+      "license": "OWN",
+      "clips": [
+        {
+          "url": "audio/zen_crystal_bowl_0.ogg",
+          "duration_ms": 6000,
+          "size_bytes": 40068
+        },
+        {
+          "url": "audio/zen_crystal_bowl_1.ogg",
+          "duration_ms": 8500,
+          "size_bytes": 58097
+        }
+      ],
+      "icon": "MEDITATION",
+      "tags": [
+        "crystal bowl",
+        "meditation",
+        "ring",
+        "calm"
+      ],
+      "default_frequency": "RARE",
+      "is_initial": true
+    },
+    {
+      "id": "owl",
+      "names": {
+        "en": "Owl",
+        "tr": "Baykuş",
+        "es": "Búho",
+        "de": "Eule",
+        "fr": "Hibou",
+        "pt": "Coruja",
+        "it": "Gufo",
+        "nl": "Uil",
+        "sv": "Uggla",
+        "hi": "उल्लू",
+        "ja": "フクロウ",
+        "ko": "부엉이"
+      },
+      "category": "NATURE",
+      "kind": "EVENT",
+      "license": "CC0",
+      "clips": [
+        {
+          "url": "audio/owl_0.ogg",
+          "duration_ms": 3000,
+          "size_bytes": 18231
+        },
+        {
+          "url": "audio/owl_1.ogg",
+          "duration_ms": 3000,
+          "size_bytes": 18202
+        },
+        {
+          "url": "audio/owl_2.ogg",
+          "duration_ms": 3000,
+          "size_bytes": 18157
+        },
+        {
+          "url": "audio/owl_3.ogg",
+          "duration_ms": 3000,
+          "size_bytes": 18170
+        }
+      ],
+      "icon": "NIGHT",
+      "tags": [
+        "owl",
+        "night",
+        "forest",
+        "hoot"
+      ],
+      "attribution": {
+        "title": "OwlAndTheHarvestMoon.wav",
+        "author": "Sclolex",
+        "url": "https://freesound.org/people/Sclolex/sounds/363472/"
+      },
+      "default_frequency": "RARE",
+      "is_initial": true
+    },
+    {
+      "id": "foghorn",
+      "names": {
+        "en": "Foghorn",
+        "tr": "Sis Düdüğü",
+        "es": "Sirena de niebla",
+        "de": "Nebelhorn",
+        "fr": "Corne de brume",
+        "pt": "Buzina de nevoeiro",
+        "it": "Sirena da nebbia",
+        "nl": "Misthoorn",
+        "sv": "Mistlur",
+        "hi": "कोहरे का भोंपू",
+        "ja": "霧笛",
+        "ko": "안개 경적"
+      },
+      "category": "TRAVEL",
+      "kind": "EVENT",
+      "license": "CC0",
+      "clips": [
+        {
+          "url": "audio/foghorn_0.ogg",
+          "duration_ms": 2880,
+          "size_bytes": 16648
+        }
+      ],
+      "icon": "BOAT",
+      "tags": [
+        "foghorn",
+        "ship",
+        "harbor",
+        "sea"
+      ],
+      "attribution": {
+        "title": "S32-03 Two tone foghorn.wav",
+        "author": "craigsmith",
+        "url": "https://freesound.org/s/675698/"
+      },
+      "default_frequency": "RARE",
+      "is_initial": true
+    },
+    {
+      "id": "clock_tick",
+      "names": {
+        "en": "Ticking Clock",
+        "tr": "Saat Tıkırtısı",
+        "es": "Tictac del reloj",
+        "de": "Tickende Uhr",
+        "fr": "Tic-tac d'horloge",
+        "pt": "Tique-taque do relógio",
+        "it": "Ticchettio dell'orologio",
+        "nl": "Tikkende klok",
+        "sv": "Tickande klocka",
+        "hi": "घड़ी की टिक-टिक",
+        "ja": "時計の音",
+        "ko": "시계 초침 소리"
+      },
+      "category": "ASMR",
+      "kind": "BED",
+      "license": "CC0",
+      "clips": [
+        {
+          "url": "audio/clock_tick.ogg",
+          "duration_ms": 10014,
+          "size_bytes": 69079
+        }
+      ],
+      "tags": [
+        "clock",
+        "ticking",
+        "office",
+        "focus"
+      ],
+      "attribution": {
+        "title": "Alarm clock ticking.wav",
+        "author": "straget",
+        "url": "https://freesound.org/people/straget/sounds/408741/"
+      },
+      "is_initial": true
+    },
+    {
+      "id": "vinyl_crackle",
+      "names": {
+        "en": "Vinyl Crackle",
+        "tr": "Plak Cızırtısı",
+        "es": "Crepitar de vinilo",
+        "de": "Vinylknistern",
+        "fr": "Craquement de vinyle",
+        "pt": "Chiado de vinil",
+        "it": "Fruscio del vinile",
+        "nl": "Vinylgeruis",
+        "sv": "Vinylknaster",
+        "hi": "विनाइल की चरचराहट",
+        "ja": "レコードのノイズ",
+        "ko": "LP 잡음"
+      },
+      "category": "MUSIC",
+      "kind": "BED",
+      "license": "CC0",
+      "clips": [
+        {
+          "url": "audio/vinyl_crackle.ogg",
+          "duration_ms": 5114,
+          "size_bytes": 50280
+        }
+      ],
+      "icon": "MUSIC",
+      "tags": [
+        "vinyl",
+        "crackle",
+        "record",
+        "lofi"
+      ],
+      "attribution": {
+        "title": "Vinyl Record Crackle Loop",
+        "author": "OwlStorm",
+        "url": "https://www.freesound.org/people/OwlStorm/sounds/371583/"
+      },
+      "is_initial": true
+    }
+  ]
+}

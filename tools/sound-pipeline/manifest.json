@@ -1,79 +1,263 @@
 {
   "sounds": [
     {
-      "id": "rain_light", "source": "v1:rain_light", "category": "RAIN", "kind": "BED", "license": "OWN", "license_note": "TODO: confirm the source license",
+      "id": "rain_light", "source": "v1:rain_light", "category": "RAIN", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
       "tags": ["rain", "light", "calm", "sleep"], "is_initial": true,
-      "bed": {"start": 5, "length": 40, "crossfade": 3}
+      "bed": {"start": 19.5, "length": 30, "crossfade": 3}
     },
     {
-      "id": "water_ocean", "source": "v1:water_ocean", "category": "WATER", "icon": "WAVES", "kind": "BED", "license": "OWN", "license_note": "TODO: confirm the source license",
+      "id": "water_ocean", "source": "v1:water_ocean", "category": "WATER", "icon": "WAVES", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
       "tags": ["ocean", "waves", "beach", "sea"], "is_initial": true,
-      "bed": {"start": 5, "length": 60, "crossfade": 4}
+      "bed": {"start": 8, "length": 60, "crossfade": 4}, "limits": {"burst_db": 20, "dropout_db": 18}, "note": "Waves swell and break, with quiet troughs between them."
     },
     {
-      "id": "water_creek", "source": "v1:water_creek", "category": "WATER", "icon": "STREAM", "kind": "BED", "license": "OWN", "license_note": "TODO: confirm the source license",
-      "tags": ["water", "stream", "forest", "flowing"],
-      "bed": {"start": 10, "length": 40, "crossfade": 3}
+      "id": "water_creek", "source": "v1:water_creek", "category": "WATER", "icon": "STREAM", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["water", "stream", "forest", "flowing"], "is_initial": true,
+      "bed": {"start": 27, "length": 50, "crossfade": 3}
     },
     {
-      "id": "air_breeze", "source": "v1:air_breeze", "category": "AIR", "kind": "BED", "license": "OWN", "license_note": "TODO: confirm the source license",
+      "id": "air_breeze", "source": "v1:air_breeze", "category": "AIR", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
       "tags": ["wind", "breeze", "calm", "outdoors"], "is_initial": true,
-      "bed": {"start": 5, "length": 45, "crossfade": 3}
+      "bed": {"start": 2.5, "length": 40.75, "crossfade": 4}
     },
     {
-      "id": "nature_crickets", "source": "v1:nature_crickets", "category": "NATURE", "icon": "INSECT", "kind": "BED", "license": "OWN", "license_note": "TODO: confirm the source license",
-      "tags": ["crickets", "night", "summer", "insects"],
-      "bed": {"start": 1, "length": 26, "crossfade": 2}
+      "id": "nature_crickets", "source": "v1:nature_crickets", "category": "NATURE", "icon": "INSECT", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["crickets", "night", "summer", "insects"], "is_initial": true,
+      "bed": {"start": 4.5, "length": 23, "crossfade": 2}
     },
     {
-      "id": "nature_campfire", "source": "v1:nature_campfire", "category": "NATURE", "icon": "FIRE", "kind": "BED", "license": "OWN", "license_note": "TODO: confirm the source license",
-      "tags": ["fire", "campfire", "crackle", "warm", "night"],
-      "bed": {"start": 5, "length": 50, "crossfade": 3}
+      "id": "nature_campfire", "source": "v1:nature_campfire", "category": "NATURE", "icon": "FIRE", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["fire", "campfire", "crackle", "warm", "night"], "is_initial": true, "filter": "alimiter=limit=0.3:attack=1:release=30:level=disabled",
+      "bed": {"start": 3.75, "length": 50, "crossfade": 3}, "note": "The limiter takes about 10 dB off the loudest pops so the fire can reach the bed loudness (crest 29 -> 24 dB)."
     },
     {
-      "id": "city_cafe", "source": "v1:city_cafe", "category": "CITY", "icon": "CAFE", "kind": "BED", "license": "OWN", "license_note": "TODO: confirm the source license",
-      "tags": ["cafe", "coffee", "people", "chatter", "focus"],
-      "bed": {"start": 3, "length": 38, "crossfade": 3}
+      "id": "city_cafe", "source": "v1:city_cafe", "category": "CITY", "icon": "CAFE", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["cafe", "coffee", "people", "chatter", "focus"], "is_initial": true,
+      "bed": {"start": 0.5, "length": 40, "crossfade": 3}
     },
     {
-      "id": "travel_train", "source": "v1:travel_train", "category": "TRAVEL", "icon": "TRAIN", "kind": "BED", "license": "OWN", "license_note": "TODO: confirm the source license",
-      "tags": ["train", "journey", "rhythm", "travel"],
-      "bed": {"start": 10, "length": 50, "crossfade": 3}
+      "id": "travel_train", "source": "v1:travel_train", "category": "TRAVEL", "icon": "TRAIN", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["train", "journey", "rhythm", "travel"], "is_initial": true,
+      "bed": {"start": 39.5, "length": 53.5, "crossfade": 3}
     },
     {
-      "id": "noise_brown", "source": "v1:noise_brown", "category": "NOISE", "kind": "BED", "license": "OWN", "license_note": "TODO: confirm the source license",
-      "tags": ["brown noise", "deep", "focus", "sleep"],
-      "bed": {"start": 1, "length": 30, "crossfade": 2}
+      "id": "noise_brown", "source": "v1:noise_brown", "category": "NOISE", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["brown noise", "deep", "focus", "sleep"], "is_initial": true,
+      "bed": {"start": 2, "length": 30, "crossfade": 2}
     },
     {
-      "id": "noise_fan", "source": "v1:noise_fan", "category": "NOISE", "icon": "FAN", "kind": "BED", "license": "OWN", "license_note": "TODO: confirm the source license",
-      "tags": ["fan", "hum", "white noise", "sleep"],
-      "bed": {"start": 1, "length": 32, "crossfade": 2}
+      "id": "noise_fan", "source": "v1:noise_fan", "category": "NOISE", "icon": "FAN", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["fan", "hum", "white noise", "sleep"], "is_initial": true,
+      "bed": {"start": 14.5, "length": 17.5, "crossfade": 2}
     },
     {
-      "id": "nature_birds", "source": "v1:nature_birds", "category": "NATURE", "icon": "BIRD", "kind": "EVENT", "license": "OWN", "license_note": "TODO: confirm the source license",
-      "tags": ["birds", "forest", "morning", "birdsong"], "default_frequency": "NORMAL", "is_initial": true,
+      "id": "nature_birds", "source": "v1:nature_birds", "category": "NATURE", "icon": "BIRD", "kind": "EVENT", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)", "default_frequency": "NORMAL",
+      "tags": ["birds", "forest", "morning", "birdsong"], "is_initial": true,
       "detect": {"count": 4, "min_length": 0.4, "max_length": 4}
     },
     {
-      "id": "rain_thunder", "source": "v1:rain_thunder", "category": "RAIN", "icon": "THUNDER", "kind": "EVENT", "license": "OWN", "license_note": "TODO: confirm the source license",
-      "tags": ["thunder", "storm", "rumble"], "default_frequency": "RARE", "is_initial": true,
+      "id": "rain_thunder", "source": "v1:rain_thunder", "category": "RAIN", "icon": "THUNDER", "kind": "EVENT", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)", "default_frequency": "RARE",
+      "tags": ["thunder", "storm", "rumble"], "is_initial": true,
       "detect": {"count": 3, "min_length": 1.0, "max_length": 8}
     },
     {
-      "id": "zen_wind_chime", "source": "v1:zen_wind_chime", "category": "ZEN", "icon": "BELL", "kind": "EVENT", "license": "OWN", "license_note": "TODO: confirm the source license",
-      "tags": ["wind chime", "chimes", "porch", "calm"], "default_frequency": "NORMAL",
+      "id": "zen_wind_chime", "source": "v1:zen_wind_chime", "category": "ZEN", "icon": "BELL", "kind": "EVENT", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)", "default_frequency": "NORMAL",
+      "tags": ["wind chime", "chimes", "porch", "calm"], "is_initial": true,
       "detect": {"count": 3, "min_length": 0.5, "max_length": 5}
     },
     {
-      "id": "city_bells", "source": "v1:city_bells", "category": "CITY", "icon": "BELL", "kind": "EVENT", "license": "OWN", "license_note": "TODO: confirm the source license",
-      "tags": ["church bells", "town", "distant"], "default_frequency": "RARE",
+      "id": "city_bells", "source": "v1:city_bells", "category": "CITY", "icon": "BELL", "kind": "EVENT", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)", "default_frequency": "RARE",
+      "tags": ["church bells", "town", "distant"], "is_initial": true,
       "clips": [{"start": 0, "length": 9.5}]
     },
     {
-      "id": "zen_tibetan_bowl", "source": "v1:zen_tibetan_bowl", "category": "ZEN", "icon": "MEDITATION", "kind": "EVENT", "license": "OWN", "license_note": "TODO: confirm the source license",
-      "tags": ["singing bowl", "meditation", "ring"], "default_frequency": "RARE",
-      "detect": {"count": 3, "min_length": 1.0, "max_length": 9}
+      "id": "zen_tibetan_bowl", "source": "v1:zen_tibetan_bowl", "category": "ZEN", "icon": "MEDITATION", "kind": "EVENT", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)", "default_frequency": "RARE",
+      "tags": ["singing bowl", "meditation", "ring"], "is_initial": true,
+      "detect": {"count": 3, "min_length": 1.0, "max_length": 9}, "limits": {"floor_below_peak_db": -5}, "note": "A bowl rings on through the clip; its quietest part is the ring, not background noise."
+    },
+    {
+      "id": "rain_tent", "source": "v1:rain_tent", "category": "RAIN", "icon": "RAIN", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["rain", "tent", "camping", "sleep"], "is_initial": true,
+      "bed": {"start": 43.5, "length": 36, "crossfade": 3}
+    },
+    {
+      "id": "rain_heavy", "source": "v1:rain_heavy", "category": "RAIN", "icon": "RAIN", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["rain", "heavy", "downpour", "storm"], "is_initial": true,
+      "bed": {"start": 12.25, "length": 14, "crossfade": 2}
+    },
+    {
+      "id": "rain_window", "source": "v1:rain_window", "category": "RAIN", "icon": "WATER_DROP", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["rain", "window", "indoors", "cozy"], "is_initial": true,
+      "bed": {"start": 8, "length": 50, "crossfade": 3}
+    },
+    {
+      "id": "rain_roof", "source": "v1:rain_roof", "category": "RAIN", "icon": "RAIN", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["rain", "roof", "drops", "sleep"], "is_initial": true,
+      "bed": {"start": 6.25, "length": 55, "crossfade": 3}
+    },
+    {
+      "id": "rain_forest", "source": "v1:rain_forest", "category": "RAIN", "icon": "FOREST", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["rain", "forest", "leaves", "nature"], "is_initial": true,
+      "bed": {"start": 10.25, "length": 50, "crossfade": 3}
+    },
+    {
+      "id": "air_howling", "source": "v1:air_howling", "category": "AIR", "icon": "STORM", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["wind", "howling", "winter", "storm"], "is_initial": true,
+      "bed": {"start": 3, "length": 31.25, "crossfade": 3}
+    },
+    {
+      "id": "air_strong", "source": "v1:air_strong", "category": "AIR", "icon": "WIND", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["wind", "strong", "gusts", "outdoors"], "is_initial": true,
+      "bed": {"start": 9.75, "length": 55, "crossfade": 3}
+    },
+    {
+      "id": "air_snowstorm", "source": "v1:air_snowstorm", "category": "AIR", "icon": "SNOW", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["snow", "blizzard", "wind", "winter"], "is_initial": true,
+      "bed": {"start": 1.75, "length": 12.75, "crossfade": 2}
+    },
+    {
+      "id": "water_deep", "source": "v1:water_deep", "category": "WATER", "icon": "WATER_DROP", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["underwater", "deep", "muffled", "sleep"], "is_initial": true,
+      "bed": {"start": 3, "length": 39.5, "crossfade": 3}
+    },
+    {
+      "id": "water_river", "source": "v1:water_river", "category": "WATER", "icon": "STREAM", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["river", "flowing", "water", "calm"], "is_initial": true,
+      "bed": {"start": 2.75, "length": 17.25, "crossfade": 2}
+    },
+    {
+      "id": "water_waterfall", "source": "v1:water_waterfall", "category": "WATER", "icon": "STREAM", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["waterfall", "rushing", "water", "nature"], "is_initial": true,
+      "bed": {"start": 2, "length": 26, "crossfade": 2}
+    },
+    {
+      "id": "city_library", "source": "v1:city_library", "category": "CITY", "icon": "CITY", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["library", "quiet", "study", "focus"], "is_initial": true,
+      "bed": {"start": 25, "length": 18.75, "crossfade": 2}, "note": "25-46 s is a stretch without the loud moments at 14, 46, 50, 53 and 66 s."
+    },
+    {
+      "id": "travel_ship", "source": "v1:travel_ship", "category": "TRAVEL", "icon": "BOAT", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["ship", "engine", "hum", "sea"], "is_initial": true,
+      "bed": {"start": 1.5, "length": 4.5, "crossfade": 1.5}
+    },
+    {
+      "id": "travel_plane_cabin", "source": "v1:travel_plane_cabin", "category": "TRAVEL", "icon": "PLANE", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["plane", "cabin", "hum", "flight"], "is_initial": true,
+      "bed": {"start": 4, "length": 50, "crossfade": 3}
+    },
+    {
+      "id": "travel_car", "source": "v1:travel_car", "category": "TRAVEL", "icon": "CAR", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["car", "road", "drive", "night"], "is_initial": true,
+      "bed": {"start": 26.25, "length": 13, "crossfade": 2}
+    },
+    {
+      "id": "nature_leaves", "source": "v1:nature_leaves", "category": "NATURE", "icon": "LEAF", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["leaves", "rustling", "trees", "wind"], "is_initial": true,
+      "bed": {"start": 3.5, "length": 44.25, "crossfade": 3}, "limits": {"burst_db": 16}, "note": "Gusts make the leaves rustle louder for a moment."
+    },
+    {
+      "id": "nature_meadow", "source": "v1:nature_meadow", "category": "NATURE", "icon": "GRASS", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["meadow", "grass", "summer", "insects"], "is_initial": true,
+      "bed": {"start": 59.25, "length": 10, "crossfade": 2}, "note": "59-71 s is the only stretch without the loud calls that come every ~12 s."
+    },
+    {
+      "id": "noise_white", "source": "v1:noise_white", "category": "NOISE", "icon": "NOISE", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["white noise", "static", "focus", "sleep"], "is_initial": true,
+      "bed": {"start": 2, "length": 26, "crossfade": 2}
+    },
+    {
+      "id": "noise_ac", "source": "v1:noise_ac", "category": "NOISE", "icon": "FAN", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["air conditioner", "hum", "office", "focus"], "is_initial": true,
+      "bed": {"start": 2.75, "length": 18, "crossfade": 2}
+    },
+    {
+      "id": "noise_washing_machine", "source": "v1:noise_washing_machine", "category": "NOISE", "icon": "NOISE", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["washing machine", "hum", "home", "rhythm"], "is_initial": true,
+      "bed": {"start": 21.75, "length": 11.75, "crossfade": 2}
+    },
+    {
+      "id": "asmr_cat_purr", "source": "v1:asmr_cat_purr", "category": "ASMR", "icon": "ANIMAL", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["cat", "purr", "cozy", "calm"], "is_initial": true,
+      "bed": {"start": 28.75, "length": 50, "crossfade": 3}
+    },
+    {
+      "id": "asmr_typing", "source": "v1:asmr_typing", "category": "ASMR", "icon": "KEYBOARD", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["typing", "keyboard", "office", "focus"], "is_initial": true, "filter": "alimiter=limit=0.2:attack=1:release=30:level=disabled",
+      "bed": {"start": 8.5, "length": 39.75, "crossfade": 2}, "note": "The limiter takes the sharpest keystrokes down so typing can reach the bed loudness (crest 34 -> 25 dB)."
+    },
+    {
+      "id": "music_piano", "source": "v1:music_piano", "category": "MUSIC", "icon": "PIANO", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["piano", "music", "calm", "lullaby"], "is_initial": true,
+      "bed": {"start": 2.8, "length": 14.45, "crossfade": 1.5}, "limits": {"seam_level_db": 4.5}, "note": "The playing grows louder towards the end, so the loop comes back about 3.5 dB softer. Free-time piano with no repeat; the seam is where the chords of the loop's end match its start best."
+    },
+    {
+      "id": "music_lofi", "source": "v1:music_lofi", "category": "MUSIC", "icon": "MUSIC", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["lofi", "beats", "music", "study"], "is_initial": true,
+      "bed": {"start": 0.023021, "length": 5.647059, "crossfade": 0}, "limits": {"seam_level_db": 10, "seam_step_db": 6, "dropout_db": 20}, "note": "Level follows the beat, so the seam level and gap limits are loosened. Already a loop: two bars at 85 BPM (5.647 s) after the mp3's 1105-sample encoder delay; played as it is."
+    },
+    {
+      "id": "music_ambient", "source": "v1:music_ambient", "category": "MUSIC", "icon": "MUSIC", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["ambient", "pads", "music", "meditation"], "is_initial": true,
+      "bed": {"start": 0.3, "length": 13.35, "crossfade": 2.5}, "note": "Pads; the seam is where the chords of the loop's end match its start best."
+    },
+    {
+      "id": "music_box", "source": "v1:music_box", "category": "MUSIC", "icon": "MUSIC", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["music box", "lullaby", "melody", "sleep"], "is_initial": true,
+      "bed": {"start": 2.75, "length": 40.8214, "crossfade": 1.5}, "note": "The melody repeats every 40.82 s; the loop is exactly one round of it."
+    },
+    {
+      "id": "music_handpan", "source": "v1:music_handpan", "category": "MUSIC", "icon": "MUSIC", "kind": "BED", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)",
+      "tags": ["handpan", "music", "calm", "meditation"], "is_initial": true,
+      "bed": {"start": 1.0, "length": 39.2, "crossfade": 0.3}, "limits": {"seam_level_db": 40, "seam_step_db": 40, "dropout_db": 35}, "note": "The seam is a rest between phrases, so it is quiet before and loud after by design. The whole piece, from just before its first note to the last decay; the seam falls in a rest."
+    },
+    {
+      "id": "nature_frogs", "source": "v1:nature_frogs", "category": "NATURE", "icon": "ANIMAL", "kind": "EVENT", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)", "default_frequency": "NORMAL",
+      "tags": ["frogs", "night", "pond", "summer"], "is_initial": true,
+      "detect": {"count": 4, "min_length": 0.3, "max_length": 4}
+    },
+    {
+      "id": "nature_seagulls", "source": "v1:nature_seagulls", "category": "NATURE", "icon": "BIRD", "kind": "EVENT", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)", "default_frequency": "NORMAL",
+      "tags": ["seagulls", "beach", "sea", "birds"], "is_initial": true,
+      "detect": {"count": 4, "min_length": 0.4, "max_length": 4}, "limits": {"lead_silence_s": 0.6}, "note": "One call starts softly far away."
+    },
+    {
+      "id": "asmr_page_turn", "source": "v1:asmr_page_turn", "category": "ASMR", "icon": "ASMR", "kind": "EVENT", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)", "default_frequency": "NORMAL",
+      "tags": ["page", "book", "paper", "study"], "is_initial": true,
+      "detect": {"count": 4, "min_length": 0.3, "max_length": 2.5}, "limits": {"lead_silence_s": 1.0, "lufs_shortfall_db": 8}, "note": "A page rustles softly before it snaps; the snap is a sharp peak."
+    },
+    {
+      "id": "asmr_pencil", "source": "v1:asmr_pencil", "category": "ASMR", "icon": "ASMR", "kind": "EVENT", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)", "default_frequency": "NORMAL",
+      "tags": ["pencil", "writing", "paper", "study"], "is_initial": true,
+      "clips": [{"start": 5.0, "length": 2.5}, {"start": 20.0, "length": 2.5}, {"start": 35.0, "length": 2.5}]
+    },
+    {
+      "id": "zen_crystal_bowl", "source": "v1:zen_crystal_bowl", "category": "ZEN", "icon": "MEDITATION", "kind": "EVENT", "license": "OWN", "license_note": "v1 recording; the owner confirmed the right to use it (2026-12-17)", "default_frequency": "RARE",
+      "tags": ["crystal bowl", "meditation", "ring", "calm"], "is_initial": true,
+      "clips": [{"start": 0.3, "length": 6.0}, {"start": 56.5, "length": 8.5}], "note": "One bowl played for a minute with no single strikes; the clips are its swell and its ring-out."
+    },
+    {
+      "id": "owl", "source": "raw/owl.ogg", "category": "NATURE", "icon": "NIGHT", "kind": "EVENT", "license": "CC0", "license_note": "CC0 1.0, read on the page on 2026-12-17. Source: the page's public HQ preview (the original file needs a login).", "default_frequency": "RARE",
+      "names": {"en": "Owl", "tr": "Baykuş", "es": "Búho", "de": "Eule", "fr": "Hibou", "pt": "Coruja", "it": "Gufo", "nl": "Uil", "sv": "Uggla", "hi": "उल्लू", "ja": "フクロウ", "ko": "부엉이"}, "attribution": {"title": "OwlAndTheHarvestMoon.wav", "author": "Sclolex", "url": "https://freesound.org/people/Sclolex/sounds/363472/"},
+      "tags": ["owl", "night", "forest", "hoot"], "is_initial": true, "filter": "highpass=f=120,lowpass=f=1200",
+      "clips": [{"start": 1.15, "length": 3.0}, {"start": 6.0, "length": 3.0}, {"start": 10.8, "length": 3.0}, {"start": 16.0, "length": 3.0}], "note": "raw/owl.ogg holds four hoot calls (6.5-11.5, 26-31, 59.5-64.5 and 71.5-76.5 s of the preview), mono, Opus 128k. The low-pass keeps the hoot and drops the crickets behind it."
+    },
+    {
+      "id": "foghorn", "source": "raw/foghorn.ogg", "category": "TRAVEL", "icon": "BOAT", "kind": "EVENT", "license": "CC0", "license_note": "CC0 1.0, read on the page on 2026-12-17. Source: the page's public HQ preview (the original file needs a login).", "default_frequency": "RARE",
+      "names": {"en": "Foghorn", "tr": "Sis Düdüğü", "es": "Sirena de niebla", "de": "Nebelhorn", "fr": "Corne de brume", "pt": "Buzina de nevoeiro", "it": "Sirena da nebbia", "nl": "Misthoorn", "sv": "Mistlur", "hi": "कोहरे का भोंपू", "ja": "霧笛", "ko": "안개 경적"}, "attribution": {"title": "S32-03 Two tone foghorn.wav", "author": "craigsmith", "url": "https://freesound.org/s/675698/"},
+      "tags": ["foghorn", "ship", "harbor", "sea"], "is_initial": true,
+      "clips": [{"start": 0, "length": 2.88}], "limits": {"floor_below_peak_db": -2}, "note": "The horn is one held tone; its quietest part is the tone, not background noise."
+    },
+    {
+      "id": "clock_tick", "source": "raw/clock_tick.ogg", "category": "ASMR", "kind": "BED", "license": "CC0", "license_note": "CC0 1.0, read on the page on 2026-12-17. Source: the page's public HQ preview (the original file needs a login).",
+      "names": {"en": "Ticking Clock", "tr": "Saat Tıkırtısı", "es": "Tictac del reloj", "de": "Tickende Uhr", "fr": "Tic-tac d'horloge", "pt": "Tique-taque do relógio", "it": "Ticchettio dell'orologio", "nl": "Tikkende klok", "sv": "Tickande klocka", "hi": "घड़ी की टिक-टिक", "ja": "時計の音", "ko": "시계 초침 소리"}, "attribution": {"title": "Alarm clock ticking.wav", "author": "straget", "url": "https://freesound.org/people/straget/sounds/408741/"},
+      "tags": ["clock", "ticking", "office", "focus"], "is_initial": true, "rhythmic": true,
+      "bed": {"start": 0, "length": 10.0085, "crossfade": 0}, "limits": {"burst_db": 40, "dropout_db": 60, "seam_step_db": 40, "seam_level_db": 40}, "note": "Ten ticks a second apart; the file already loops (the tick across the seam is 1.004 s). Ticks are bursts over near silence by nature, so only the rhythm and click limits apply."
+    },
+    {
+      "id": "vinyl_crackle", "source": "raw/vinyl_crackle.ogg", "category": "MUSIC", "icon": "MUSIC", "kind": "BED", "license": "CC0", "license_note": "CC0 1.0, read on the page on 2026-12-17. Source: the page's public HQ preview (the original file needs a login).",
+      "names": {"en": "Vinyl Crackle", "tr": "Plak Cızırtısı", "es": "Crepitar de vinilo", "de": "Vinylknistern", "fr": "Craquement de vinyle", "pt": "Chiado de vinil", "it": "Fruscio del vinile", "nl": "Vinylgeruis", "sv": "Vinylknaster", "hi": "विनाइल की चरचराहट", "ja": "レコードのノイズ", "ko": "LP 잡음"}, "attribution": {"title": "Vinyl Record Crackle Loop", "author": "OwlStorm", "url": "https://www.freesound.org/people/OwlStorm/sounds/371583/"},
+      "tags": ["vinyl", "crackle", "record", "lofi"], "is_initial": true, "filter": "alimiter=limit=0.0625:attack=1:release=30:level=disabled", "peak_ceiling_db": -4,
+      "bed": {"start": 0, "length": 5.107, "crossfade": 0}, "limits": {"seam_step_db": 6}, "note": "Made to loop; played as it is. The limiter takes the loudest pops down so the crackle is not much quieter than other beds (crest 38 -> 26 dB). Opus lifts its short pops by about 2 dB, so its peak ceiling is lower. A pop next to the seam makes the 100 ms step there a little larger than elsewhere."
     }
   ]
 }
