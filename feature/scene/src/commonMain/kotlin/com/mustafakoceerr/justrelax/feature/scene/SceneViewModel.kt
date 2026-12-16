@@ -28,6 +28,8 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.scan
 import kotlinx.coroutines.flow.stateIn
@@ -63,28 +65,34 @@ class SceneViewModel(
         data class Saved(val id: Long) : NameRef
     }
 
-    /** [ref] and the sounds it was chosen for are carried from one scene to the next. */
+    /**
+     * [ref] and the sounds it was chosen for are carried from one scene to the next. The scene
+     * travels with its name, so new layers never show up beside the old name. Null [scene] is the
+     * start, before anything has been read.
+     */
     private data class NameState(
         val ref: NameRef? = null,
         val sounds: Set<String> = emptySet(),
         val name: SceneName = SceneName(),
+        val scene: Scene? = null,
     )
 
     /** Eagerly, so the name that sticks is not forgotten when nothing is collecting for a while. */
-    private val sceneName: StateFlow<SceneName> =
+    private val namedScene: StateFlow<NameState?> =
         combine(sceneRepository.scene, savedSceneRepository.getSavedScenes(), ::Pair)
             .scan(NameState()) { previous, (scene, saved) -> nameOf(previous, scene, saved, PresetScenes.all) }
-            .map { it.name }
-            .distinctUntilChanged()
-            .stateIn(viewModelScope, SharingStarted.Eagerly, SceneName())
+            .filter { it.scene != null }
+            .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     val uiState: StateFlow<SceneUiState> = combine(
         soundRepository.getSounds(),
-        sceneRepository.scene,
+        namedScene.filterNotNull(),
         playbackController.isPlaying,
         languageController.currentLanguage,
-        combine(screenState, sceneName, ::Pair),
-    ) { sounds, scene, isPlaying, language, (screen, name) ->
+        screenState,
+    ) { sounds, named, isPlaying, language, screen ->
+        val scene = checkNotNull(named.scene)
+        val name = named.name
         val soundsById = sounds.associateBy { it.id }
         SceneUiState(
             layers = scene.layers.mapNotNull { layer ->
@@ -233,7 +241,7 @@ class SceneViewModel(
             is NameRef.Preset -> SceneName(presetId = ref.id)
             null -> SceneName()
         }
-        return NameState(ref, sounds, name)
+        return NameState(ref, sounds, name, scene)
     }
 
     private companion object {

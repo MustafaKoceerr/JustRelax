@@ -135,10 +135,11 @@ private fun Setup(onStart: (seconds: Long) -> Unit) {
             PRESET_MINUTES.forEach { minutes ->
                 val seconds = minutes * 60L
                 val description = stringResource(R.string.scene_timer_set_cd, spokenDuration(seconds))
-                FilterChip(
-                    selected = false,
+                // An action, so it is read as a button; colored like the unselected "Other" chip beside it.
+                AssistChip(
                     onClick = { onStart(seconds) },
-                    border = FilterChipDefaults.filterChipBorder(enabled = true, selected = false, borderColor = cardOutline()),
+                    border = AssistChipDefaults.assistChipBorder(enabled = true, borderColor = cardOutline()),
+                    colors = AssistChipDefaults.assistChipColors(labelColor = MaterialTheme.colorScheme.onSurfaceVariant),
                     label = { Text(formatDurationVerbose(seconds)) },
                     modifier = Modifier.semantics { contentDescription = description },
                 )

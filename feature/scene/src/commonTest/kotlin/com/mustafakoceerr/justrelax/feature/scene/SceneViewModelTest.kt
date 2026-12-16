@@ -21,6 +21,8 @@ import com.mustafakoceerr.justrelax.core.testing.testSound
 import app.cash.turbine.test
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import com.mustafakoceerr.justrelax.core.model.SavedScene
 import com.mustafakoceerr.justrelax.core.model.soundscape.Layer
 import com.mustafakoceerr.justrelax.core.model.soundscape.Scene
@@ -524,6 +526,23 @@ class SceneViewModelTest {
         advanceUntilIdle()
 
         assertEquals("Rainy", viewModel.miniPlayer.value.savedName)
+    }
+
+    @Test
+    fun newLayers_neverShowUpWithTheOldName() = runMainTest {
+        val viewModel = tentRain()
+        val seen = mutableListOf<SceneUiState>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect { seen += it } }
+        val players = mutableListOf<MiniPlayerUiState>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.miniPlayer.collect { players += it } }
+        assertEquals("tent_rain", seen.last().presetId)
+
+        scene.toggle("fire")
+        advanceUntilIdle()
+
+        assertNull(seen.last().presetId)
+        assertTrue(seen.none { state -> state.layers.any { it.soundId == "fire" } && state.presetId != null })
+        assertTrue(players.none { it.names.contains("fire") && it.presetId != null })
     }
 
     // --- The sleep timer
