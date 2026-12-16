@@ -49,6 +49,8 @@ include(":core:data")
 include(":core:media")
 include(":core:analytics")
 
+include(":feature:home")
+include(":feature:home:ui")
 include(":feature:settings")
 include(":feature:settings:ui")
 include(":feature:scene")

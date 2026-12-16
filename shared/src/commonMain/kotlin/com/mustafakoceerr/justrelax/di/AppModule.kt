@@ -12,6 +12,7 @@ import com.mustafakoceerr.justrelax.core.analytics.di.analyticsModule
 import com.mustafakoceerr.justrelax.feature.mysounds.di.mySoundsModule
 import com.mustafakoceerr.justrelax.feature.freesound.di.freesoundModule
 import com.mustafakoceerr.justrelax.feature.ai.di.aiModule
+import com.mustafakoceerr.justrelax.feature.home.di.homeModule
 import com.mustafakoceerr.justrelax.feature.library.di.libraryModule
 import com.mustafakoceerr.justrelax.feature.mixer.di.mixerModule
 import com.mustafakoceerr.justrelax.feature.scene.di.sceneModule
@@ -47,6 +48,7 @@ val appModules: List<Module>
 
         appModule,
 
+        homeModule,
         libraryModule,
         settingsModule,
         sceneModule,

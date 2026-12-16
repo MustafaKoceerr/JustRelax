@@ -4,7 +4,8 @@
     python3 tools/strings/strings.py xcstrings --check   # fails if the catalog is out of date (CI)
     python3 tools/strings/strings.py android <composeResources> <res>
 
-`xcstrings` reads every module's src/main/res/values*/strings.xml and writes
+`xcstrings` reads every module's src/main/res/values*/strings.xml, and tools/strings/ios-only/<module>/
+values*/strings.xml (text that only iOS shows, moved there when Android dropped it), and writes
 iosApp/iosApp/Localizable.xcstrings: Android escapes are undone and format arguments get Swift
 specifiers (%1$s -> %1$@, %1$d -> %1$lld). A key must mean the same in every module.
 
@@ -91,14 +92,17 @@ def catalog_json(res_dirs: list[Path]) -> str:
     return json.dumps(catalog, ensure_ascii=False, indent=2, separators=(",", " : ")) + "\n"
 
 
-def _res_dirs() -> list[Path]:
-    return sorted(p for p in _ROOT.glob("**/src/main/res") if "build" not in p.relative_to(_ROOT).parts)
+def res_dirs(root: Path = _ROOT) -> list[Path]:
+    """Every module's src/main/res, and each tools/strings/ios-only/<module> folder (strings only iOS uses)."""
+    android = (p for p in root.glob("**/src/main/res") if "build" not in p.relative_to(root).parts)
+    ios_only = (p for p in (root / "tools" / "strings" / "ios-only").glob("*") if p.is_dir())
+    return sorted([*android, *ios_only])
 
 
 if __name__ == "__main__":
     command = sys.argv[1] if len(sys.argv) > 1 else ""
     if command == "xcstrings":
-        text = catalog_json(_res_dirs())
+        text = catalog_json(res_dirs())
         if "--check" in sys.argv:
             if not _CATALOG.exists() or _CATALOG.read_text(encoding="utf-8") != text:
                 sys.exit(f"{_CATALOG} is out of date; run: python3 tools/strings/strings.py xcstrings")

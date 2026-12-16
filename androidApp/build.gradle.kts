@@ -109,6 +109,7 @@ dependencies {
     implementation(projects.core.data)
     implementation(projects.core.network)
 
+    implementation(projects.feature.home.ui)
     implementation(projects.feature.library.ui)
     implementation(projects.feature.mixer.ui)
     implementation(projects.feature.saved.ui)
