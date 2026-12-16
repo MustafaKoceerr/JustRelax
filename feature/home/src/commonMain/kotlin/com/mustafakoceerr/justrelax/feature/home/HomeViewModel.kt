@@ -169,9 +169,10 @@ class HomeViewModel(
     )
 
     /**
-     * The card for the scene in the player: a preset or a saved scene with the same sounds, or the
-     * preset whose sounds the player could only partly set up. The card tapped last wins among
-     * matches; with no tap to go by, a preset before saved scenes, the newest saved scene first.
+     * The card for the scene in the player. The card tapped last wins if its scene has the playing
+     * sounds (a preset also with the exact set the player could set up for it). Otherwise, the same
+     * rule as the player's: a saved scene exactly like it (levels and frequencies too), then such a
+     * preset, then a saved scene with the same sounds (the newest), then such a preset.
      */
     private fun current(scene: Scene, isPlaying: Boolean, choice: Choice?, partial: Partial?, saved: List<SavedScene>): Current {
         if (scene.layers.isEmpty()) return Current()
@@ -185,7 +186,11 @@ class HomeViewModel(
             choice is Choice.Saved -> savedMatches.find { it.id == choice.id }?.let(::savedCard)
             choice is Choice.Preset && preset?.id == choice.id -> presetCard
             else -> null
-        } ?: presetCard ?: savedMatches.firstOrNull()?.let(::savedCard) ?: Current()
+        } ?: savedMatches.find { it.scene.isExactly(scene) }?.let(::savedCard)
+            ?: presetCard?.takeIf { preset?.scene?.isExactly(scene) == true }
+            ?: savedMatches.firstOrNull()?.let(::savedCard)
+            ?: presetCard
+            ?: Current()
     }
 
     private fun groupsAt(hour: Int): List<PresetGroup> {
@@ -203,3 +208,6 @@ class HomeViewModel(
 }
 
 private val Scene.soundIds: Set<String> get() = layers.mapTo(mutableSetOf()) { it.soundId }
+
+/** The same layers with the same levels and frequencies, in any order. */
+private fun Scene.isExactly(other: Scene): Boolean = layers.toSet() == other.layers.toSet()

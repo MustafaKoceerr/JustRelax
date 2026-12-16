@@ -1,5 +1,6 @@
 package com.mustafakoceerr.justrelax.feature.home
 
+import com.mustafakoceerr.justrelax.core.data.preset.PresetScenes
 import com.mustafakoceerr.justrelax.core.data.repository.InMemorySceneRepository
 import com.mustafakoceerr.justrelax.core.model.SavedScene
 import com.mustafakoceerr.justrelax.core.model.SceneMood
@@ -381,5 +382,53 @@ class HomeViewModelTest {
         assertTrue(playback.isPlaying.value)
         assertEquals(emptyList(), playedFresh)
         assertEquals(0.1f, scenes.scene.value.layer("travel_train")?.volume)
+    }
+
+    private val tentPreset = PresetScenes.all.single { it.id == "tent_rain" }.scene
+    private val tentChanged = Scene(listOf(Layer.Bed("rain_tent", 0.2f), Layer.Bed("nature_crickets", 0.6f), Layer.Event("rain_thunder", 0.4f, EventFrequency.RARE)))
+
+    @Test
+    fun onANewStart_aPresetSavedWithChangedLevels_isTheSavedCard_whenTheSceneIsExactlyThat() = runMainTest {
+        saved.scenes.value = listOf(savedScene(5, tentChanged))
+        scenes.replaceWith(Scene(tentChanged.layers.reversed()))
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        assertEquals(CurrentSaved(5, isPlaying = false), viewModel.uiState.value.currentSaved)
+        assertNull(viewModel.uiState.value.current)
+    }
+
+    @Test
+    fun onANewStart_anUnchangedPreset_isThePresetCard_evenWithASavedSceneOfTheSameSounds() = runMainTest {
+        saved.scenes.value = listOf(savedScene(5, tentChanged))
+        scenes.replaceWith(tentPreset)
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        assertEquals(CurrentPreset("tent_rain", isPlaying = false), viewModel.uiState.value.current)
+        assertNull(viewModel.uiState.value.currentSaved)
+    }
+
+    @Test
+    fun onANewStart_aSavedSceneExactlyLikeThePreset_comesBeforeThePreset() = runMainTest {
+        saved.scenes.value = listOf(savedScene(5, tentPreset))
+        scenes.replaceWith(tentPreset)
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        assertEquals(CurrentSaved(5, isPlaying = false), viewModel.uiState.value.currentSaved)
+        assertNull(viewModel.uiState.value.current)
+    }
+
+    @Test
+    fun onANewStart_withNoExactMatch_theNewestSavedSceneOfTheSameSounds_comesBeforeThePreset() = runMainTest {
+        // Newest first, as the repository lists them.
+        saved.scenes.value = listOf(savedScene(9, tentChanged), savedScene(4, tentChanged))
+        scenes.replaceWith(tentSounds)
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        assertEquals(CurrentSaved(9, isPlaying = false), viewModel.uiState.value.currentSaved)
+        assertNull(viewModel.uiState.value.current)
     }
 }
