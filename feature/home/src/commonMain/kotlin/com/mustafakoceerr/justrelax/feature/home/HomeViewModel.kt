@@ -3,8 +3,10 @@ package com.mustafakoceerr.justrelax.feature.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mustafakoceerr.justrelax.core.data.preset.PresetScenes
+import com.mustafakoceerr.justrelax.core.data.repository.SavedSceneRepository
 import com.mustafakoceerr.justrelax.core.data.repository.SceneRepository
 import com.mustafakoceerr.justrelax.core.model.PresetScene
+import com.mustafakoceerr.justrelax.core.model.SavedScene
 import com.mustafakoceerr.justrelax.core.model.SceneMood
 import com.mustafakoceerr.justrelax.core.model.soundscape.Scene
 import com.mustafakoceerr.justrelax.core.model.soundscape.hasSameSoundsAs
@@ -36,6 +38,7 @@ fun interface DeviceTimeZone {
 class HomeViewModel(
     private val sceneRepository: SceneRepository,
     private val playbackController: PlaybackController,
+    savedSceneRepository: SavedSceneRepository,
     private val scenePlayer: ScenePlayer,
     private val clock: Clock,
     private val timeZone: DeviceTimeZone,
@@ -43,30 +46,46 @@ class HomeViewModel(
 
     private val presets = PresetScenes.all
 
-    /** Which card the user tapped last; it tells apart a saved scene and a preset with the same sounds. */
+    /** The card the user tapped last; it tells apart scenes made of the same sounds. */
     private sealed interface Choice {
         data class Preset(val id: String) : Choice
-        data object Saved : Choice
+        data class Saved(val id: Long) : Choice
     }
+
+    /** The sounds the player could set up for a preset that is missing some of them. */
+    private data class Partial(val presetId: String, val soundIds: Set<String>)
+
+    /** Which card the scene in the player belongs to. */
+    private data class Current(val preset: CurrentPreset? = null, val saved: CurrentSaved? = null)
 
     private val hour = MutableStateFlow(currentHour())
     private val choice = MutableStateFlow<Choice?>(null)
+    private val partial = MutableStateFlow<Partial?>(null)
     private val preparingId = MutableStateFlow<String?>(null)
     private val message = MutableStateFlow<HomeMessage?>(null)
+
+    /** Kept warm so a tap can tell at once whether its card is the one in the player. */
+    private val savedScenes: StateFlow<List<SavedScene>> = savedSceneRepository.getSavedScenes()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     private var playJob: Job? = null
     private var tapCount = 0
 
-    val uiState: StateFlow<HomeUiState> = combine(
-        hour,
-        combine(sceneRepository.scene, playbackController.isPlaying, choice, ::current),
-        preparingId,
-        message,
-    ) { hour, current, preparingId, message ->
+    private val current = combine(
+        sceneRepository.scene,
+        playbackController.isPlaying,
+        choice,
+        partial,
+        savedScenes,
+        ::current,
+    )
+
+    val uiState: StateFlow<HomeUiState> = combine(hour, current, preparingId, message) { hour, current, preparingId, message ->
         HomeUiState(
             greeting = greetingAt(hour),
             groups = groupsAt(hour),
-            current = current,
+            current = current.preset,
+            currentSaved = current.saved,
             preparingId = preparingId,
             message = message,
         )
@@ -87,49 +106,86 @@ class HomeViewModel(
      */
     fun onPresetClick(id: String) {
         val preset = presets.find { it.id == id } ?: return
-        val token = ++tapCount
-        playJob?.cancel()
+        val token = startTap()
+        val before = currentNow()
+        val previousChoice = choice.value
         choice.value = Choice.Preset(id)
 
-        val current = current(sceneRepository.scene.value, playbackController.isPlaying.value, choice.value)
-        if (current?.id == id) {
-            preparingId.value = null
-            if (current.isPlaying) playbackController.pause() else playbackController.play()
+        if (before.preset?.id == id) {
+            togglePlayback(before.preset.isPlaying)
             return
         }
 
         preparingId.value = id
         playJob = viewModelScope.launch {
             try {
-                if (!scenePlayer.play(preset.scene) && tapCount == token) message.value = HomeMessage.PlayFailed
+                val played = scenePlayer.play(preset.scene)
+                if (tapCount != token) return@launch
+                if (played) {
+                    partial.value = Partial(id, sceneRepository.scene.value.soundIds)
+                } else {
+                    choice.value = previousChoice
+                    message.value = HomeMessage.PlayFailed
+                }
             } finally {
                 if (tapCount == token) preparingId.value = null
             }
         }
     }
 
-    /** A saved scene was played or paused from this screen; it now owns the "playing" mark. */
-    fun onSavedMixChosen() {
-        ++tapCount
-        playJob?.cancel()
-        preparingId.value = null
-        choice.value = Choice.Saved
+    /**
+     * Pauses or resumes the saved scene if it is the one in the player (keeping the user's levels),
+     * otherwise asks [playFresh] to play it from what was saved.
+     */
+    fun onSavedClick(id: Long, playFresh: () -> Unit) {
+        startTap()
+        val before = currentNow()
+        choice.value = Choice.Saved(id)
+        if (before.saved?.id == id) togglePlayback(before.saved.isPlaying) else playFresh()
     }
 
     fun onMessageShown() {
         message.value = null
     }
 
+    /** Cancels a tap that is still preparing; returns the new tap's token. */
+    private fun startTap(): Int {
+        val token = ++tapCount
+        playJob?.cancel()
+        preparingId.value = null
+        return token
+    }
+
+    private fun togglePlayback(isPlaying: Boolean) {
+        if (isPlaying) playbackController.pause() else playbackController.play()
+    }
+
+    private fun currentNow() = current(
+        sceneRepository.scene.value,
+        playbackController.isPlaying.value,
+        choice.value,
+        partial.value,
+        savedScenes.value,
+    )
+
     /**
-     * The preset with the scene's sounds. The preset tapped last also counts while the scene holds
-     * only some of its sounds (the rest could not be prepared).
+     * The card for the scene in the player: a preset or a saved scene with the same sounds, or the
+     * preset whose sounds the player could only partly set up. The card tapped last wins among
+     * matches; with no tap to go by, a preset before saved scenes, the newest saved scene first.
      */
-    private fun current(scene: Scene, isPlaying: Boolean, choice: Choice?): CurrentPreset? {
-        if (scene.layers.isEmpty() || choice == Choice.Saved) return null
+    private fun current(scene: Scene, isPlaying: Boolean, choice: Choice?, partial: Partial?, saved: List<SavedScene>): Current {
+        if (scene.layers.isEmpty()) return Current()
         val preset = presets.find { it.scene.hasSameSoundsAs(scene) }
-            ?: (choice as? Choice.Preset)?.let { chosen -> presets.find { it.id == chosen.id } }
-                ?.takeIf { chosen -> scene.layers.all { chosen.scene.layer(it.soundId) != null } }
-        return preset?.let { CurrentPreset(it.id, isPlaying) }
+            ?: partial?.takeIf { it.soundIds == scene.soundIds }?.let { p -> presets.find { it.id == p.presetId } }
+        val savedMatches = saved.filter { it.scene.hasSameSoundsAs(scene) }
+        val presetCard = preset?.let { Current(preset = CurrentPreset(it.id, isPlaying)) }
+        fun savedCard(match: SavedScene) = Current(saved = CurrentSaved(match.id, isPlaying))
+
+        return when {
+            choice is Choice.Saved -> savedMatches.find { it.id == choice.id }?.let(::savedCard)
+            choice is Choice.Preset && preset?.id == choice.id -> presetCard
+            else -> null
+        } ?: presetCard ?: savedMatches.firstOrNull()?.let(::savedCard) ?: Current()
     }
 
     private fun groupsAt(hour: Int): List<PresetGroup> {
@@ -145,3 +201,5 @@ class HomeViewModel(
 
     private fun currentHour(): Int = clock.now().toLocalDateTime(timeZone.current()).hour
 }
+
+private val Scene.soundIds: Set<String> get() = layers.mapTo(mutableSetOf()) { it.soundId }

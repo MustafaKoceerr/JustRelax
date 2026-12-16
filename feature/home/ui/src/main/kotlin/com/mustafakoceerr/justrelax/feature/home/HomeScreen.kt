@@ -73,13 +73,10 @@ fun HomeRoute(onOpenSettings: () -> Unit, footer: @Composable () -> Unit = {}) {
     HomeScreen(
         uiState = uiState,
         saved = savedState.mixes,
-        savedPlayingId = uiState.savedPlayingMixId(savedState.playingMixId),
         onOpenSettings = onOpenSettings,
         onPresetClick = viewModel::onPresetClick,
-        onSavedClick = { id ->
-            viewModel.onSavedMixChosen()
-            savedViewModel.togglePlay(id)
-        },
+        // Paused or playing in the player: pause or resume it; otherwise play it as it was saved.
+        onSavedClick = { id -> viewModel.onSavedClick(id) { savedViewModel.playMix(id) } },
         onSavedDelete = savedViewModel::deleteMix,
         footer = footer,
     )
@@ -111,7 +108,6 @@ private fun SavedMessageEffect(state: SavedUiState, viewModel: SavedViewModel, s
 internal fun HomeScreen(
     uiState: HomeUiState,
     saved: List<SavedMixItem>,
-    savedPlayingId: Long?,
     onOpenSettings: () -> Unit,
     onPresetClick: (id: String) -> Unit,
     onSavedClick: (id: Long) -> Unit,
@@ -151,7 +147,13 @@ internal fun HomeScreen(
                 items(saved, key = { "saved_${it.id}" }) { mix ->
                     SavedCard(
                         mix = mix,
-                        isPlaying = mix.id == savedPlayingId,
+                        state = uiState.currentSaved?.takeIf { it.id == mix.id }.let { current ->
+                            when {
+                                current == null -> CardState.IDLE
+                                current.isPlaying -> CardState.PLAYING
+                                else -> CardState.PAUSED
+                            }
+                        },
                         onClick = onSavedClick,
                         onDelete = onSavedDelete,
                         modifier = Modifier.animateItem(),
@@ -186,7 +188,7 @@ internal fun HomeScreen(
 @Composable
 private fun SavedCard(
     mix: SavedMixItem,
-    isPlaying: Boolean,
+    state: CardState,
     onClick: (Long) -> Unit,
     onDelete: (Long) -> Unit,
     modifier: Modifier = Modifier,
@@ -195,7 +197,7 @@ private fun SavedCard(
         name = mix.title,
         // Keyed by name (unique per user), so an undone delete brings back the same cover.
         cover = remember(mix.title) { savedCover(mix.title.lowercase().hashCode().toLong()) },
-        state = if (isPlaying) CardState.PLAYING else CardState.IDLE,
+        state = state,
         onClick = { onClick(mix.id) },
         menu = remember(mix.id, onDelete) { CardMenu { onDelete(mix.id) } },
         modifier = modifier.testTag(HomeTestTags.saved(mix.id)),

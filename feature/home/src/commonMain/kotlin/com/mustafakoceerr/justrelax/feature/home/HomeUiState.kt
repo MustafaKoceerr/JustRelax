@@ -20,6 +20,9 @@ data class PresetGroup(val mood: SceneMood, val presets: List<PresetScene>)
 /** The ready-made scene that is in the player, playing or paused. */
 data class CurrentPreset(val id: String, val isPlaying: Boolean)
 
+/** The saved scene that is in the player, playing or paused. */
+data class CurrentSaved(val id: Long, val isPlaying: Boolean)
+
 /** A one-off message for the home screen; each platform turns it into its own text. */
 sealed interface HomeMessage {
     /** None of the scene's sounds could be prepared; what played before goes on. */
@@ -29,14 +32,10 @@ sealed interface HomeMessage {
 data class HomeUiState(
     val greeting: Greeting = Greeting.MORNING,
     val groups: List<PresetGroup> = emptyList(),
+    /** At most one of [current] and [currentSaved] is set. */
     val current: CurrentPreset? = null,
+    val currentSaved: CurrentSaved? = null,
     /** The ready-made scene whose sounds are being prepared after a tap. */
     val preparingId: String? = null,
     val message: HomeMessage? = null,
-) {
-    /**
-     * The saved scene to show as playing, given the one the saved scenes report ([fromSaved]). A
-     * ready-made scene in the player wins, so two cards with the same sounds never both say so.
-     */
-    fun savedPlayingMixId(fromSaved: Long?): Long? = fromSaved.takeIf { current == null }
-}
+)

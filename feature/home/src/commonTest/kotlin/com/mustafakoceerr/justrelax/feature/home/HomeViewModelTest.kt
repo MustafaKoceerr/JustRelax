@@ -1,6 +1,7 @@
 package com.mustafakoceerr.justrelax.feature.home
 
 import com.mustafakoceerr.justrelax.core.data.repository.InMemorySceneRepository
+import com.mustafakoceerr.justrelax.core.model.SavedScene
 import com.mustafakoceerr.justrelax.core.model.SceneMood
 import com.mustafakoceerr.justrelax.core.model.soundscape.EventFrequency
 import com.mustafakoceerr.justrelax.core.model.soundscape.Layer
@@ -9,11 +10,13 @@ import com.mustafakoceerr.justrelax.core.model.soundscape.SoundKind
 import com.mustafakoceerr.justrelax.core.playback.ScenePlayer
 import com.mustafakoceerr.justrelax.core.testing.fake.FakeClock
 import com.mustafakoceerr.justrelax.core.testing.fake.FakePlaybackController
+import com.mustafakoceerr.justrelax.core.testing.fake.FakeSavedSceneRepository
 import com.mustafakoceerr.justrelax.core.testing.fake.FakeSoundRepository
 import com.mustafakoceerr.justrelax.core.testing.observe
 import com.mustafakoceerr.justrelax.core.testing.runMainTest
 import com.mustafakoceerr.justrelax.core.testing.testSound
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.datetime.LocalDateTime
@@ -24,11 +27,12 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlin.time.Instant
 
 class HomeViewModelTest {
 
     // Tent in the rain: rain_tent, nature_crickets and rain_thunder. Night train: travel_train,
-    // rain_window and city_bells.
+    // rain_window and city_bells. Rainy café: city_cafe, rain_window and asmr_page_turn.
     private val sounds = FakeSoundRepository(
         listOf(
             testSound("rain_tent", localPath = "/sounds/rain_tent.ogg"),
@@ -36,10 +40,12 @@ class HomeViewModelTest {
             testSound("rain_thunder", localPath = "/sounds/rain_thunder.ogg", kind = SoundKind.EVENT),
             testSound("travel_train", localPath = "/sounds/travel_train.ogg"),
             testSound("rain_window", localPath = "/sounds/rain_window.ogg"),
+            testSound("city_cafe", localPath = "/sounds/city_cafe.ogg"),
         ),
     )
     private val scenes = InMemorySceneRepository(sounds)
     private val playback = FakePlaybackController()
+    private val saved = FakeSavedSceneRepository()
     private val clock = FakeClock(at(hour = 10))
     private var timeZone: TimeZone = TimeZone.UTC
 
@@ -48,6 +54,7 @@ class HomeViewModelTest {
     private fun TestScope.viewModel() = HomeViewModel(
         sceneRepository = scenes,
         playbackController = playback,
+        savedSceneRepository = saved,
         scenePlayer = ScenePlayer(scenes, sounds, playback),
         clock = clock,
         timeZone = { timeZone },
@@ -55,6 +62,21 @@ class HomeViewModelTest {
 
     private fun HomeViewModel.moods() = uiState.value.groups.map { it.mood }
     private fun ids() = scenes.scene.value.layers.map { it.soundId }.toSet()
+
+    private val tentSounds = Scene(listOf(Layer.Bed("rain_tent", 0.5f), Layer.Bed("nature_crickets", 0.5f), Layer.Event("rain_thunder", 0.5f, EventFrequency.RARE)))
+
+    private fun savedScene(id: Long, scene: Scene = tentSounds) =
+        SavedScene(id = id, name = "Mine $id", createdAt = Instant.DISTANT_PAST, scene = scene)
+
+    /** What a saved card's tap does when it cannot just pause or resume: plays the saved scene afresh. */
+    private val playedFresh = mutableListOf<Long>()
+    private fun TestScope.tap(viewModel: HomeViewModel, savedId: Long) = viewModel.onSavedClick(savedId) {
+        playedFresh += savedId
+        launch {
+            scenes.replaceWith(saved.scenes.value.single { it.id == savedId }.scene)
+            playback.play()
+        }
+    }
 
     @Test
     fun everyPresetIsListed_once_inItsGroup() = runMainTest {
@@ -237,21 +259,127 @@ class HomeViewModelTest {
     }
 
     @Test
-    fun aSavedMixChosenAfterwards_isTheOneShownPlaying() = runMainTest {
+    fun aSceneHoldingOnlySomeOfAPresetsSounds_isNotThatPreset_soATapPlaysIt() = runMainTest {
+        // The user turned on just the rain in the Sounds tab.
+        scenes.toggle("rain_window")
+        playback.play()
+        val viewModel = viewModel()
+        advanceUntilIdle()
+        assertNull(viewModel.uiState.value.current)
+
+        viewModel.onPresetClick("rainy_cafe")
+        advanceUntilIdle()
+
+        assertEquals(setOf("city_cafe", "rain_window"), ids())
+        assertTrue(playback.isPlaying.value)
+        assertEquals(CurrentPreset("rainy_cafe", isPlaying = true), viewModel.uiState.value.current)
+    }
+
+    @Test
+    fun aPresetThatCannotPlay_givesTheMarkBackToTheCardThatHadIt() = runMainTest {
+        saved.scenes.value = listOf(savedScene(5))
+        val viewModel = viewModel()
+        tap(viewModel, 5)
+        advanceUntilIdle()
+        assertEquals(CurrentSaved(5, isPlaying = true), viewModel.uiState.value.currentSaved)
+
+        viewModel.onPresetClick("night_flight")
+        advanceUntilIdle()
+
+        assertEquals(HomeMessage.PlayFailed, viewModel.uiState.value.message)
+        assertEquals(CurrentSaved(5, isPlaying = true), viewModel.uiState.value.currentSaved)
+        assertNull(viewModel.uiState.value.current)
+    }
+
+    @Test
+    fun aSavedSceneWithThePlayingSounds_isMarked_andATapPausesAndResumesIt_keepingTheLevels() = runMainTest {
+        saved.scenes.value = listOf(savedScene(5, Scene(listOf(Layer.Bed("travel_train", 0.5f)))))
+        val viewModel = viewModel()
+        tap(viewModel, 5)
+        advanceUntilIdle()
+        assertEquals(CurrentSaved(5, isPlaying = true), viewModel.uiState.value.currentSaved)
+        scenes.setVolume("travel_train", 0.2f)
+
+        tap(viewModel, 5)
+        advanceUntilIdle()
+        assertFalse(playback.isPlaying.value)
+        assertEquals(CurrentSaved(5, isPlaying = false), viewModel.uiState.value.currentSaved)
+
+        tap(viewModel, 5)
+        advanceUntilIdle()
+        assertTrue(playback.isPlaying.value)
+        assertEquals(0.2f, scenes.scene.value.layer("travel_train")?.volume)
+        assertEquals(listOf(5L), playedFresh)
+    }
+
+    @Test
+    fun aSavedSceneThatIsNotInThePlayer_isPlayedAfresh() = runMainTest {
+        saved.scenes.value = listOf(savedScene(5, Scene(listOf(Layer.Bed("travel_train", 0.5f)))))
         val viewModel = viewModel()
         viewModel.onPresetClick("tent_rain")
         advanceUntilIdle()
-        assertNull(viewModel.uiState.value.savedPlayingMixId(fromSaved = 7L))
 
-        // A saved mix made of the same sounds.
-        viewModel.onSavedMixChosen()
+        tap(viewModel, 5)
         advanceUntilIdle()
 
+        assertEquals(listOf(5L), playedFresh)
+        assertEquals(setOf("travel_train"), ids())
+        assertEquals(CurrentSaved(5, isPlaying = true), viewModel.uiState.value.currentSaved)
         assertNull(viewModel.uiState.value.current)
-        assertEquals(7L, viewModel.uiState.value.savedPlayingMixId(fromSaved = 7L))
+    }
+
+    @Test
+    fun withTheSameSounds_thePresetOrSavedCardTappedLast_isTheOnlyOneMarked() = runMainTest {
+        saved.scenes.value = listOf(savedScene(7), savedScene(8))
+        val viewModel = viewModel()
+        viewModel.onPresetClick("tent_rain")
+        advanceUntilIdle()
+        assertEquals("tent_rain", viewModel.uiState.value.current?.id)
+        assertNull(viewModel.uiState.value.currentSaved)
+
+        tap(viewModel, 8)
+        advanceUntilIdle()
+        assertNull(viewModel.uiState.value.current)
+        assertEquals(8L, viewModel.uiState.value.currentSaved?.id)
+
+        tap(viewModel, 7)
+        advanceUntilIdle()
+        assertEquals(7L, viewModel.uiState.value.currentSaved?.id)
 
         viewModel.onPresetClick("tent_rain")
         advanceUntilIdle()
         assertEquals("tent_rain", viewModel.uiState.value.current?.id)
+        assertNull(viewModel.uiState.value.currentSaved)
+    }
+
+    @Test
+    fun onANewStart_theRestoredPausedScene_marksItsPresetPaused_andATapResumesIt() = runMainTest {
+        // A new process: no tap remembered, the last scene came back paused.
+        scenes.replaceWith(Scene(listOf(Layer.Bed("rain_tent", 0.3f), Layer.Bed("nature_crickets", 0.6f), Layer.Event("rain_thunder", 0.2f, EventFrequency.RARE))))
+        val viewModel = viewModel()
+        advanceUntilIdle()
+        assertEquals(CurrentPreset("tent_rain", isPlaying = false), viewModel.uiState.value.current)
+
+        viewModel.onPresetClick("tent_rain")
+        advanceUntilIdle()
+
+        assertTrue(playback.isPlaying.value)
+        assertEquals(1, playback.playCount)
+        assertEquals(0.3f, scenes.scene.value.layer("rain_tent")?.volume)
+    }
+
+    @Test
+    fun onANewStart_aRestoredSceneMatchingOnlyASavedOne_marksItPaused() = runMainTest {
+        saved.scenes.value = listOf(savedScene(5, Scene(listOf(Layer.Bed("travel_train", 0.4f)))))
+        scenes.replaceWith(Scene(listOf(Layer.Bed("travel_train", 0.1f))))
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        assertEquals(CurrentSaved(5, isPlaying = false), viewModel.uiState.value.currentSaved)
+        tap(viewModel, 5)
+        advanceUntilIdle()
+        assertTrue(playback.isPlaying.value)
+        assertEquals(emptyList(), playedFresh)
+        assertEquals(0.1f, scenes.scene.value.layer("travel_train")?.volume)
     }
 }

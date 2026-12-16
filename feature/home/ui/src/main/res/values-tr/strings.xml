@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="home_greeting_morning">Günaydın</string>
-    <string name="home_greeting_afternoon">Tünaydın</string>
+    <string name="home_greeting_afternoon">İyi günler</string>
     <string name="home_greeting_evening">İyi akşamlar</string>
     <string name="home_greeting_night">Sakin bir gece</string>
     <string name="home_action_settings">Ayarlar</string>

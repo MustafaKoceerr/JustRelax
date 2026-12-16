@@ -34,12 +34,11 @@ class HomeScreenTest {
     private val tapped = mutableListOf<String>()
     private val deleted = mutableListOf<Long>()
 
-    private fun show(state: HomeUiState, saved: List<SavedMixItem> = emptyList(), savedPlayingId: Long? = null) {
+    private fun show(state: HomeUiState, saved: List<SavedMixItem> = emptyList()) {
         compose.setContent {
             HomeScreen(
                 uiState = state,
                 saved = saved,
-                savedPlayingId = savedPlayingId,
                 onOpenSettings = {},
                 onPresetClick = { tapped += it },
                 onSavedClick = {},
@@ -91,13 +90,23 @@ class HomeScreenTest {
     @Test
     fun aSavedScene_isListedFirst_andCanBeDeletedFromTalkBack() {
         val mix = SavedMixItem(id = 3, title = "My night", date = Instant.DISTANT_PAST, icons = emptyList(), soundNames = emptyList())
-        show(HomeUiState(groups = groups), saved = listOf(mix), savedPlayingId = 3)
+        show(HomeUiState(groups = groups, currentSaved = CurrentSaved(3, isPlaying = true)), saved = listOf(mix))
 
         compose.onNodeWithText("Your scenes").assertIsDisplayed()
         val card = card(HomeTestTags.saved(3))
         assertEquals("Playing", card.getOrNull(SemanticsProperties.StateDescription))
         card.getOrNull(SemanticsActions.CustomActions)!!.single { it.label == "Delete" }.action()
         assertEquals(listOf(3L), deleted)
+    }
+
+    @Test
+    fun aPausedSavedScene_saysSo_andOffersToResume() {
+        val mix = SavedMixItem(id = 3, title = "My night", date = Instant.DISTANT_PAST, icons = emptyList(), soundNames = emptyList())
+        show(HomeUiState(groups = groups, currentSaved = CurrentSaved(3, isPlaying = false)), saved = listOf(mix))
+
+        val card = card(HomeTestTags.saved(3))
+        assertEquals("Paused", card.getOrNull(SemanticsProperties.StateDescription))
+        assertEquals("Resume", card.getOrNull(SemanticsActions.OnClick)?.label)
     }
 
     @Test
