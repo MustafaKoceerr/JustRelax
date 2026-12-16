@@ -15,7 +15,7 @@
 <body>
 
 <h1>Gizlilik Politikası</h1>
-<p class="muted">Yürürlük tarihi: 2026-10-18</p>
+<p class="muted">Yürürlük tarihi: 2026-12-17</p>
 
 <p>
   Bu Gizlilik Politikası, Mustafa Kocer (“Hizmet Sağlayıcı”) tarafından geliştirilen ve sunulan JustRelax mobil uygulaması
@@ -26,8 +26,8 @@
 <ul>
   <li>Hesap ya da kayıt yok. Reklam yok, reklam kimliği kullanılmaz.</li>
   <li>Kullanım istatistikleri ve çökme raporları (Google Firebase) <strong>yalnızca izin verirseniz</strong> gönderilir; bu izni Ayarlar’dan istediğiniz zaman kapatabilirsiniz.</li>
-  <li>AI karışımını kullanırsanız yazdığınız metin OpenAI’a gider ve OpenAI bunu modellerini geliştirmek için kullanabilir; Uygulama ilk karışımdan önce bunu sorar. İnternette ses ararsanız aramanız Freesound’a gider.</li>
-  <li>Kendi dosyalarınızdan içe aktardığınız sesler cihazınızdan hiç çıkmaz.</li>
+  <li>AI karışımını kullanırsanız yazdığınız metin ve seslerinizin adları OpenAI’a gider ve OpenAI bunları modellerini geliştirmek için kullanabilir; Uygulama bunu, herhangi bir şey göndermeden önce size gösterir. İnternette ses ararsanız aramanız Freesound’a gider.</li>
+  <li>Kendi dosyalarınızdan içe aktardığınız seslerin ses dosyaları cihazınızdan hiç çıkmaz (yalnızca adları gönderilir, o da yalnızca AI karışımı isteğiyle).</li>
   <li>Hizmet Sağlayıcı verilerinizi satmaz ve kendi sunucularında kişisel veri tutmaz.</li>
 </ul>
 
@@ -35,7 +35,7 @@
 <table>
   <tr><th>Ne</th><th>Nereye</th><th>Ne zaman</th></tr>
   <tr>
-    <td>AI karışımı için yazdığınız metin ve indirdiğiniz seslerin adları, kategorileri ve etiketleri</td>
+    <td>AI karışımı için yazdığınız metin ve cihazınızdaki seslerin adları, kategorileri ve etiketleri; kendi eklediğiniz sesler dahil (ses dosyalarının kendisi gönderilmez)</td>
     <td>Hizmet Sağlayıcı’nın sunucusu (<code>api.mustafakoceerr.com</code>) üzerinden OpenAI</td>
     <td>Yalnızca AI karışımı istediğinizde</td>
   </tr>
@@ -55,9 +55,9 @@
     <td>AI karışımı ya da internet araması bir oturum başlattığında, en fazla yaklaşık saatte bir</td>
   </tr>
   <tr>
-    <td>Ses dosyaları ve ses kataloğu istekleri</td>
+    <td>Ses kataloğu ve ses dosyaları istekleri (yalnızca iOS; Android’de sesler Uygulama’nın içinde gelir ve indirilmez)</td>
     <td>Hizmet Sağlayıcı’nın içerik dağıtım ağı (<code>cdn.mustafakoceerr.com</code>, Cloudflare)</td>
-    <td>Sesler listelenirken ya da indirilirken</td>
+    <td>iOS’ta sesler listelenirken ya da indirilirken</td>
   </tr>
   <tr>
     <td>Kullanım olayları ve Firebase uygulama örneği kimliği</td>
@@ -74,11 +74,7 @@
 <h2>Ayrıntılar</h2>
 
 <p><strong>AI karışımı.</strong>
-  Uygulama bir karışım oluşturmak için yazdığınız cümleyi, indirdiğiniz seslerin adları, kategorileri ve etiketleriyle birlikte
-  OpenAI’ın API’sine gönderir. Cümlenize kendiniz eklerseniz kişisel bilgi içerebilir; lütfen hassas bilgi yazmayın.
-  Hizmet Sağlayıcı’nın sunucusu isteği iletir ve saklamaz. Hizmet Sağlayıcı, OpenAI’ın veri paylaşım programına
-  katılmaktadır; bu nedenle OpenAI istekleri ve yanıtları saklayabilir ve kendi koşulları çerçevesinde modellerini
-  geliştirmek ve iyileştirmek için kullanabilir. Uygulama bunu size söyler ve ilk AI karışımından önce onayınızı ister.
+  Uygulama bir karışım oluşturmak için yazdığınız cümleyi, cihazınızdaki seslerin adları, kategorileri ve etiketleriyle birlikte OpenAI’ın API’sine gönderir. Buna kendi eklediğiniz sesler de dahildir (örneğin içe aktardığınız ya da Freesound’dan eklediğiniz sesler): adları ve varsa etiketleri gönderilir. Ses dosyalarının kendisi hiçbir zaman gönderilmez. Cümlenize ya da seslerinize verdiğiniz adlara kendiniz eklerseniz kişisel bilgi içerebilir; lütfen hassas bilgi yazmayın. Hizmet Sağlayıcı’nın sunucusu isteği iletir ve saklamaz. Hizmet Sağlayıcı, OpenAI’ın veri paylaşım programına katılmaktadır; bu nedenle OpenAI istekleri ve yanıtları saklayabilir ve kendi koşulları çerçevesinde modellerini geliştirmek ve iyileştirmek için kullanabilir. Uygulama bunu metninizi göndermeden önce size gösterir: Android’de metin kutusunun altında her zaman görünen bir bildirim satırıyla, iOS’ta ilk AI karışımından önce onayınızı isteyen bir pencereyle.
 </p>
 
 <p><strong>İnternetteki sesler (Freesound).</strong>
@@ -102,8 +98,7 @@
 </p>
 
 <p><strong>Kullanım istatistikleri ve çökme raporları.</strong>
-  Uygulama ilk açılışta Google Firebase üzerinden anonim kullanım istatistikleri ve çökme raporları gönderip gönderemeyeceğini
-  sorar. Reddederseniz hiçbir şey gönderilmez. İzin verirseniz:
+  Uygulama ana ekranda, Google Firebase üzerinden anonim kullanım istatistikleri ve çökme raporları gönderip gönderemeyeceğini soran bir kart gösterir. Siz cevap verene kadar hiçbir şey gönderilmez. Reddederseniz hiçbir şey gönderilmez. İzin verirseniz:
 </p>
 <ul>
   <li><strong>Firebase Analytics</strong> şu tür olayları alır: hangi ekranların açıldığı, hangi katalog sesinin çalındığı ve kategorisi,
@@ -119,16 +114,9 @@
   sürümünde kullanılmaktadır.
 </p>
 
-<p><strong>Bahşiş.</strong>
-  Uygulama isteğe bağlı bahşiş sunduğunda bunlar Google Play ya da Apple App Store tarafından işlenen tek seferlik satın
-  almalardır. Hizmet Sağlayıcı yalnızca satın almanın tamamlandığı bilgisini alır; ödeme bilgilerinizi hiçbir zaman görmez.
-  Bahşiş hiçbir şeyin kilidini açmaz.
-</p>
-
 <h2>Cihazınızda kalanlar</h2>
 <ul>
-  <li><strong>Dosyalarınızdan içe aktardığınız sesler</strong> Uygulama’nın özel depolama alanında kalır. Hiçbir zaman yüklenmez ve
-    cihaz yedeklerine dahil edilmez.</li>
+  <li><strong>Dosyalarınızdan içe aktardığınız seslerin ses dosyaları</strong> Uygulama’nın özel depolama alanında kalır. Hiçbir zaman yüklenmez ve cihaz yedeklerine dahil edilmez. Bu seslerin yalnızca adları cihazınızdan çıkabilir; o da yalnızca AI karışımı istediğinizde (yukarıya bakın).</li>
   <li><strong>Kayıtlı karışımlar, kütüphaneniz ve indirilen sesler</strong> cihazınızda Uygulama’nın depolama alanında tutulur.</li>
   <li><strong>Ayarlar</strong> (tema, dil, kullanım verisi tercihiniz) cihazda saklanır; Android’de Google cihaz yedeğinize dahil
     edilebilir. Yedeğe giren tek Uygulama verisi budur.</li>
@@ -140,7 +128,6 @@
   <li><strong>OpenAI</strong> (AI karışımı): <a href="https://openai.com/policies/privacy-policy">gizlilik politikası</a></li>
   <li><strong>Freesound</strong>, Universitat Pompeu Fabra Müzik Teknolojisi Grubu tarafından işletilir (internetteki sesler): <a href="https://freesound.org/help/privacy/">gizlilik politikası</a></li>
   <li><strong>Google</strong> (Firebase Analytics, Firebase Crashlytics, Play Integrity, Google Play): <a href="https://policies.google.com/privacy">gizlilik politikası</a></li>
-  <li><strong>Apple</strong> (iOS’ta App Store satın almaları): <a href="https://www.apple.com/legal/privacy/">gizlilik politikası</a></li>
   <li><strong>Cloudflare</strong> (sunucu ve içerik dağıtımı): <a href="https://www.cloudflare.com/privacypolicy/">gizlilik politikası</a></li>
 </ul>
 <p>
@@ -152,7 +139,7 @@
 <h2>Hukuki dayanak (AEA, Birleşik Krallık ve benzeri yasalar)</h2>
 <ul>
   <li>Kullanım istatistikleri ve çökme raporları: Ayarlar’dan geri alabileceğiniz açık rızanız.</li>
-  <li>AI karışımı: ilk karışımdan önceki bildirimde verdiğiniz açık rıza; AI karışımını kullanmayı bırakarak geri alabilirsiniz.</li>
+  <li>AI karışımı: açık rızanız; Uygulama metninizi göndermeden önce neyin gönderileceğini size gösterir (iOS’ta ilk karışımdan önce bir pencereyle) ve metni göndererek rıza verirsiniz; AI karışımını kullanmayı bırakarak geri alabilirsiniz.</li>
   <li>İnternet araması: istediğiniz özelliğin sunulması.</li>
   <li>Kurulum kimliği ve Play Integrity: hizmetin kötüye kullanılmasını önleme yönündeki meşru menfaat.</li>
 </ul>

@@ -15,7 +15,7 @@
 <body>
 
 <h1>Privacybeleid</h1>
-<p class="muted">Ingangsdatum: 2026-10-18</p>
+<p class="muted">Ingangsdatum: 2026-12-17</p>
 
 <p>
   Dit privacybeleid geldt voor de mobiele app JustRelax (de “App”), gemaakt en aangeboden door Mustafa Kocer
@@ -26,8 +26,8 @@
 <ul>
   <li>Geen account of registratie. Geen advertenties en geen advertentie-ID.</li>
   <li>Gebruiksstatistieken en crashrapporten (Google Firebase) worden <strong>alleen verstuurd als je dat toestaat</strong>, en je kunt dit op elk moment uitzetten in Instellingen.</li>
-  <li>Als je de AI-mix gebruikt, gaat je tekst naar OpenAI, dat hem kan gebruiken om zijn modellen te verbeteren; de App vraagt dit vóór je eerste mix. Als je online naar geluiden zoekt, gaat je zoekopdracht naar Freesound.</li>
-  <li>Geluiden die je uit je eigen bestanden importeert, verlaten je apparaat nooit.</li>
+  <li>Als je de AI-mix gebruikt, gaan je tekst en de namen van je geluiden naar OpenAI, dat ze kan gebruiken om zijn modellen te verbeteren; de App laat je dit zien voordat er iets wordt verstuurd. Als je online naar geluiden zoekt, gaat je zoekopdracht naar Freesound.</li>
+  <li>De audiobestanden van geluiden die je uit je eigen bestanden importeert, verlaten je apparaat nooit (alleen hun namen worden verstuurd, en alleen bij een AI-mix-verzoek).</li>
   <li>De Aanbieder verkoopt je gegevens niet en bewaart geen persoonsgegevens op zijn eigen servers.</li>
 </ul>
 
@@ -35,7 +35,7 @@
 <table>
   <tr><th>Wat</th><th>Waarheen</th><th>Wanneer</th></tr>
   <tr>
-    <td>De tekst die je typt voor een AI-mix, en de namen, categorieën en tags van de geluiden die je hebt gedownload</td>
+    <td>De tekst die je typt voor een AI-mix, en de namen, categorieën en tags van de geluiden op je apparaat, ook die je zelf hebt toegevoegd (de geluidsbestanden zelf worden niet verstuurd)</td>
     <td>OpenAI, via de server van de Aanbieder (<code>api.mustafakoceerr.com</code>)</td>
     <td>Alleen wanneer je om een AI-mix vraagt</td>
   </tr>
@@ -55,9 +55,9 @@
     <td>Wanneer de AI-mix of de online zoekfunctie een sessie start, hooguit ongeveer eens per uur</td>
   </tr>
   <tr>
-    <td>Verzoeken om geluidsbestanden en de geluidscatalogus</td>
+    <td>Verzoeken om de geluidscatalogus en geluidsbestanden (alleen iOS; op Android zitten de geluiden in de App en worden ze niet gedownload)</td>
     <td>Het content delivery network van de Aanbieder (<code>cdn.mustafakoceerr.com</code>, Cloudflare)</td>
-    <td>Wanneer geluiden worden getoond of gedownload</td>
+    <td>Wanneer op iOS geluiden worden getoond of gedownload</td>
   </tr>
   <tr>
     <td>Gebruiksgebeurtenissen en de Firebase-app-instantie-ID</td>
@@ -74,11 +74,7 @@
 <h2>Details</h2>
 
 <p><strong>AI-mix.</strong>
-  Om een mix te maken, stuurt de App de zin die je schrijft, samen met de namen, categorieën en tags van je gedownloade geluiden,
-  naar de API van OpenAI. Je zin kan persoonsgegevens bevatten als je die erin zet; schrijf dus geen gevoelige informatie.
-  De server van de Aanbieder stuurt het verzoek door en bewaart het niet. De Aanbieder neemt deel aan het programma voor het
-  delen van gegevens van OpenAI; daardoor kan OpenAI verzoeken en antwoorden bewaren en volgens zijn eigen voorwaarden gebruiken
-  om zijn modellen te ontwikkelen en te verbeteren. De App vertelt je dit en vraagt vóór je eerste AI-mix om je toestemming.
+  Om een mix te maken, stuurt de App de zin die je schrijft, samen met de namen, categorieën en tags van de geluiden op je apparaat, naar de API van OpenAI. Dat omvat geluiden die je zelf hebt toegevoegd, zoals geïmporteerde bestanden en geluiden die je uit Freesound hebt toegevoegd: hun namen en, als ze die hebben, hun tags worden verstuurd. De geluidsbestanden zelf worden nooit verstuurd. Je zin en de namen van je geluiden kunnen persoonsgegevens bevatten als je die erin zet; schrijf dus geen gevoelige informatie. De server van de Aanbieder stuurt het verzoek door en bewaart het niet. De Aanbieder neemt deel aan het programma voor het delen van gegevens van OpenAI; daardoor kan OpenAI verzoeken en antwoorden bewaren en volgens zijn eigen voorwaarden gebruiken om zijn modellen te ontwikkelen en te verbeteren. De App laat je dit zien voordat je tekst wordt verstuurd: op Android als een meldingsregel die altijd zichtbaar is onder het tekstvak; op iOS als een venster dat vóór je eerste AI-mix om je toestemming vraagt.
 </p>
 
 <p><strong>Online geluiden (Freesound).</strong>
@@ -102,8 +98,7 @@
 </p>
 
 <p><strong>Gebruiksstatistieken en crashrapporten.</strong>
-  Bij de eerste start vraagt de App of hij anonieme gebruiksstatistieken en crashrapporten via Google Firebase mag versturen.
-  Als je weigert, wordt er niets verstuurd. Als je toestemming geeft:
+  De App toont op het startscherm een kaart die vraagt of hij anonieme gebruiksstatistieken en crashrapporten via Google Firebase mag versturen. Er wordt niets verstuurd totdat je antwoordt. Als je weigert, wordt er niets verstuurd. Als je toestemming geeft:
 </p>
 <ul>
   <li><strong>Firebase Analytics</strong> ontvangt gebeurtenissen zoals welke schermen worden geopend, welk catalogusgeluid wordt afgespeeld
@@ -118,16 +113,9 @@
   Analytics-gegevens hooguit 14 maanden. Op het moment van schrijven worden deze diensten alleen in de Android-versie gebruikt.
 </p>
 
-<p><strong>Fooien.</strong>
-  Waar de App optionele fooien aanbiedt, zijn dit eenmalige aankopen die worden verwerkt door Google Play of de Apple App Store.
-  De Aanbieder ontvangt alleen een bevestiging dat de aankoop is gelukt; hij ziet je betaalgegevens nooit.
-  Een fooi ontgrendelt niets.
-</p>
-
 <h2>Wat op je apparaat blijft</h2>
 <ul>
-  <li><strong>Geluiden die je importeert</strong> uit je bestanden blijven in de privéopslag van de App. Ze worden nooit geüpload en zitten
-    niet in back-ups van het apparaat.</li>
+  <li><strong>De audiobestanden van geluiden die je importeert</strong> uit je bestanden blijven in de privéopslag van de App. Ze worden nooit geüpload en zitten niet in back-ups van het apparaat. Alleen de namen van deze geluiden kunnen je apparaat verlaten, en alleen als je een AI-mix vraagt (zie hierboven).</li>
   <li><strong>Opgeslagen mixen, je bibliotheek en gedownloade geluiden</strong> worden bewaard in de opslag van de App op je apparaat.</li>
   <li><strong>Instellingen</strong> (thema, taal, je keuze over gebruiksgegevens) worden op het apparaat opgeslagen; op Android kunnen ze in
     je Google-back-up zitten, en dat zijn de enige App-gegevens waarvoor dat geldt.</li>
@@ -139,7 +127,6 @@
   <li><strong>OpenAI</strong> (AI-mix): <a href="https://openai.com/policies/privacy-policy">privacybeleid</a></li>
   <li><strong>Freesound</strong>, beheerd door de Music Technology Group van de Universitat Pompeu Fabra (online geluiden): <a href="https://freesound.org/help/privacy/">privacybeleid</a></li>
   <li><strong>Google</strong> (Firebase Analytics, Firebase Crashlytics, Play Integrity, Google Play): <a href="https://policies.google.com/privacy">privacybeleid</a></li>
-  <li><strong>Apple</strong> (App Store-aankopen op iOS): <a href="https://www.apple.com/legal/privacy/">privacybeleid</a></li>
   <li><strong>Cloudflare</strong> (server en content delivery): <a href="https://www.cloudflare.com/privacypolicy/">privacybeleid</a></li>
 </ul>
 <p>
@@ -151,7 +138,7 @@
 <h2>Rechtsgrond (EER, VK en vergelijkbare wetten)</h2>
 <ul>
   <li>Gebruiksstatistieken en crashrapporten: je toestemming, die je in Instellingen kunt intrekken.</li>
-  <li>AI-mix: je toestemming, gegeven in de melding vóór je eerste mix; je trekt die in door de AI-mix niet meer te gebruiken.</li>
+  <li>AI-mix: je toestemming; de App laat zien wat er wordt verstuurd voordat je je tekst verstuurt (op iOS in een venster vóór je eerste mix), en door te versturen stem je in; je trekt die in door de AI-mix niet meer te gebruiken.</li>
   <li>Online zoeken: het leveren van de functie waar je om vroeg.</li>
   <li>Installatie-ID en Play Integrity: het gerechtvaardigd belang om misbruik van de dienst te voorkomen.</li>
 </ul>
