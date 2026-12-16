@@ -6,12 +6,17 @@
     <string name="err_mix_save_no_sound">Es werden keine Sounds abgespielt, die gespeichert werden können.</string>
     <string name="err_mix_save_failed">Ein unerwarteter Fehler ist aufgetreten.</string>
     <string name="scene_panel_title">Deine Szene</string>
-    <string name="scene_empty">Tippe auf Klänge in der Bibliothek, um deine Szene zu bauen.</string>
     <string name="action_stop_all">Alle stoppen</string>
     <string name="action_save_scene">Speichern</string>
-    <string name="scene_timer_custom">Eigene…</string>
-    <string name="scene_timer_change">Ändern</string>
-    <string name="scene_timer_ends_in">Wird in %1$s ausgeblendet</string>
     <string name="scene_timer_chip">Schlaf</string>
-    <string name="scene_timer_hint">Zum Schluss werden die Sounds sanft ausgeblendet</string>
+    <string name="scene_panel_empty">Wähle unter Szenen eine Szene oder tippe unter Klänge auf Klänge, um zu starten.</string>
+    <string name="scene_timer_other">Andere</string>
+    <string name="scene_timer_minutes_label">Minuten</string>
+    <string name="scene_timer_minutes_hint">1 bis 720 Minuten</string>
+    <string name="scene_timer_start">Starten</string>
+    <string name="scene_timer_set_cd">Schlaftimer für %1$s starten</string>
+    <string name="scene_timer_add_cd">%1$s zum Schlaftimer hinzufügen</string>
+    <string name="scene_timer_cancel_cd">Schlaftimer abbrechen</string>
+    <string name="scene_timer_left_cd">Schlaftimer, noch %1$s</string>
+    <string name="scene_timer_fade_info">In den letzten Minuten wird die Szene langsam leiser.</string>
 </resources>

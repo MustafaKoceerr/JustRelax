@@ -6,12 +6,17 @@
     <string name="err_mix_save_no_sound">Er worden geen geluiden afgespeeld om op te slaan.</string>
     <string name="err_mix_save_failed">Er is een onverwachte fout opgetreden.</string>
     <string name="scene_panel_title">Jouw scène</string>
-    <string name="scene_empty">Tik op geluiden in de bibliotheek om je scène te maken.</string>
     <string name="action_stop_all">Alles stoppen</string>
     <string name="action_save_scene">Opslaan</string>
-    <string name="scene_timer_custom">Anders…</string>
-    <string name="scene_timer_change">Wijzigen</string>
-    <string name="scene_timer_ends_in">Stopt over %1$s</string>
     <string name="scene_timer_chip">Slaap</string>
-    <string name="scene_timer_hint">Aan het eind faden de geluiden zacht weg</string>
+    <string name="scene_panel_empty">Kies een scène bij Scènes of tik op geluiden bij Geluiden om te beginnen.</string>
+    <string name="scene_timer_other">Anders</string>
+    <string name="scene_timer_minutes_label">Minuten</string>
+    <string name="scene_timer_minutes_hint">1 tot 720 minuten</string>
+    <string name="scene_timer_start">Start</string>
+    <string name="scene_timer_set_cd">Slaaptimer starten voor %1$s</string>
+    <string name="scene_timer_add_cd">%1$s toevoegen aan de slaaptimer</string>
+    <string name="scene_timer_cancel_cd">Slaaptimer annuleren</string>
+    <string name="scene_timer_left_cd">Slaaptimer, nog %1$s</string>
+    <string name="scene_timer_fade_info">In de laatste minuten sterft de scène langzaam weg.</string>
 </resources>
