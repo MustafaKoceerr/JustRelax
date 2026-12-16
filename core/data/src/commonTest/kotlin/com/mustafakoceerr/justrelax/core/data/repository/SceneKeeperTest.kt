@@ -256,4 +256,58 @@ class SceneKeeperTest {
 
         assertEquals(listOf("rain", "sea"), store.kept?.layers?.map { it.soundId })
     }
+
+    private fun TestScope.everySoundLate() {
+        store.kept = kept
+        sounds.sounds.value = listOf(
+            testSound("rain", isInitial = true),
+            lateOwl,
+            testSound("sea", localPath = "/sounds/sea.ogg"),
+        )
+        sounds.onDownload = { delay(20_000); true }
+    }
+
+    @Test
+    fun stoppingEverythingAfterTheWait_isNotUndoneWhenTheLateSoundsArrive() = runTest {
+        everySoundLate()
+        keeper().start()
+        untilAfterTheWait()
+
+        scenes.toggle("sea")
+        scenes.clear()
+        // The install ends straight away, before the save delay is over.
+        advanceTimeBy(10_000)
+        runCurrent()
+
+        assertEquals(Scene.EMPTY, scenes.scene.value)
+        assertNull(store.kept)
+    }
+
+    @Test
+    fun stoppingEverythingBeforeTheWaitEnds_isNotUndoneEither() = runTest {
+        everySoundLate()
+        keeper().start()
+        advanceTimeBy(1_000)
+        runCurrent()
+
+        scenes.toggle("sea")
+        scenes.clear()
+        advanceTimeBy(30_000)
+        runCurrent()
+
+        assertEquals(Scene.EMPTY, scenes.scene.value)
+        assertNull(store.kept)
+    }
+
+    @Test
+    fun anEmptyRestoreStillTakesLateSounds_whenTheUserOnlyWaits() = runTest {
+        everySoundLate()
+        keeper().start()
+        untilAfterTheWait()
+
+        advanceTimeBy(40_000)
+        runCurrent()
+
+        assertEquals(kept, scenes.scene.value)
+    }
 }

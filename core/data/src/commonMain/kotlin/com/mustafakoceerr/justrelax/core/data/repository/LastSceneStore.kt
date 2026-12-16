@@ -8,13 +8,13 @@ import com.mustafakoceerr.justrelax.core.common.dispatcher.DispatcherProvider
 import com.mustafakoceerr.justrelax.core.model.soundscape.EventFrequency
 import com.mustafakoceerr.justrelax.core.model.soundscape.Layer
 import com.mustafakoceerr.justrelax.core.model.soundscape.Scene
-import com.mustafakoceerr.justrelax.core.model.soundscape.hasSameSoundsAs
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -110,14 +110,15 @@ class SceneKeeper(
     private val saveDelay: Duration = 1.seconds,
 ) {
     /** A restored scene that lacks sounds which may still turn up: the record keeps [missing]. */
-    private class Pending(val saved: Scene, val baseline: Scene, val missing: List<Layer>)
+    private class Pending(val saved: Scene, val baseline: Scene, val missing: List<Layer>, val soundEditsSeen: Int)
 
     private val pending = MutableStateFlow<Pending?>(null)
 
     fun start(): Job {
         val editsAtStart = scenes.userEdits
+        val soundEditsAtStart = scenes.userSoundEdits.value
         return scope.launch {
-            val lateInstall = restore(store.load(), editsAtStart)
+            val lateInstall = restore(store.load(), editsAtStart, soundEditsAtStart)
             coroutineScope {
                 if (lateInstall) launch { restoreWhenInstalled() }
                 persist()
@@ -126,7 +127,7 @@ class SceneKeeper(
     }
 
     /** Returns whether the install is still running, so late sounds are worth waiting for. */
-    private suspend fun restore(saved: Scene, editsAtStart: Int): Boolean {
+    private suspend fun restore(saved: Scene, editsAtStart: Int, soundEditsAtStart: Int): Boolean {
         if (saved.layers.isEmpty()) return false
 
         val onDevice = soundRepository.getSounds().first().filter { it.isDownloaded }.map { it.id }.toSet()
@@ -134,39 +135,40 @@ class SceneKeeper(
         val finished = saved.layers.all { it.soundId in onDevice } ||
             withTimeoutOrNull(installWait) { install.join() } != null
         val restored = scenes.restore(saved, editsAtStart) ?: return false
-        pending.value = pendingFor(saved, restored)
+        // A restore only succeeds if the user did nothing, so the sound edits are still those of the start.
+        pending.value = pendingFor(saved, restored, soundEditsAtStart)
         return !finished && pending.value != null
     }
 
     private suspend fun restoreWhenInstalled() {
         val before = pending.value ?: return
         installer.install().join()
-        val restored = scenes.restoreMissing(before.saved, before.baseline)
+        val restored = scenes.restoreMissing(before.saved, before.soundEditsSeen)
         // Not the user's scene any more, or nothing arrived: the record follows the user.
-        pending.value = if (restored == null) null else pendingFor(before.saved, restored)
+        pending.value = if (restored == null) null else pendingFor(before.saved, restored, before.soundEditsSeen)
     }
 
     /** What the record must keep: sounds left out only because they are late, not because they are gone. */
-    private suspend fun pendingFor(saved: Scene, restored: Scene): Pending? {
+    private suspend fun pendingFor(saved: Scene, restored: Scene, soundEditsSeen: Int): Pending? {
         val missing = saved.layers.filter { restored.layer(it.soundId) == null }
         if (missing.isEmpty()) return null
         val catalog = soundRepository.getSounds().first().map { it.id }.toSet()
         // Without a finished install the catalog may be incomplete, so nothing proves a sound is gone.
         val late = !installer.succeeded || missing.any { it.soundId in catalog }
-        return if (late) Pending(saved, restored, missing) else null
+        return if (late) Pending(saved, restored, missing, soundEditsSeen) else null
     }
 
     @OptIn(FlowPreview::class)
     private suspend fun persist() {
-        scenes.scene
+        // Also on a change of sounds that ends where it began (play, then stop all): it must still be saved.
+        combine(scenes.scene, scenes.userSoundEdits) { scene, _ -> scene }
             .debounce { if (it.layers.isEmpty()) 0L else saveDelay.inWholeMilliseconds }
             .collect { scene ->
-                val held = pending.value
+                val held = pending.value?.takeIf { it.soundEditsSeen == scenes.userSoundEdits.value }
                 val toSave = when {
-                    held == null -> scene
+                    held == null -> scene.also { pending.value = null }
                     scene == held.baseline -> return@collect
-                    scene.hasSameSoundsAs(held.baseline) -> Scene(scene.layers + held.missing)
-                    else -> scene.also { pending.compareAndSet(held, null) }
+                    else -> Scene(scene.layers + held.missing)
                 }
                 try {
                     if (toSave.layers.isEmpty()) store.clear() else store.save(toSave)
