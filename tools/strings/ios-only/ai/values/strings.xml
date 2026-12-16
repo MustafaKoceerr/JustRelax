@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_data_notice_title">Your text goes to OpenAI</string>
+    <string name="ai_data_notice_body">To create a mix, what you write and the names of your downloaded sounds are sent to OpenAI. OpenAI may keep them and use them to improve its models. Please don’t include personal information.</string>
+    <string name="ai_data_notice_accept">Continue</string>
+    <string name="ai_data_notice_dismiss">Not now</string>
+    <string name="ai_data_notice_privacy">Privacy policy</string>
+    <string name="ai_data_notice_short">Your text is sent to OpenAI and may be used to improve its models. Don’t include personal information.</string>
+    <string name="ai_suggestion_deep_sleep">Deep Sleep</string>
+    <string name="ai_suggestion_cafe">Cafe Ambience</string>
+    <string name="ai_suggestion_meditation">Meditation</string>
+    <string name="ai_greeting_body">Describe a place, a moment or a feeling, and a scene is built from your downloaded sounds.</string>
+</resources>

@@ -40,6 +40,7 @@ fun AiComposer(
     isThinking: Boolean,
     onPromptChange: (String) -> Unit,
     onSend: () -> Unit,
+    onOpenPrivacyPolicy: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -93,6 +94,6 @@ fun AiComposer(
                 }
             }
         }
-        AiDataNoticeLine(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp))
+        AiDataNoticeLine(onOpenPrivacyPolicy = onOpenPrivacyPolicy, modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp))
     }
 }

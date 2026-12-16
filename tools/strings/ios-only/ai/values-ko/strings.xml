@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_data_notice_title">입력한 글은 OpenAI로 전송됩니다</string>
+    <string name="ai_data_notice_body">믹스를 만들기 위해 입력한 글과 다운로드한 사운드의 이름이 OpenAI로 전송됩니다. OpenAI는 이를 보관하고 모델 개선에 사용할 수 있습니다. 개인정보는 입력하지 마세요.</string>
+    <string name="ai_data_notice_accept">계속</string>
+    <string name="ai_data_notice_dismiss">나중에</string>
+    <string name="ai_data_notice_privacy">개인정보 처리방침</string>
+    <string name="ai_data_notice_short">입력한 글은 OpenAI로 전송되며 모델 개선에 사용될 수 있습니다. 개인정보는 입력하지 마세요.</string>
+    <string name="ai_suggestion_deep_sleep">깊은 수면</string>
+    <string name="ai_suggestion_cafe">카페 분위기</string>
+    <string name="ai_suggestion_meditation">명상</string>
+    <string name="ai_greeting_body">장소나 순간, 느낌을 적어 보세요. 다운로드한 소리로 장면을 만들어 드려요.</string>
+</resources>

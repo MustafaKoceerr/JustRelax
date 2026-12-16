@@ -25,7 +25,8 @@ import androidx.compose.ui.res.stringResource
 fun SettingsRoute(
     onBack: () -> Unit,
     onOpenCredits: () -> Unit,
-    onOpenMySounds: () -> Unit,
+    // Unused since the Settings screen dropped "My sounds"; the app shell still passes it.
+    onOpenMySounds: () -> Unit = {},
     viewModel: SettingsViewModel = koinViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -38,7 +39,6 @@ fun SettingsRoute(
         snackbarHostState = snackbarHostState,
         onBack = onBack,
         onThemeChange = viewModel::changeTheme,
-        onDownloadLibrary = viewModel::downloadLibrary,
         onOpenLanguageSelection = viewModel::openLanguageSelection,
         onCloseLanguageSelection = viewModel::closeLanguageSelection,
         onLanguageChange = viewModel::changeLanguage,
@@ -47,7 +47,6 @@ fun SettingsRoute(
         onOpenPrivacyPolicy = viewModel::openPrivacyPolicy,
         onOpenTermsAndConditions = viewModel::openTermsAndConditions,
         onOpenCredits = onOpenCredits,
-        onOpenMySounds = onOpenMySounds,
         onUsageDataChange = viewModel::setUsageDataEnabled,
     )
 }
@@ -59,7 +58,6 @@ fun SettingsScreen(
     snackbarHostState: SnackbarHostState,
     onBack: () -> Unit,
     onThemeChange: (AppTheme) -> Unit,
-    onDownloadLibrary: () -> Unit,
     onOpenLanguageSelection: () -> Unit,
     onCloseLanguageSelection: () -> Unit,
     onLanguageChange: (AppLanguage) -> Unit,
@@ -68,7 +66,6 @@ fun SettingsScreen(
     onOpenPrivacyPolicy: () -> Unit,
     onOpenTermsAndConditions: () -> Unit,
     onOpenCredits: () -> Unit,
-    onOpenMySounds: () -> Unit,
     onUsageDataChange: (Boolean) -> Unit,
 ) {
     JustRelaxDetailScaffold(
@@ -81,9 +78,7 @@ fun SettingsScreen(
             SettingsContent(
                 uiState = uiState,
                 onThemeChange = onThemeChange,
-                onDownloadLibrary = onDownloadLibrary,
                 onOpenLanguageSelection = onOpenLanguageSelection,
-                onOpenMySounds = onOpenMySounds,
                 onRateApp = onRateApp,
                 onSendFeedback = onSendFeedback,
                 onOpenPrivacyPolicy = onOpenPrivacyPolicy,
