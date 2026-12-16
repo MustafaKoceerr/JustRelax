@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JustRelax ses incelemesi</title>
+<style>
+  body { font: 15px/1.45 system-ui, sans-serif; margin: 0 auto; max-width: 980px; padding: 16px; color: #222; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 28px 0 8px; border-bottom: 2px solid #ddd; padding-bottom: 4px; }
+  h3 { font-size: 15px; margin: 18px 0 6px; color: #555; }
+  .hint { color: #666; font-size: 13px; }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 10px 0; border-bottom: 1px solid #eee; }
+  .row.playing { background: #f3f8ff; }
+  .name { font-weight: 600; }
+  .id, .metrics, .layers { color: #777; font-size: 12px; }
+  .warn { color: #b00; font-size: 12px; }
+  .controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .verdict { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .verdict input[type=text] { flex: 1; min-width: 200px; padding: 4px 6px; }
+  button { padding: 4px 10px; cursor: pointer; }
+  #bar { position: sticky; top: 0; background: #fff; padding: 8px 0; border-bottom: 1px solid #ddd; display: flex; gap: 12px; align-items: center; z-index: 1; }
+  textarea { width: 100%; height: 160px; margin-top: 8px; }
+</style>
+
+<h1>JustRelax ses incelemesi</h1>
+<p class="hint">Sahneler uygulamadaki ses düzeyleriyle çalar; arada bir gelen sesler uygulamadaki sıklık aralıklarıyla
+  rastgele gelir (seyrek: 40–120 sn, ara sıra: 15–45 sn), ilki birkaç saniye içinde. Sürekli sesler boşluksuz döner.
+  "Dikişi dinle" döngünün eklendiği yeri yaklaşık 3 saniye sonra çalar. Notlar bu tarayıcıda saklanır. Chrome ya da
+  Firefox ile açın.</p>
+<div id="bar">
+  <button id="stop">Hepsini durdur</button>
+  <label>Ana ses <input id="master" type="range" min="0" max="1" step="0.01" value="0.8"></label>
+  <span id="now" class="hint"></span>
+</div>
+
+<h2>Sahneler</h2>
+<div id="scenes"></div>
+
+<h2>Sesler</h2>
+<div id="sounds"></div>
+
+<h2>Notlar</h2>
+<button id="copy">Notları kopyala</button>
+<span id="copied" class="hint"></span>
+<textarea id="out" readonly placeholder="Beğendim, beğenmedim ya da not yazdığın satırlar burada görünür."></textarea>
+
+<script>
+const DATA = /*DATA*/null;
+const FREQ_NAMES = { RARE: "seyrek", NORMAL: "ara sıra", OFTEN: "sık" };
+const VOLUME_JITTER = 0.15, MAX_PAN = 0.6, SEAM_LEAD_S = 3;
+const soundById = Object.fromEntries(DATA.sounds.map(s => [s.id, s]));
+const $ = (tag, attrs = {}, ...children) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k.startsWith("on") ? el.addEventListener(k.slice(2), v) : el.setAttribute(k, v);
+  el.append(...children);
+  return el;
+};
+const rand = (min, max) => min + Math.random() * (max - min);
+
+// --- Audio ---
+let ctx = null, master = null, current = null;
+const buffers = new Map();
+
+function audio() {
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain();
+    master.gain.value = Number(document.getElementById("master").value);
+    master.connect(ctx.destination);
+  }
+  if (ctx.state === "suspended") ctx.resume();
+  return ctx;
+}
+
+function buffer(id, index) {
+  const key = id + ":" + index;
+  if (!buffers.has(key)) {
+    const binary = atob(soundById[id].clips[index]);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    buffers.set(key, audio().decodeAudioData(bytes.buffer));
+  }
+  return buffers.get(key);
+}
+
+function voice(buf, volume, pan, loop, offset) {
+  const c = audio();
+  const source = c.createBufferSource();
+  source.buffer = buf;
+  source.loop = loop;
+  const gain = c.createGain();
+  gain.gain.value = volume;
+  let node = source.connect(gain);
+  if (pan && c.createStereoPanner) {
+    const panner = c.createStereoPanner();
+    panner.pan.value = pan;
+    node = gain.connect(panner);
+  } else node = gain;
+  node.connect(master);
+  source.start(0, offset || 0);
+  return source;
+}
+
+/** A playback: its sources and timers, stopped together. */
+function session(row, label) {
+  stopAll();
+  const s = { sources: [], timers: [], row, stopped: false };
+  s.stop = () => {
+    s.stopped = true;
+    s.timers.forEach(clearTimeout);
+    s.sources.forEach(src => { try { src.stop(); } catch (e) { /* already ended */ } });
+    row.classList.remove("playing");
+  };
+  row.classList.add("playing");
+  document.getElementById("now").textContent = "Çalıyor: " + label;
+  current = s;
+  return s;
+}
+
+function stopAll() {
+  if (current) current.stop();
+  current = null;
+  document.getElementById("now").textContent = "";
+}
+
+async function playEventOnce(s, layer, lastClip) {
+  const sound = soundById[layer.sound];
+  const choices = sound.clips.map((_, i) => i).filter(i => sound.clips.length < 2 || i !== lastClip);
+  const clip = choices[Math.floor(Math.random() * choices.length)];
+  const volume = Math.min(1, layer.volume * (1 + rand(-VOLUME_JITTER, VOLUME_JITTER)));
+  const buf = await buffer(layer.sound, clip);
+  if (!s.stopped) s.sources.push(voice(buf, volume, rand(-MAX_PAN, MAX_PAN), false));
+  return clip;
+}
+
+function scheduleEvent(s, layer) {
+  const [min, max] = DATA.intervals[layer.frequency];
+  let lastClip = -1;
+  const next = waitMs => s.timers.push(setTimeout(async () => {
+    if (s.stopped) return;
+    lastClip = await playEventOnce(s, layer, lastClip);
+    next(rand(min, max));
+  }, waitMs));
+  next(rand(DATA.firstEventMinMs, min));
+}
+
+async function playScene(scene, row) {
+  if (current && current.row === row) return stopAll();
+  const s = session(row, scene.name);
+  for (const layer of scene.layers.filter(l => soundById[l.sound])) {
+    if (layer.kind === "BED") {
+      const buf = await buffer(layer.sound, 0);
+      if (!s.stopped) s.sources.push(voice(buf, layer.volume, 0, true));
+    } else scheduleEvent(s, layer);
+  }
+}
+
+async function playSound(sound, row, { seam = false, clip = null } = {}) {
+  if (current && current.row === row && !seam && clip === null) return stopAll();
+  const s = session(row, sound.name + (seam ? " (dikiş)" : ""));
+  if (sound.kind === "BED") {
+    const buf = await buffer(sound.id, 0);
+    const offset = seam ? Math.max(0, buf.duration - sound.crossfade - SEAM_LEAD_S) : 0;
+    if (!s.stopped) s.sources.push(voice(buf, 1, 0, true, offset));
+  } else {
+    const index = clip === null ? Math.floor(Math.random() * sound.clips.length) : clip;
+    const buf = await buffer(sound.id, index);
+    if (!s.stopped) {
+      const src = voice(buf, 1, 0, false);
+      src.onended = () => { if (current === s) stopAll(); };
+      s.sources.push(src);
+    }
+  }
+}
+
+// --- Verdicts and notes, kept in localStorage ---
+const STORE_KEY = "justrelax-review";
+let notes = {};
+try { notes = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (e) { notes = {}; }
+const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(notes)); } catch (e) { /* file:// without storage */ } };
+const rows = [];
+
+function verdict(key, title) {
+  rows.push({ key, title });
+  const state = notes[key] || (notes[key] = { verdict: "", note: "" });
+  const radio = (value, label) => {
+    const input = $("input", { type: "radio", name: key, value, onchange: () => { state.verdict = value; save(); } });
+    input.checked = state.verdict === value;
+    return $("label", {}, input, " " + label);
+  };
+  const note = $("input", { type: "text", placeholder: "Not", oninput: e => { state.note = e.target.value; save(); } });
+  note.value = state.note;
+  return $("div", { class: "verdict" }, radio("like", "Beğendim"), radio("dislike", "Beğenmedim"), note);
+}
+
+// --- Page ---
+function sceneRow(scene) {
+  const row = $("div", { class: "row" });
+  const missing = scene.layers.filter(l => !soundById[l.sound]).map(l => l.sound);
+  const layers = scene.layers.map(l => {
+    const name = soundById[l.sound] ? soundById[l.sound].name : l.sound;
+    return `${name} ${Math.round(l.volume * 100)}%` + (l.kind === "EVENT" ? ` (${FREQ_NAMES[l.frequency]})` : "");
+  }).join(" · ");
+  row.append(
+    $("div", {}, $("div", { class: "name" }, scene.name), $("div", { class: "id" }, scene.id),
+      $("div", { class: "layers" }, layers),
+      missing.length ? $("div", { class: "warn" }, "Pakette yok: " + missing.join(", ")) : ""),
+    $("div", { class: "controls" }, $("button", { onclick: () => playScene(scene, row) }, "Çal / durdur")),
+    verdict("scene:" + scene.id, `Sahne · ${scene.name} (${scene.id})`));
+  return row;
+}
+
+function soundRow(sound) {
+  const row = $("div", { class: "row" });
+  const controls = $("div", { class: "controls" });
+  if (sound.kind === "BED") {
+    controls.append($("button", { onclick: () => playSound(sound, row) }, "Çal / durdur"),
+      $("button", { onclick: () => playSound(sound, row, { seam: true }) }, "Dikişi dinle"));
+  } else {
+    controls.append($("button", { onclick: () => playSound(sound, row) }, "Rastgele"),
+      ...sound.clips.map((_, i) => $("button", { onclick: () => playSound(sound, row, { clip: i }) }, String(i + 1))));
+  }
+  row.append(
+    $("div", {}, $("div", { class: "name" }, sound.name),
+      $("div", { class: "id" }, `${sound.id} · ${sound.kind === "BED" ? "sürekli" : "arada bir, " + sound.clips.length + " klip"}`),
+      $("div", { class: "metrics" }, sound.metrics)),
+    controls,
+    verdict("sound:" + sound.id, `Ses · ${sound.name} (${sound.id})`));
+  return row;
+}
+
+const scenesEl = document.getElementById("scenes");
+for (const [mood, title] of Object.entries(DATA.moods)) {
+  const group = DATA.scenes.filter(s => s.mood === mood);
+  if (!group.length) continue;
+  scenesEl.append($("h3", {}, title));
+  group.forEach(scene => scenesEl.append(sceneRow(scene)));
+}
+const soundsEl = document.getElementById("sounds");
+soundsEl.append($("h3", {}, "Sürekli sesler"));
+DATA.sounds.filter(s => s.kind === "BED").forEach(s => soundsEl.append(soundRow(s)));
+soundsEl.append($("h3", {}, "Arada bir gelen sesler"));
+DATA.sounds.filter(s => s.kind === "EVENT").forEach(s => soundsEl.append(soundRow(s)));
+
+document.getElementById("stop").addEventListener("click", stopAll);
+document.getElementById("master").addEventListener("input", e => { if (master) master.gain.value = Number(e.target.value); });
+document.getElementById("copy").addEventListener("click", async () => {
+  const lines = rows.map(({ key, title }) => {
+    const n = notes[key] || {};
+    if (!n.verdict && !n.note) return null;
+    const v = n.verdict === "like" ? "beğendim" : n.verdict === "dislike" ? "beğenmedim" : "karar yok";
+    return `${title}: ${v}` + (n.note ? `. Not: ${n.note}` : "");
+  }).filter(Boolean);
+  const out = document.getElementById("out");
+  out.value = lines.join("\n") || "Henüz not yok.";
+  let copied = false;
+  try { await navigator.clipboard.writeText(out.value); copied = true; } catch (e) {
+    out.select();
+    try { copied = document.execCommand("copy"); } catch (e2) { copied = false; }
+  }
+  document.getElementById("copied").textContent = copied ? `${lines.length} satır kopyalandı.` : "Kopyalanamadı; metni aşağıdan seç.";
+});
+</script>
+</html>
