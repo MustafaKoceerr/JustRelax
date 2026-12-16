@@ -73,6 +73,9 @@ class SoundEditorViewModel(
 
     fun selectCategory(category: SoundCategory) = editorState.update { it.copy(category = category) }
 
+    /** For a screen that does not ask: files of any kind land in one neutral category unless one was chosen. */
+    fun useDefaultCategory() = editorState.update { it.copy(category = it.category ?: SoundEditorUiState.DEFAULT_CATEGORY) }
+
     fun selectIcon(icon: SoundIcon) = editorState.update { it.copy(icon = icon) }
 
     fun togglePreview() {

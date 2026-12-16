@@ -14,7 +14,10 @@ import com.mustafakoceerr.justrelax.core.data.repository.DatabaseSavedSceneRepos
 import com.mustafakoceerr.justrelax.core.data.repository.LegalRepository
 import com.mustafakoceerr.justrelax.core.data.repository.LegalRepositoryImpl
 import com.mustafakoceerr.justrelax.core.data.repository.OfflineFirstSoundRepository
+import com.mustafakoceerr.justrelax.core.data.repository.DataStoreLastSceneStore
 import com.mustafakoceerr.justrelax.core.data.repository.InMemorySceneRepository
+import com.mustafakoceerr.justrelax.core.data.repository.LastSceneStore
+import com.mustafakoceerr.justrelax.core.data.repository.SceneKeeper
 import com.mustafakoceerr.justrelax.core.data.repository.SavedSceneRepository
 import com.mustafakoceerr.justrelax.core.data.repository.SceneRepository
 import com.mustafakoceerr.justrelax.core.data.repository.SoundRepository
@@ -62,11 +65,17 @@ val dataModule = module {
     single<AppSetupRepository> { AppSetupRepositoryImpl(get(named(DataConstants.STATE)), get()) }
     singleOf(::LegalRepositoryImpl) { bind<LegalRepository>() }
     singleOf(::AiMixRepositoryImpl) { bind<AiMixRepository>() }
-    singleOf(::InMemorySceneRepository) { bind<SceneRepository>() }
+    singleOf(::InMemorySceneRepository)
+    single<SceneRepository> { get<InMemorySceneRepository>() }
+    single<LastSceneStore> { DataStoreLastSceneStore(get(named(DataConstants.STATE)), get()) }
     single<InstallIdProvider> { DataStoreInstallIdProvider(get(named(DataConstants.STATE)), newId = { Uuid.random().toString() }) }
     single<FreesoundRepository> { NetworkFreesoundRepository(get(), get(), get(), preferredFreesoundPreviews) }
     single<UserSoundRepository> {
         DatabaseUserSoundRepository(get(), get(), get(), get(), get(), newId = { "user-${Uuid.random()}" })
     }
     single { StarterPackInstaller(get(), get(), CoroutineScope(SupervisorJob() + get<DispatcherProvider>().io)) }
+    // Brings back the last scene (paused) at start and keeps saving it.
+    single(createdAtStart = true) {
+        SceneKeeper(get(), get(), get(), get(), CoroutineScope(SupervisorJob() + get<DispatcherProvider>().io)).also { it.start() }
+    }
 }

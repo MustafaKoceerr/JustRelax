@@ -6,9 +6,13 @@
     <string name="library_empty_message">ध्वनि लाइब्रेरी डाउनलोड करने के लिए इंटरनेट से जुड़ें।</string>
     <string name="action_retry">फिर से कोशिश करें</string>
     <string name="action_my_sounds">मेरी ध्वनियाँ</string>
-    <string name="greeting_morning">सुप्रभात</string>
-    <string name="greeting_afternoon">नमस्ते</string>
-    <string name="greeting_evening">शुभ संध्या</string>
-    <string name="greeting_night">शांत रात</string>
     <string name="library_hint">चलाने के लिए किसी आवाज़ पर टैप करें। आवाज़ बदलने के लिए उस पर स्लाइड करें।</string>
+    <string name="library_title">आवाज़ें</string>
+    <string name="library_add_sound">ध्वनि जोड़ें</string>
+    <string name="library_add_title">एक ध्वनि जोड़ें</string>
+    <string name="library_add_file">फ़ाइल चुनें</string>
+    <string name="library_add_file_description">आपके फ़ोन की एक ऑडियो फ़ाइल</string>
+    <string name="library_add_freesound">Freesound पर खोजें</string>
+    <string name="library_add_freesound_description">दूसरे लोगों के साझा किए मुफ़्त ध्वनि</string>
+    <string name="library_add_mine_description">आपने जो ध्वनियाँ जोड़ीं, उन्हें देखें या हटाएँ</string>
 </resources>

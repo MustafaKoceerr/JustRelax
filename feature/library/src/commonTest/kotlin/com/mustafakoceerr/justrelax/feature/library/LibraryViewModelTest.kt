@@ -4,6 +4,7 @@ import com.mustafakoceerr.justrelax.core.analytics.EventTypes
 import com.mustafakoceerr.justrelax.core.analytics.AnalyticsEvent
 import com.mustafakoceerr.justrelax.core.testing.fake.TestAnalyticsHelper
 import com.mustafakoceerr.justrelax.core.model.SoundCategory
+import com.mustafakoceerr.justrelax.core.model.SoundSource
 import com.mustafakoceerr.justrelax.core.model.soundscape.EventFrequency
 import com.mustafakoceerr.justrelax.core.model.soundscape.SoundKind
 import com.mustafakoceerr.justrelax.core.testing.fake.FakeSoundRepository
@@ -65,6 +66,32 @@ class LibraryViewModelTest {
         assertFalse(state.isLoading)
         assertEquals(setOf(SoundCategory.RAIN, SoundCategory.NATURE), state.categories.keys)
         assertEquals(SoundCategory.RAIN, state.selectedCategory)
+    }
+
+    @Test
+    fun theUsersOwnSoundsAreKeptApartFromTheBuiltInOnes_inTheOrderOfTheCategories() = runMainTest {
+        val repository = FakeSoundRepository(
+            listOf(
+                testSound("forest", category = SoundCategory.NATURE),
+                testSound("mine", category = SoundCategory.MUSIC, source = SoundSource.USER),
+                testSound("found", category = SoundCategory.NATURE, source = SoundSource.FREESOUND),
+                testSound("rain", category = SoundCategory.RAIN),
+            )
+        )
+        val viewModel = LibraryViewModel(
+            getLocalizedCategorizedSoundsUseCase = GetLocalizedCategorizedSoundsUseCase(repository, FakeLanguageController()),
+            sceneRepository = InMemorySceneRepository(repository),
+            playbackController = playback,
+            soundRepository = repository,
+            starterPackInstaller = StarterPackInstaller(repository, setup, scope = this),
+            analytics = analytics,
+        ).also { observe(it.uiState) }
+        advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertEquals(setOf("mine", "found"), state.userSounds.map { it.id }.toSet())
+        assertEquals(listOf(SoundCategory.RAIN, SoundCategory.NATURE), state.builtInCategories.keys.toList())
+        assertEquals(listOf("forest"), state.builtInCategories.getValue(SoundCategory.NATURE).map { it.id })
     }
 
     @Test
