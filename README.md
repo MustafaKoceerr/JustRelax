@@ -21,7 +21,7 @@ A relaxing-sounds app: open it, tap a ready-made scene and it plays. Layer rain,
   </tr>
 </table>
 
-- **Three tabs: Scenes, Sounds, AI.** The app opens on Scenes. Tap a card and it plays; tap again and it stops. The last scene waits, paused, the next time you open the app.
+- **Three tabs: Scenes, Sounds, AI.** The app opens on Scenes. Tap a card and it plays; tap again to pause. The last scene waits, paused, the next time you open the app.
 - **19 ready-made scenes**, grouped as Sleep, Focus and Unwind, such as "Tent in the rain" and "Rainy café". Open the player to change each sound's level and how often it comes, and save the result as your own scene.
 - **Scenes, not loops.** Steady sounds (rain, a fan) loop seamlessly. Others (thunder, an owl) drift in now and then, at a frequency you choose.
 - **Falling asleep with the scene.** Pick a sleep timer in the player. In its last part the scene dozes off: thunder and owls thin out and stop, rain and waves fade slowly.

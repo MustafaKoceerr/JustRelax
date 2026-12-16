@@ -8,7 +8,7 @@ Google'ın tanımı: cihazdan **dışarı gönderilen** veri "toplanmış" sayı
 
 | Ne | Nereye | Ne zaman |
 |---|---|---|
-| AI karışımı için yazılan cümle ve cihazdaki bütün seslerin adları, kategorileri, türleri ve etiketleri; kullanıcının kendi eklediği (içe aktardığı, Freesound'dan eklediği) sesler dahil. Ses dosyaları gitmez | Kendi proxy'miz (`api.mustafakoceerr.com`) üzerinden OpenAI; OpenAI bunları kendi modellerini geliştirmek için de kullanabilir | Kullanıcı AI karışımı istediğinde. Uygulama bunu göndermeden önce gösterir: Android'de yazı alanının altındaki her zaman görünen satır, iOS'ta ilk karışımdan önceki onay penceresi |
+| AI karışımı için yazılan cümle (ya da dokunulan önerinin metni); cihazdaki her sesin adı, kategorisi, türü (sürekli ya da arada bir), etiketleri ve uygulama içi kimliği, kullanıcının kendi eklediği (içe aktardığı, Freesound'dan eklediği) sesler dahil; uygulama dili. Ses dosyaları gitmez | Kendi proxy'miz (`api.mustafakoceerr.com`) üzerinden OpenAI; OpenAI bunları kendi modellerini geliştirmek için de kullanabilir | Kullanıcı AI karışımı istediğinde. Uygulama bunu göndermeden önce gösterir: Android'de yazı alanının altındaki her zaman görünen satır, iOS'ta ilk karışımdan önceki onay penceresi |
 | Freesound arama metni | Proxy üzerinden Freesound | Kullanıcı arama yaptığında |
 | Kurulum kimliği (rastgele, uygulamaya özel, kişiyle bağlı değil) | Proxy | AI/arama kullanılırken, istek sınırı için |
 | Play Integrity belirteci | Proxy üzerinden Google | Oturum açılırken, saatte en fazla bir kez |
@@ -20,7 +20,7 @@ Proxy hiçbir şeyi saklamaz. İstek sınırları yalnızca 60 saniyelik sayaçl
 
 ## Cihazdan hiç çıkmayanlar (beyan edilmez)
 
-- **İçe aktarılan ses dosyaları:** `files/audio/user` altında kalır, hiçbir sunucuya gönderilmez. Android yedeğine de girmez; yedekleme yalnızca ayarlar dosyasını alır (`data_extraction_rules.xml`). Bu seslerin yalnızca **adı** (ve kategorisi) çıkabilir, o da AI karışımı istenirse; yukarıdaki ilk satıra bakın.
+- **İçe aktarılan ses dosyaları:** `files/audio/user` altında kalır, hiçbir sunucuya gönderilmez. Android yedeğine de girmez; yedekleme yalnızca ayarlar dosyasını alır (`data_extraction_rules.xml`). Ses dosyası çıkmaz; bu seslerle ilgili adı, kategorisi, türü gibi bilgiler yalnızca AI karışımı istenirse gider (yukarıdaki ilk satıra bakın).
 - **Kayıtlı karışımlar ve kütüphane:** cihazdaki veritabanında kalır.
 
 ## Formdaki cevaplar
@@ -55,7 +55,7 @@ Proxy hiçbir şeyi saklamaz. İstek sınırları yalnızca 60 saniyelik sayaçl
   - AI cümlesinin ve cihazdaki seslerin adlarının (kullanıcının kendi eklediği sesler dahil, ses dosyaları hariç) OpenAI'a gittiği ve OpenAI'ın bunları modellerini geliştirmek için kullanabildiği; aramaların Freesound'a gittiği. (2026-12-17 sürümünde politikada var.)
   - Rastgele kurulum kimliğinin yalnızca kötüye kullanımı önlemek için kullanıldığı.
   - Firebase Analytics ve Crashlytics'in yalnızca izinle çalıştığı (ana ekrandaki kart), neyi topladığı ve iznin Ayarlar'dan geri alınabileceği.
-  - Kullanıcının içe aktardığı ses dosyalarının cihazdan çıkmadığı (adları yalnızca AI karışımında gider).
+  - Kullanıcının içe aktardığı ses dosyalarının cihazdan çıkmadığı (adı, kategorisi gibi bilgileri yalnızca AI karışımında gider).
 - **Mikrofon:** Uygulama mikrofon kullanmıyor; `RECORD_AUDIO` izni yok.
 - **Reklam kimliği:** *Uygulama içeriği → Reklam kimliği* sorusunun cevabı **Hayır**. Firebase Analytics'in eklediği `AD_ID` ve AdServices izinleri manifestten çıkarıldı (`tools:node="remove"`); `ManifestPermissionsTest` bunları geri gelirse yakalar.
 - **Play Integrity:** Formdaki "Cihaz veya diğer kimlikler" satırı bunu kapsıyor. Yayından önce Google'ın güncel rehberini bir kez kontrol et: <https://developer.android.com/google/play/integrity/overview>

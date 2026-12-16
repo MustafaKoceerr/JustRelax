@@ -28,7 +28,7 @@
   <li>No account or registration. No ads, and no advertising ID.</li>
   <li>Usage statistics and crash reports (Google Firebase) are sent <strong>only if you allow them</strong>, and you can turn them off at any time in Settings.</li>
   <li>If you use the AI mix, your text and the names of your sounds go to OpenAI, which may use them to improve its models; the Application shows you this before it sends anything. If you search for sounds online, your search goes to Freesound.</li>
-  <li>The audio files of sounds you import from your own files never leave your device (only their names are sent, and only with an AI mix request).</li>
+  <li>The audio files of sounds you import from your own files never leave your device (only information about them, such as their names and categories, is sent, and only with an AI mix request).</li>
   <li>The Service Provider does not sell your data and keeps no personal data on its own servers.</li>
 </ul>
 
@@ -36,7 +36,7 @@
 <table>
   <tr><th>What</th><th>Where it goes</th><th>When</th></tr>
   <tr>
-    <td>The text you type for an AI mix, and the names, categories and tags of the sounds on your device, including the ones you added yourself (the sound files themselves are not sent)</td>
+    <td>The text you type for an AI mix (or the text of a suggestion you tap); for each sound on your device, including the ones you added yourself, its name, category, type (continuous or occasional), tags and in-app ID; and the app language. The sound files themselves are not sent</td>
     <td>OpenAI, through the Service Provider’s server (<code>api.mustafakoceerr.com</code>)</td>
     <td>Only when you ask for an AI mix</td>
   </tr>
@@ -75,7 +75,7 @@
 <h2>Details</h2>
 
 <p><strong>AI mix.</strong>
-  To create a mix, the Application sends the sentence you write, together with the names, categories and tags of the sounds on your device, to OpenAI’s API. This includes sounds you added yourself, such as imported files and sounds added from Freesound: their names and, where they have any, their tags are sent. The sound files themselves are never sent. Your sentence and the names of your sounds may contain personal information if you choose to include it, so please do not write sensitive information. The Service Provider’s server passes the request on and does not store it. The Service Provider takes part in OpenAI’s data sharing program, so OpenAI may keep requests and responses and use them to develop and improve its models, under its own terms. The Application shows you this before it sends your text: on Android, as a notice line that is always visible under the text box; on iOS, as a dialog that asks for your agreement before your first AI mix.
+  To create a mix, the Application sends the sentence you write (or the text of a suggestion you tap), together with, for each sound on your device, its name, category, type (continuous or occasional), tags and in-app ID, and the language of the Application, to OpenAI’s API. This includes sounds you added yourself, such as imported files and sounds added from Freesound: their names, categories and tags are sent too. The sound files themselves are never sent. Your sentence and the names of your sounds may contain personal information if you choose to include it, so please do not write sensitive information. The Service Provider’s server passes the request on and does not store it. The Service Provider takes part in OpenAI’s data sharing program, so OpenAI may keep requests and responses and use them to develop and improve its models, under its own terms. The Application shows you this before it sends your text: on Android, as a notice line that is always visible under the text box; on iOS, as a dialog that asks for your agreement before your first AI mix.
 </p>
 
 <p><strong>Online sounds (Freesound).</strong>
@@ -116,7 +116,7 @@
 
 <h2>What stays on your device</h2>
 <ul>
-  <li><strong>The audio files of sounds you import</strong> from your files stay in the Application’s private storage. They are never uploaded and are not included in device backups. Only the names of these sounds can leave your device, and only when you ask for an AI mix (see above).</li>
+  <li><strong>The audio files of sounds you import</strong> from your files stay in the Application’s private storage. They are never uploaded and are not included in device backups. Only information about these sounds, such as their names and categories, can leave your device, and only when you ask for an AI mix (see above).</li>
   <li><strong>Saved mixes, your library and downloaded sounds</strong> are kept in the Application’s storage on your device.</li>
   <li><strong>Settings</strong> (theme, language, your usage data choice) are stored on the device; on Android they may be included in
     your Google device backup, which is the only Application data that is.</li>
@@ -139,7 +139,7 @@
 <h2>Legal basis (EEA, UK and similar laws)</h2>
 <ul>
   <li>Usage statistics and crash reports: your consent, which you can withdraw in Settings.</li>
-  <li>AI mix: your consent; the Application shows what is sent before you send your text (on iOS, in a dialog before your first mix), and by sending it you agree; you can withdraw by no longer using the AI mix.</li>
+  <li>AI mix: your consent; the Application shows what is sent before you send anything (on iOS, in a dialog before your first mix), and by sending your text or tapping a suggestion you agree; you can withdraw by no longer using the AI mix.</li>
   <li>Online search: providing the feature you asked for.</li>
   <li>Installation ID and Play Integrity: the legitimate interest of preventing abuse of the service.</li>
 </ul>

@@ -4,7 +4,7 @@ Claude'un tek başına yapamadığı işler, yalnızca hâlâ açık olanlar. Bi
 
 ## 1. Yeni sürümden önce (Sahneler)
 - [ ] **Sesleri ve sahneleri dinle.** Claude sesi duyamaz, yalnızca ölçer; kaliteyi sen belirlersin. 51 ses ve 19 sahne `tools/sound-pipeline/dist/v2/review.html` sayfasında (yoksa `tools/sound-pipeline/README.md`'deki komutla üretilir). Beğenmediğin sesi ya da sahneyi söyle, değiştirelim; sahnelerin ses düzeyleri de dinledikten sonra son hâlini alır. Baykuş, sis düdüğü, saat tik-takı ve plak çıtırtısı yeni CC0 kayıtlar: sayfa adreslerini ve lisanslarını `tools/sound-pipeline/manifest.json`'da bir kez gözden geçir.
-- [ ] **OpenAI "Share inputs and outputs" ayarını kapatıp kapatmayacağına karar ver.** Şu an açık (ücretsiz günlük kota için). Kapatırsan günlük kota gider, aylık 5 $ sınır durur ve üç şey değişir: uygulamadaki satır ("modellerini geliştirmek için kullanılabilir" kısmı silinir), gizlilik politikası ve veri güvenliği formundaki AI satırı ("Paylaşılıyor"). Açık bırakırsan hiçbir şey değişmez.
+- [ ] **OpenAI "Share inputs and outputs" ayarını kapatıp kapatmayacağına karar ver.** Şu an açık (ücretsiz günlük kota için). Kapatırsan günlük kota gider, aylık 5 $ sınır durur ve üç şey değişir: uygulamadaki satır ("modellerini geliştirmek için kullanılabilir" kısmı silinir), gizlilik politikası ve veri güvenliği formundaki AI satırı ("Paylaşılıyor"). Açık bırakırsan hiçbir şey değişmez. Neden önemli: Android'de onay penceresi kalktı, bu yüzden politikadaki "rıza" dayanağı (GDPR/KVKK) zayıf kalabilir; ayarı kapatıp dayanağı "hizmetin sunulması" yapmak daha güvenli görünüyor. Bu hukuki görüş değildir; gerekirse bir uzmana sor.
 - [ ] **Çevirileri anadili konuşan birine baktır.** Hindi, Japonca ve Korece başta olmak üzere 12 dilin hepsi (uygulama metinleri ve `docs/legal`) anadili konuşan biri tarafından kontrol edilmedi; hukuki metinler için bu daha önemli.
 - [ ] Sürüm numarasına ve yayına karar ver. Numara, etiket ve Play'e çıkış ayrıca sorulur.
 
@@ -32,6 +32,8 @@ Claude'un tek başına yapamadığı işler, yalnızca hâlâ açık olanlar. Bi
 - [ ] **Yasal sayfaları yayınla.** Gizlilik politikası ve kullanım koşulları değişti (kaldırılan destek ekranının paragrafları çıktı; AI'a giden verinin ses adlarını da içerdiği, bildirimin göndermeden önce gösterildiği, analiz iznini ana ekrandaki kartın sorduğu yazıldı; tarih 2026-12-17). Yayınlama komutu `docs/legal/README.md`'de; sonra Cloudflare önbelleğini temizle. Sürümden önce yayınla, çünkü uygulamadaki bağlantı bu sayfalara gidiyor.
 - [ ] **Veri güvenliği formunu güncelle** (`docs/play-data-safety.md`'ye göre). AI satırı: **Paylaşılıyor: Evet**, içerik artık kullanıcının eklediği seslerin adlarını da kapsıyor (ses dosyaları gitmez).
 - [ ] *Uygulama içeriği → Reklam kimliği* sorusuna **Hayır** de. Manifestte `AD_ID` izni yok; eski bir beyanda "Evet" varsa düzelt.
+
+- [ ] **iOS yayınından önce politikayı tamamla:** Apple App Attest (iOS'ta Play Integrity'nin karşılığı), iOS'ta Firebase kullanımı ve iOS'ta analiz izninin farklı sorulması (açılış/onay penceresi akışı) politikada yok; ekle ve 12 dilde yayınla.
 
 ## 6. Play mağaza sayfası
 Görseller `fastlane/metadata/android/en-US/images/` altında; nasıl üretildikleri `tools/store-assets/README.md`'de.
