@@ -6,4 +6,8 @@
     <string name="ai_data_notice_dismiss">अभी नहीं</string>
     <string name="ai_data_notice_privacy">गोपनीयता नीति</string>
     <string name="ai_data_notice_short">आपका पाठ OpenAI को भेजा जाता है और उसके मॉडल बेहतर बनाने में उपयोग हो सकता है। व्यक्तिगत जानकारी न लिखें।</string>
+    <string name="ai_suggestion_deep_sleep">गहरी नींद</string>
+    <string name="ai_suggestion_cafe">कैफ़े का माहौल</string>
+    <string name="ai_suggestion_meditation">ध्यान</string>
+    <string name="ai_greeting_body">कोई जगह, पल या एहसास बताइए, और आपकी डाउनलोड की गई आवाज़ों से एक दृश्य बनेगा।</string>
 </resources>

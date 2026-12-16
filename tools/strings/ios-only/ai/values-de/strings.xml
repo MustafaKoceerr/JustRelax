@@ -6,4 +6,8 @@
     <string name="ai_data_notice_dismiss">Nicht jetzt</string>
     <string name="ai_data_notice_privacy">Datenschutzerklärung</string>
     <string name="ai_data_notice_short">Dein Text wird an OpenAI gesendet und kann zur Verbesserung der Modelle genutzt werden. Keine persönlichen Daten eingeben.</string>
+    <string name="ai_suggestion_deep_sleep">Tiefschlaf</string>
+    <string name="ai_suggestion_cafe">Café-Atmosphäre</string>
+    <string name="ai_suggestion_meditation">Meditation</string>
+    <string name="ai_greeting_body">Beschreibe einen Ort, einen Moment oder ein Gefühl – daraus entsteht eine Szene aus deinen geladenen Klängen.</string>
 </resources>

@@ -94,6 +94,6 @@ fun AiComposer(
                 }
             }
         }
-        AiDataNoticeLine(onOpenPrivacyPolicy = onOpenPrivacyPolicy, modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp))
+        AiDataNoticeLine(onOpenPrivacyPolicy = onOpenPrivacyPolicy, modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp))
     }
 }

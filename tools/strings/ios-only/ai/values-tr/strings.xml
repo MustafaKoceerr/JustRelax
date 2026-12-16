@@ -6,4 +6,8 @@
     <string name="ai_data_notice_dismiss">Şimdi değil</string>
     <string name="ai_data_notice_privacy">Gizlilik politikası</string>
     <string name="ai_data_notice_short">Metniniz OpenAI’a gönderilir ve modellerini geliştirmek için kullanılabilir. Kişisel bilgi yazmayın.</string>
+    <string name="ai_suggestion_deep_sleep">Derin Uyku</string>
+    <string name="ai_suggestion_cafe">Kafe Ambiyansı</string>
+    <string name="ai_suggestion_meditation">Meditasyon</string>
+    <string name="ai_greeting_body">Bir yer, bir an ya da bir his anlat; indirdiğin seslerden bir sahne kurulsun.</string>
 </resources>

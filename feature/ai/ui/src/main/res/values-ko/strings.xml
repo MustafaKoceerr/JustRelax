@@ -2,9 +2,6 @@
 <resources>
     <string name="ai_screen_title">Just Relax AI</string>
     <string name="ai_suggestion_rainforest">열대우림</string>
-    <string name="ai_suggestion_deep_sleep">깊은 수면</string>
-    <string name="ai_suggestion_cafe">카페 분위기</string>
-    <string name="ai_suggestion_meditation">명상</string>
     <string name="ai_prompt_placeholder">이상적인 환경을 설명해보세요...</string>
     <string name="err_ai_no_sounds">다운로드한 사운드를 찾을 수 없습니다. 믹스를 만들려면 사운드가 필요합니다.</string>
     <string name="err_ai_empty_response">AI가 비어 있거나 잘못된 응답을 반환했습니다. 다시 시도해주세요.</string>
@@ -12,7 +9,6 @@
     <string name="ai_action_try_another_variation">다른 변형 시도</string>
     <string name="ai_action_send">보내기</string>
     <string name="ai_greeting_title">어떤 소리를 듣고 싶나요?</string>
-    <string name="ai_greeting_body">장소나 순간, 느낌을 적어 보세요. 다운로드한 소리로 장면을 만들어 드려요.</string>
     <string name="ai_thinking">장면을 만드는 중…</string>
     <string name="ai_result_label">AI 믹스</string>
     <string name="ai_action_new">새로 만들기</string>
@@ -21,6 +17,10 @@
     <string name="err_ai_busy">요청이 너무 많습니다. 1분 후에 다시 시도하세요.</string>
     <string name="err_ai_unverified">이 앱을 확인할 수 없습니다. AI를 사용하려면 공식 스토어에서 Just Relax를 설치하세요.</string>
     <string name="err_ai_unavailable">AI가 지금 응답하지 않습니다. 나중에 다시 시도하세요.</string>
-    <string name="ai_data_notice_line">입력한 글은 OpenAI로 전송되며 모델 개선에 사용될 수 있습니다.</string>
+    <string name="ai_data_notice_line">입력한 글과 내 소리의 이름은 OpenAI로 전송되며 모델 개선에 사용될 수 있습니다.</string>
     <string name="ai_data_notice_link">개인정보</string>
+    <string name="ai_scene_greeting_body">장소나 순간, 느낌을 적어 보세요. 내 소리로 장면을 만들어 드려요.</string>
+    <string name="ai_suggestion_fireplace">고양이와 함께 벽난로 곁에서</string>
+    <string name="ai_suggestion_library">폭풍우 치는 밤의 오래된 도서관</string>
+    <string name="ai_suggestion_lake">호숫가의 아침</string>
 </resources>

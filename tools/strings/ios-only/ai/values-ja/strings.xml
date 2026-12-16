@@ -6,4 +6,8 @@
     <string name="ai_data_notice_dismiss">今はしない</string>
     <string name="ai_data_notice_privacy">プライバシーポリシー</string>
     <string name="ai_data_notice_short">入力した文章は OpenAI に送信され、モデルの改善に使用される場合があります。個人情報は入力しないでください。</string>
+    <string name="ai_suggestion_deep_sleep">深い睡眠</string>
+    <string name="ai_suggestion_cafe">カフェの環境音</string>
+    <string name="ai_suggestion_meditation">瞑想</string>
+    <string name="ai_greeting_body">場所や瞬間、気分を書いてください。ダウンロード済みの音でシーンを作ります。</string>
 </resources>

@@ -37,10 +37,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.Fireplace
 import androidx.compose.material.icons.rounded.Forest
-import androidx.compose.material.icons.rounded.LocalCafe
-import androidx.compose.material.icons.rounded.SelfImprovement
+import androidx.compose.material.icons.rounded.LocalLibrary
+import androidx.compose.material.icons.rounded.WbTwilight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -240,7 +240,7 @@ private fun AiIdleContent(
                                 )
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text(
-                                    text = stringResource(R.string.ai_greeting_body),
+                                    text = stringResource(R.string.ai_scene_greeting_body),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     textAlign = TextAlign.Center,
@@ -300,15 +300,15 @@ private fun AiLayerGrid(
 @Composable
 private fun rememberSuggestions(): List<AiSuggestion> {
     val rainforest = stringResource(R.string.ai_suggestion_rainforest)
-    val deepSleep = stringResource(R.string.ai_suggestion_deep_sleep)
-    val cafe = stringResource(R.string.ai_suggestion_cafe)
-    val meditation = stringResource(R.string.ai_suggestion_meditation)
-    return remember(rainforest, deepSleep, cafe, meditation) {
+    val fireplace = stringResource(R.string.ai_suggestion_fireplace)
+    val library = stringResource(R.string.ai_suggestion_library)
+    val lake = stringResource(R.string.ai_suggestion_lake)
+    return remember(rainforest, fireplace, library, lake) {
         listOf(
             AiSuggestion(rainforest, Icons.Rounded.Forest),
-            AiSuggestion(deepSleep, Icons.Rounded.Bedtime),
-            AiSuggestion(cafe, Icons.Rounded.LocalCafe),
-            AiSuggestion(meditation, Icons.Rounded.SelfImprovement),
+            AiSuggestion(fireplace, Icons.Rounded.Fireplace),
+            AiSuggestion(library, Icons.Rounded.LocalLibrary),
+            AiSuggestion(lake, Icons.Rounded.WbTwilight),
         )
     }
 }

@@ -6,4 +6,8 @@
     <string name="ai_data_notice_dismiss">Niet nu</string>
     <string name="ai_data_notice_privacy">Privacybeleid</string>
     <string name="ai_data_notice_short">Je tekst wordt naar OpenAI gestuurd en kan worden gebruikt om zijn modellen te verbeteren. Geen persoonsgegevens invullen.</string>
+    <string name="ai_suggestion_deep_sleep">Diepe slaap</string>
+    <string name="ai_suggestion_cafe">Café-ambiance</string>
+    <string name="ai_suggestion_meditation">Meditatie</string>
+    <string name="ai_greeting_body">Beschrijf een plek, een moment of een gevoel, en er ontstaat een scène met je gedownloade geluiden.</string>
 </resources>
