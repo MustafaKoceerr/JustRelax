@@ -16,7 +16,6 @@
     <string name="mysounds_drag_hint">Ziehe die Griffe, um den Teil auszuwählen, den du behalten möchtest.</string>
     <string name="mysounds_selection">%1$s – %2$s · %3$s</string>
     <string name="mysounds_name">Name</string>
-    <string name="mysounds_category">Kategorie</string>
     <string name="mysounds_icon">Symbol</string>
     <string name="mysounds_save">In Bibliothek speichern</string>
     <string name="mysounds_save_failed">Der Sound konnte nicht gespeichert werden. Versuche es erneut.</string>
@@ -26,4 +25,8 @@
     <string name="mysounds_problem_too_long_for_event">Ein Einzelklang darf höchstens 10 Sekunden lang sein.</string>
     <string name="mysounds_problem_outside_file">Die Auswahl liegt außerhalb der Datei.</string>
     <string name="mysounds_search_online">Auf Freesound suchen</string>
+    <string name="mysounds_choice_bed">Spielt durchgehend</string>
+    <string name="mysounds_choice_event">Spielt ab und zu</string>
+    <string name="mysounds_optional">Optional</string>
+    <string name="mysounds_event_frequency_hint">Während er spielt, stellst du auf seiner Karte ein, wie oft: selten, normal oder oft.</string>
 </resources>

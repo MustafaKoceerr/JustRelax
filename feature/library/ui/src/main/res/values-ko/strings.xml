@@ -6,9 +6,13 @@
     <string name="library_empty_message">소리 라이브러리를 다운로드하려면 인터넷에 연결하세요.</string>
     <string name="action_retry">다시 시도</string>
     <string name="action_my_sounds">내 사운드</string>
-    <string name="greeting_morning">좋은 아침이에요</string>
-    <string name="greeting_afternoon">좋은 오후예요</string>
-    <string name="greeting_evening">좋은 저녁이에요</string>
-    <string name="greeting_night">고요한 밤이에요</string>
     <string name="library_hint">소리를 탭하면 재생돼요. 옆으로 밀어 볼륨을 조절하세요.</string>
+    <string name="library_title">사운드</string>
+    <string name="library_add_sound">사운드 추가</string>
+    <string name="library_add_title">사운드 추가하기</string>
+    <string name="library_add_file">파일 선택</string>
+    <string name="library_add_file_description">휴대폰에 있는 오디오 파일</string>
+    <string name="library_add_freesound">Freesound에서 검색</string>
+    <string name="library_add_freesound_description">다른 사람들이 공유한 무료 사운드</string>
+    <string name="library_add_mine_description">추가한 사운드를 보거나 삭제</string>
 </resources>

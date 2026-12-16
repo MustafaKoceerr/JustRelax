@@ -16,7 +16,6 @@
     <string name="mysounds_drag_hint">Saklamak istediğin kısmı seçmek için tutamaçları sürükle.</string>
     <string name="mysounds_selection">%1$s – %2$s · %3$s</string>
     <string name="mysounds_name">Ad</string>
-    <string name="mysounds_category">Kategori</string>
     <string name="mysounds_icon">Simge</string>
     <string name="mysounds_save">Kütüphaneye kaydet</string>
     <string name="mysounds_save_failed">Ses kaydedilemedi. Tekrar dene.</string>
@@ -26,4 +25,8 @@
     <string name="mysounds_problem_too_long_for_event">Tek seferlik ses en fazla 10 saniye olabilir.</string>
     <string name="mysounds_problem_outside_file">Seçim dosyanın dışında.</string>
     <string name="mysounds_search_online">Freesound’da ara</string>
+    <string name="mysounds_choice_bed">Sürekli çalsın</string>
+    <string name="mysounds_choice_event">Arada bir çalsın</string>
+    <string name="mysounds_optional">İsteğe bağlı</string>
+    <string name="mysounds_event_frequency_hint">Çalarken kartından ne sıklıkla geleceğini seç: seyrek, normal ya da sık.</string>
 </resources>

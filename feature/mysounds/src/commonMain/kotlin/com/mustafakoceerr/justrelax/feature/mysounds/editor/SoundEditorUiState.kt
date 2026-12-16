@@ -36,5 +36,8 @@ data class SoundEditorUiState(
 
     companion object {
         const val MAX_NAME_LENGTH = 40
+
+        /** Music: the plain "an audio file" icon, whatever the file holds. */
+        val DEFAULT_CATEGORY = SoundCategory.MUSIC
     }
 }

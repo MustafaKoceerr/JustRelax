@@ -6,9 +6,13 @@
     <string name="library_empty_message">Verbinde dich mit dem Internet, um die Klangbibliothek herunterzuladen.</string>
     <string name="action_retry">Erneut versuchen</string>
     <string name="action_my_sounds">Meine Sounds</string>
-    <string name="greeting_morning">Guten Morgen</string>
-    <string name="greeting_afternoon">Guten Tag</string>
-    <string name="greeting_evening">Guten Abend</string>
-    <string name="greeting_night">Eine ruhige Nacht</string>
     <string name="library_hint">Tippe auf einen Klang, um ihn abzuspielen. Wische darüber, um die Lautstärke zu ändern.</string>
+    <string name="library_title">Klänge</string>
+    <string name="library_add_sound">Sound hinzufügen</string>
+    <string name="library_add_title">Einen Sound hinzufügen</string>
+    <string name="library_add_file">Datei auswählen</string>
+    <string name="library_add_file_description">Eine Audiodatei von deinem Telefon</string>
+    <string name="library_add_freesound">Auf Freesound suchen</string>
+    <string name="library_add_freesound_description">Kostenlose Sounds von anderen Menschen</string>
+    <string name="library_add_mine_description">Die hinzugefügten Sounds ansehen oder löschen</string>
 </resources>
