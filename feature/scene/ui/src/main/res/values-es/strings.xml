@@ -6,12 +6,17 @@
     <string name="err_mix_save_no_sound">No hay sonidos reproduciéndose para guardar.</string>
     <string name="err_mix_save_failed">Ocurrió un error inesperado.</string>
     <string name="scene_panel_title">Tu escena</string>
-    <string name="scene_empty">Toca sonidos en la biblioteca para crear tu escena.</string>
     <string name="action_stop_all">Detener todo</string>
     <string name="action_save_scene">Guardar</string>
-    <string name="scene_timer_custom">Otro…</string>
-    <string name="scene_timer_change">Cambiar</string>
-    <string name="scene_timer_ends_in">Se apaga en %1$s</string>
     <string name="scene_timer_chip">Dormir</string>
-    <string name="scene_timer_hint">Al terminar, los sonidos se apagan suavemente</string>
+    <string name="scene_panel_empty">Elige una escena en Escenas o toca sonidos en Sonidos para empezar.</string>
+    <string name="scene_timer_other">Otro</string>
+    <string name="scene_timer_minutes_label">Minutos</string>
+    <string name="scene_timer_minutes_hint">De 1 a 720 minutos</string>
+    <string name="scene_timer_start">Iniciar</string>
+    <string name="scene_timer_set_cd">Iniciar el temporizador de sueño para %1$s</string>
+    <string name="scene_timer_add_cd">Añadir %1$s al temporizador de sueño</string>
+    <string name="scene_timer_cancel_cd">Cancelar el temporizador de sueño</string>
+    <string name="scene_timer_left_cd">Temporizador de sueño, quedan %1$s</string>
+    <string name="scene_timer_fade_info">En los últimos minutos, la escena se apaga poco a poco.</string>
 </resources>

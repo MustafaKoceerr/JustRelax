@@ -6,12 +6,17 @@
     <string name="err_mix_save_no_sound">There are no sounds playing to save.</string>
     <string name="err_mix_save_failed">An unexpected error occurred.</string>
     <string name="scene_panel_title">Your scene</string>
-    <string name="scene_empty">Tap sounds in the library to build your scene.</string>
     <string name="action_stop_all">Stop all</string>
     <string name="action_save_scene">Save</string>
-    <string name="scene_timer_custom">Custom…</string>
-    <string name="scene_timer_change">Change</string>
-    <string name="scene_timer_ends_in">Fades out in %1$s</string>
     <string name="scene_timer_chip">Sleep</string>
-    <string name="scene_timer_hint">The sounds fade out gently when time is up</string>
+    <string name="scene_panel_empty">Pick a scene in Scenes, or tap sounds in Sounds, to start.</string>
+    <string name="scene_timer_other">Other</string>
+    <string name="scene_timer_minutes_label">Minutes</string>
+    <string name="scene_timer_minutes_hint">1 to 720 minutes</string>
+    <string name="scene_timer_start">Start</string>
+    <string name="scene_timer_set_cd">Start sleep timer for %1$s</string>
+    <string name="scene_timer_add_cd">Add %1$s to the sleep timer</string>
+    <string name="scene_timer_cancel_cd">Cancel sleep timer</string>
+    <string name="scene_timer_left_cd">Sleep timer, %1$s left</string>
+    <string name="scene_timer_fade_info">In the last minutes, the scene slowly fades away.</string>
 </resources>

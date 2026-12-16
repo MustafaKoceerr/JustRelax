@@ -21,6 +21,11 @@ import com.mustafakoceerr.justrelax.core.testing.testSound
 import app.cash.turbine.test
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
+import com.mustafakoceerr.justrelax.core.model.SavedScene
+import com.mustafakoceerr.justrelax.core.model.soundscape.Layer
+import com.mustafakoceerr.justrelax.core.model.soundscape.Scene
+import com.mustafakoceerr.justrelax.core.playback.timer.TimerStatus
+import kotlin.time.Instant
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -35,6 +40,9 @@ class SceneViewModelTest {
                 .copy(names = mapOf("en" to "Rain", "tr" to "Yağmur")),
             testSound("fire", localPath = "/sounds/fire.mp3"),
             testSound("owl", localPath = "/sounds/owl.ogg", kind = SoundKind.EVENT, defaultFrequency = EventFrequency.RARE),
+            testSound("rain_tent", localPath = "/sounds/rain_tent.ogg"),
+            testSound("nature_crickets", localPath = "/sounds/nature_crickets.ogg"),
+            testSound("rain_thunder", localPath = "/sounds/rain_thunder.ogg", kind = SoundKind.EVENT),
         )
     )
     private val language = FakeLanguageController()
@@ -59,6 +67,7 @@ class SceneViewModelTest {
             observe(it.uiState)
             observe(it.volumes)
             observe(it.timerRemaining)
+            observe(it.miniPlayer)
         }
     }
 
@@ -305,5 +314,176 @@ class SceneViewModelTest {
 
         assertNull(viewModel.timerRemaining.value)
         assertEquals(1, sleepTimer.cancelCount)
+    }
+
+    // --- The scene's name
+
+    /** Swaps the scene the helper started with for the "tent_rain" preset's sounds. */
+    private suspend fun TestScope.tentRain(): SceneViewModel {
+        val viewModel = viewModel()
+        scene.toggle("rain")
+        listOf("rain_tent", "nature_crickets", "rain_thunder").forEach { scene.toggle(it) }
+        advanceUntilIdle()
+        return viewModel
+    }
+
+    @Test
+    fun aScene_withNoMatch_hasNoName() = runMainTest {
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        assertNull(viewModel.miniPlayer.value.presetId)
+        assertNull(viewModel.miniPlayer.value.savedName)
+    }
+
+    @Test
+    fun aScene_withAPresetsSounds_isNamedAfterThePreset() = runMainTest {
+        val viewModel = tentRain()
+
+        assertEquals("tent_rain", viewModel.uiState.value.presetId)
+        assertEquals("tent_rain", viewModel.miniPlayer.value.presetId)
+        assertNull(viewModel.miniPlayer.value.savedName)
+    }
+
+    @Test
+    fun changingVolume_keepsTheName_butAddingASound_dropsIt() = runMainTest {
+        val viewModel = tentRain()
+
+        viewModel.changeVolume("rain_tent", 0.2f)
+        advanceUntilIdle()
+        assertEquals("tent_rain", viewModel.miniPlayer.value.presetId)
+
+        scene.toggle("fire")
+        advanceUntilIdle()
+        assertNull(viewModel.miniPlayer.value.presetId)
+    }
+
+    private val tentRainLayers = listOf(
+        Layer.Bed("rain_tent", 0.7f), Layer.Bed("nature_crickets", 0.3f), Layer.Event("rain_thunder", 0.4f, EventFrequency.RARE),
+    )
+
+    private fun saved(name: String, layers: List<Layer>, id: Long = 1) =
+        SavedScene(id, name, Instant.DISTANT_PAST, Scene(layers))
+
+    /** The preset's exact levels, as a preset card sets them; the tent rain preset's layers are these. */
+    private suspend fun TestScope.playingPresetLevels(): SceneViewModel {
+        val viewModel = tentRain()
+        tentRainLayers.forEach { scene.setVolume(it.soundId, it.volume) }
+        scene.setFrequency("rain_thunder", EventFrequency.RARE)
+        advanceUntilIdle()
+        return viewModel
+    }
+
+    @Test
+    fun step1_aSavedScene_withTheSameLevelsAndFrequencies_winsOverTheExactPreset() = runMainTest {
+        val viewModel = playingPresetLevels()
+        savedScenes.scenes.value = listOf(saved("My storm", tentRainLayers.reversed()))
+        advanceUntilIdle()
+
+        assertEquals("My storm", viewModel.miniPlayer.value.savedName)
+        assertNull(viewModel.miniPlayer.value.presetId)
+    }
+
+    @Test
+    fun step2_theExactPreset_winsOverASavedSceneWithOtherLevels() = runMainTest {
+        val viewModel = playingPresetLevels()
+        savedScenes.scenes.value = listOf(saved("My storm", listOf(Layer.Bed("rain_tent", 0.1f), Layer.Bed("nature_crickets", 0.1f), Layer.Event("rain_thunder", 0.1f, EventFrequency.OFTEN))))
+        advanceUntilIdle()
+
+        assertEquals("tent_rain", viewModel.miniPlayer.value.presetId)
+        assertNull(viewModel.miniPlayer.value.savedName)
+    }
+
+    @Test
+    fun step3_aSavedScene_withTheSameSounds_beatsAPresetWithOtherLevels_newestFirst() = runMainTest {
+        val viewModel = tentRain()
+        viewModel.changeVolume("rain_tent", 0.2f)
+        savedScenes.scenes.value = listOf(
+            saved("Newer", listOf(Layer.Bed("rain_tent", 0.9f), Layer.Bed("nature_crickets", 0.9f), Layer.Event("rain_thunder", 0.9f, EventFrequency.NORMAL)), id = 2),
+            saved("Older", listOf(Layer.Bed("rain_tent", 0.8f), Layer.Bed("nature_crickets", 0.8f), Layer.Event("rain_thunder", 0.8f, EventFrequency.NORMAL)), id = 1),
+        )
+        advanceUntilIdle()
+
+        assertEquals("Newer", viewModel.miniPlayer.value.savedName)
+        assertNull(viewModel.miniPlayer.value.presetId)
+    }
+
+    @Test
+    fun step4_aPresetWithTheSameSounds_isNamedWhenNothingSavedMatches() = runMainTest {
+        val viewModel = tentRain()
+        viewModel.changeVolume("rain_tent", 0.2f)
+        advanceUntilIdle()
+
+        assertEquals("tent_rain", viewModel.miniPlayer.value.presetId)
+        assertNull(viewModel.miniPlayer.value.savedName)
+    }
+
+    @Test
+    fun step5_withNoMatch_thereIsNoName_evenWithSavedScenesOfOtherSounds() = runMainTest {
+        val viewModel = viewModel()
+        savedScenes.scenes.value = listOf(saved("Other", listOf(Layer.Bed("fire", 0.5f))))
+        advanceUntilIdle()
+
+        assertNull(viewModel.miniPlayer.value.presetId)
+        assertNull(viewModel.miniPlayer.value.savedName)
+    }
+
+    // --- The sleep timer
+
+    @Test
+    fun startTimer_keepsToTheLongestLength() = runMainTest {
+        val viewModel = viewModel()
+
+        viewModel.startTimer(100_000L * 60)
+        advanceUntilIdle()
+
+        assertEquals(SleepTimerLimits.MAX_MINUTES * 60L, viewModel.timerRemaining.value)
+    }
+
+    @Test
+    fun extendTimer_adds15Minutes_toWhatIsLeft() = runMainTest {
+        val viewModel = viewModel()
+        viewModel.startTimer(30 * 60L)
+        sleepTimer.state.value = sleepTimer.state.value.copy(remainingSeconds = 10 * 60L)
+
+        viewModel.extendTimer()
+        advanceUntilIdle()
+
+        assertEquals(25 * 60L, viewModel.timerRemaining.value)
+        assertEquals(TimerStatus.RUNNING, sleepTimer.state.value.status)
+    }
+
+    @Test
+    fun extendTimer_neverPassesTheLongestLength() = runMainTest {
+        val viewModel = viewModel()
+        viewModel.startTimer(SleepTimerLimits.MAX_MINUTES * 60L - 60)
+
+        viewModel.extendTimer()
+        advanceUntilIdle()
+
+        assertEquals(SleepTimerLimits.MAX_MINUTES * 60L, viewModel.timerRemaining.value)
+    }
+
+    @Test
+    fun extendTimer_doesNothingWithoutATimer() = runMainTest {
+        val viewModel = viewModel()
+
+        viewModel.extendTimer()
+        advanceUntilIdle()
+
+        assertNull(viewModel.timerRemaining.value)
+    }
+
+    @Test
+    fun extendTimer_keepsAPausedTimerPaused() = runMainTest {
+        val viewModel = viewModel()
+        viewModel.startTimer(10 * 60L)
+        sleepTimer.pause()
+
+        viewModel.extendTimer()
+        advanceUntilIdle()
+
+        assertEquals(25 * 60L, viewModel.timerRemaining.value)
+        assertEquals(TimerStatus.PAUSED, sleepTimer.state.value.status)
     }
 }

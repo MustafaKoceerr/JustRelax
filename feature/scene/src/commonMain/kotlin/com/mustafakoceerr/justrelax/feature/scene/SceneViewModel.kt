@@ -9,7 +9,12 @@ import androidx.lifecycle.viewModelScope
 import com.mustafakoceerr.justrelax.core.common.AppError
 import com.mustafakoceerr.justrelax.core.common.Resource
 import com.mustafakoceerr.justrelax.core.data.language.LanguageController
+import com.mustafakoceerr.justrelax.core.data.preset.PresetScenes
 import com.mustafakoceerr.justrelax.core.data.repository.SavedSceneRepository
+import com.mustafakoceerr.justrelax.core.model.PresetScene
+import com.mustafakoceerr.justrelax.core.model.SavedScene
+import com.mustafakoceerr.justrelax.core.model.soundscape.Scene
+import com.mustafakoceerr.justrelax.core.model.soundscape.hasSameSoundsAs
 import com.mustafakoceerr.justrelax.core.data.repository.SceneRepository
 import com.mustafakoceerr.justrelax.core.playback.PlaybackController
 import com.mustafakoceerr.justrelax.core.playback.timer.SleepTimer
@@ -48,13 +53,20 @@ class SceneViewModel(
 
     private val screenState = MutableStateFlow(ScreenState())
 
+    /** At most one of the two is set; the order is in [nameOf]. */
+    private data class SceneName(val presetId: String? = null, val savedName: String? = null)
+
+    private val sceneName = combine(sceneRepository.scene, savedSceneRepository.getSavedScenes()) { scene, saved ->
+        nameOf(scene, saved, PresetScenes.all)
+    }.distinctUntilChanged()
+
     val uiState: StateFlow<SceneUiState> = combine(
         soundRepository.getSounds(),
         sceneRepository.scene,
         playbackController.isPlaying,
         languageController.currentLanguage,
-        screenState,
-    ) { sounds, scene, isPlaying, language, screen ->
+        combine(screenState, sceneName, ::Pair),
+    ) { sounds, scene, isPlaying, language, (screen, name) ->
         val soundsById = sounds.associateBy { it.id }
         SceneUiState(
             layers = scene.layers.mapNotNull { layer ->
@@ -71,6 +83,8 @@ class SceneViewModel(
             saveDialogName = screen.saveDialogName,
             isSaving = screen.isSaving,
             userMessage = screen.userMessage,
+            presetId = name.presetId,
+            savedName = name.savedName,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SceneUiState())
 
@@ -93,6 +107,8 @@ class SceneViewModel(
                 icons = scene.layers.map { it.icon },
                 names = scene.layers.map { it.name },
                 isPlaying = scene.isPlaying,
+                presetId = scene.presetId,
+                savedName = scene.savedName,
             )
         }
         .distinctUntilChanged()
@@ -117,9 +133,21 @@ class SceneViewModel(
 
     /** A preset from the scene panel; the timer only makes sense while there is something to fade out. */
     fun startTimer(seconds: Long) {
-        if (sceneRepository.scene.value.layers.isEmpty()) return
-        sleepTimer.start(seconds)
-        analytics.logTimerStarted(seconds)
+        if (sceneRepository.scene.value.layers.isEmpty() || seconds <= 0) return
+        val limited = seconds.coerceAtMost(MAX_SECONDS)
+        sleepTimer.start(limited)
+        analytics.logTimerStarted(limited)
+    }
+
+    /**
+     * Adds [SleepTimerLimits.EXTEND_MINUTES] to the time left, up to the longest length. Starting
+     * again with the new time is what lets the scene fade back in if it had begun to fall asleep.
+     */
+    fun extendTimer() {
+        val timer = sleepTimer.state.value
+        if (timer.status == TimerStatus.IDLE) return
+        sleepTimer.start((timer.remainingSeconds + SleepTimerLimits.EXTEND_MINUTES * 60L).coerceAtMost(MAX_SECONDS))
+        if (timer.status == TimerStatus.PAUSED) sleepTimer.pause()
     }
 
     fun cancelTimer() = sleepTimer.cancel()
@@ -159,5 +187,23 @@ class SceneViewModel(
             else -> SceneMessage.SaveFailed
         }
         Resource.Loading -> null
+    }
+
+    /**
+     * What the scene is called: a saved scene with the same levels and frequencies, the same
+     * ready-made scene, a saved scene with the same sounds (the newest), a ready-made scene with the
+     * same sounds. The order of the layers never matters.
+     */
+    private fun nameOf(scene: Scene, saved: List<SavedScene>, presets: List<PresetScene>): SceneName {
+        fun Scene.sameLevelsAs(other: Scene) = layers.toSet() == other.layers.toSet()
+        saved.firstOrNull { it.scene.sameLevelsAs(scene) }?.let { return SceneName(savedName = it.name) }
+        presets.firstOrNull { it.scene.sameLevelsAs(scene) }?.let { return SceneName(presetId = it.id) }
+        saved.firstOrNull { it.scene.hasSameSoundsAs(scene) }?.let { return SceneName(savedName = it.name) }
+        presets.firstOrNull { it.scene.hasSameSoundsAs(scene) }?.let { return SceneName(presetId = it.id) }
+        return SceneName()
+    }
+
+    private companion object {
+        const val MAX_SECONDS = SleepTimerLimits.MAX_MINUTES * 60L
     }
 }

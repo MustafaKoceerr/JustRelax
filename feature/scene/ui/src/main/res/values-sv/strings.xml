@@ -6,12 +6,17 @@
     <string name="err_mix_save_no_sound">Inga ljud spelas upp att spara.</string>
     <string name="err_mix_save_failed">Ett oväntat fel inträffade.</string>
     <string name="scene_panel_title">Din scen</string>
-    <string name="scene_empty">Tryck på ljud i biblioteket för att bygga din scen.</string>
     <string name="action_stop_all">Stoppa alla</string>
     <string name="action_save_scene">Spara</string>
-    <string name="scene_timer_custom">Egen…</string>
-    <string name="scene_timer_change">Ändra</string>
-    <string name="scene_timer_ends_in">Tonas ut om %1$s</string>
     <string name="scene_timer_chip">Sömn</string>
-    <string name="scene_timer_hint">När tiden är slut tonas ljuden ut mjukt</string>
+    <string name="scene_panel_empty">Välj en scen under Scener eller tryck på ljud under Ljud för att börja.</string>
+    <string name="scene_timer_other">Annat</string>
+    <string name="scene_timer_minutes_label">Minuter</string>
+    <string name="scene_timer_minutes_hint">1 till 720 minuter</string>
+    <string name="scene_timer_start">Starta</string>
+    <string name="scene_timer_set_cd">Starta insomningstimern för %1$s</string>
+    <string name="scene_timer_add_cd">Lägg till %1$s i insomningstimern</string>
+    <string name="scene_timer_cancel_cd">Avbryt insomningstimern</string>
+    <string name="scene_timer_left_cd">Insomningstimer, %1$s kvar</string>
+    <string name="scene_timer_fade_info">De sista minuterna tystnar scenen långsamt.</string>
 </resources>

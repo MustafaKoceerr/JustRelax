@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scene_empty">Tryck på ljud i biblioteket för att bygga din scen.</string>
+    <string name="scene_timer_custom">Egen…</string>
+    <string name="scene_timer_change">Ändra</string>
+    <string name="scene_timer_ends_in">Tonas ut om %1$s</string>
+    <string name="scene_timer_hint">När tiden är slut tonas ljuden ut mjukt</string>
+</resources>

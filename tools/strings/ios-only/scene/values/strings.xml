@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scene_empty">Tap sounds in the library to build your scene.</string>
+    <string name="scene_timer_custom">Custom…</string>
+    <string name="scene_timer_change">Change</string>
+    <string name="scene_timer_ends_in">Fades out in %1$s</string>
+    <string name="scene_timer_hint">The sounds fade out gently when time is up</string>
+</resources>

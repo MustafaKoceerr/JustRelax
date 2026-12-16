@@ -6,12 +6,17 @@
     <string name="err_mix_save_no_sound">저장할 재생 중인 사운드가 없습니다.</string>
     <string name="err_mix_save_failed">예기치 않은 오류가 발생했습니다.</string>
     <string name="scene_panel_title">나의 장면</string>
-    <string name="scene_empty">라이브러리에서 소리를 눌러 장면을 만들어 보세요.</string>
     <string name="action_stop_all">모두 정지</string>
     <string name="action_save_scene">저장</string>
-    <string name="scene_timer_custom">직접 설정…</string>
-    <string name="scene_timer_change">변경</string>
-    <string name="scene_timer_ends_in">%1$s 후 서서히 꺼져요</string>
     <string name="scene_timer_chip">수면</string>
-    <string name="scene_timer_hint">시간이 되면 소리가 부드럽게 줄어들어요</string>
+    <string name="scene_panel_empty">장면에서 장면을 고르거나 사운드에서 소리를 눌러 시작하세요.</string>
+    <string name="scene_timer_other">직접 입력</string>
+    <string name="scene_timer_minutes_label">분</string>
+    <string name="scene_timer_minutes_hint">1~720분</string>
+    <string name="scene_timer_start">시작</string>
+    <string name="scene_timer_set_cd">%1$s 수면 타이머 시작</string>
+    <string name="scene_timer_add_cd">수면 타이머에 %1$s 추가</string>
+    <string name="scene_timer_cancel_cd">수면 타이머 취소</string>
+    <string name="scene_timer_left_cd">수면 타이머, %1$s 남음</string>
+    <string name="scene_timer_fade_info">마지막 몇 분 동안 장면이 천천히 잦아듭니다.</string>
 </resources>

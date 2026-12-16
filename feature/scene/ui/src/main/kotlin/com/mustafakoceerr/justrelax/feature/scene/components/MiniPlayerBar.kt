@@ -46,7 +46,7 @@ import androidx.compose.ui.res.stringResource
 import com.mustafakoceerr.justrelax.core.ui.R as CoreR
 
 /**
- * The scene that is playing, as a bar: its sounds, the sleep timer's time left, and the timer,
+ * The scene that is playing, as a bar: its name (the sounds' names when it has none), the sleep timer's time left, and the timer,
  * play/pause and stop buttons. Tapping the bar elsewhere opens the scene panel. The caller animates
  * it in and out.
  */
@@ -61,7 +61,9 @@ fun MiniPlayerBar(
     onStopAllClick: () -> Unit,
     onOpenTimer: () -> Unit,
     onOpenScene: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    presetId: String? = null,
+    savedName: String? = null,
 ) {
     val throttledPlayPause = rememberThrottledOnClick(throttleMs = 500L, onClick = onPlayPauseClick)
     val throttledStopAll = rememberThrottledOnClick(throttleMs = 1000L, onClick = onStopAllClick)
@@ -83,7 +85,7 @@ fun MiniPlayerBar(
             IconStack(icons = activeIcons)
             Spacer(modifier = Modifier.width(12.dp))
             Text(
-                text = names.joinToString(", "),
+                text = sceneName(presetId, savedName, fallback = names.joinToString(", ")),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -145,8 +147,7 @@ private fun IconStack(icons: List<SoundIcon>) {
     }
 }
 
-/** The sleep timer's countdown; the only part of the bar redrawn each second. */
-/** The sleep timer, labelled so it is seen: "Sleep" when off, the time left while it runs. */
+/** The sleep timer, labelled so it is seen: "Sleep" when off, the time left while it runs. Opens the panel at the timer. */
 @Composable
 private fun TimerChip(timerRemaining: () -> Long?, onClick: () -> Unit) {
     val timerDescription = stringResource(CoreR.string.sleep_timer)

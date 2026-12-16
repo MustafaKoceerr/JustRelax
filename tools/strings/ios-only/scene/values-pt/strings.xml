@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scene_empty">Toque nos sons da biblioteca para montar sua cena.</string>
+    <string name="scene_timer_custom">Outro…</string>
+    <string name="scene_timer_change">Alterar</string>
+    <string name="scene_timer_ends_in">Desliga em %1$s</string>
+    <string name="scene_timer_hint">No fim, os sons diminuem suavemente</string>
+</resources>

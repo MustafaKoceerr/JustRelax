@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scene_empty">Tippe auf Klänge in der Bibliothek, um deine Szene zu bauen.</string>
+    <string name="scene_timer_custom">Eigene…</string>
+    <string name="scene_timer_change">Ändern</string>
+    <string name="scene_timer_ends_in">Wird in %1$s ausgeblendet</string>
+    <string name="scene_timer_hint">Zum Schluss werden die Sounds sanft ausgeblendet</string>
+</resources>
