@@ -70,6 +70,7 @@ import com.mustafakoceerr.justrelax.core.model.FreesoundSound
 import com.mustafakoceerr.justrelax.core.ui.components.JustRelaxDetailScaffold
 import com.mustafakoceerr.justrelax.core.presentation.util.label
 import com.mustafakoceerr.justrelax.core.ui.util.UserMessageEffect
+import com.mustafakoceerr.justrelax.core.ui.util.rememberFieldText
 import com.mustafakoceerr.justrelax.feature.freesound.ui.R
 import androidx.annotation.StringRes
 import androidx.compose.ui.res.stringResource
@@ -154,18 +155,22 @@ private fun FreesoundContent(
     modifier: Modifier = Modifier,
 ) {
     val focusManager = LocalFocusManager.current
+    val field = rememberFieldText(uiState.query)
     val search = {
         focusManager.clearFocus()
         onSearch()
     }
     Column(modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         OutlinedTextField(
-            value = uiState.query,
-            onValueChange = onQueryChange,
+            value = field.value,
+            onValueChange = { text ->
+                field.edit(text)
+                onQueryChange(text)
+            },
             placeholder = { Text(stringResource(R.string.freesound_search_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
             trailingIcon = {
-                if (uiState.query.isNotBlank()) {
+                if (field.value.isNotBlank()) {
                     TextButton(onClick = search, modifier = Modifier.padding(end = 4.dp)) {
                         Text(stringResource(R.string.freesound_search))
                     }

@@ -126,25 +126,26 @@ fun MiniPlayerBar(
     }
 }
 
-/** Up to three icons overlapping; any more show as one "+n" badge. */
+/** Up to three badges overlapping, the last one a "+n" when there are more sounds, so the name keeps its room. */
 @Composable
 private fun IconStack(icons: List<SoundIcon>) {
+    val shown = if (icons.size > MAX_BADGES) MAX_BADGES - 1 else icons.size
     Row(horizontalArrangement = Arrangement.spacedBy((-10).dp), verticalAlignment = Alignment.CenterVertically) {
-        icons.take(MAX_ICONS).forEach { icon ->
+        icons.take(shown).forEach { icon ->
             SoundIconBadge(
                 icon = icon,
                 borderColor = MaterialTheme.colorScheme.primaryContainer,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (icons.size > MAX_ICONS) {
+        if (icons.size > shown) {
             Surface(
                 shape = CircleShape,
                 color = MaterialTheme.colorScheme.surfaceContainerHighest,
                 modifier = Modifier.size(36.dp),
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Text(text = "+${icons.size - MAX_ICONS}", style = MaterialTheme.typography.labelMedium)
+                    Text(text = "+${icons.size - shown}", style = MaterialTheme.typography.labelMedium)
                 }
             }
         }
@@ -186,5 +187,5 @@ private fun TimerChipText(timerRemaining: () -> Long?) {
     )
 }
 
-private const val MAX_ICONS = 3
+private const val MAX_BADGES = 3
 private const val LARGE_TEXT_SCALE = 1.3f

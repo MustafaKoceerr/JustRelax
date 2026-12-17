@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
+import com.mustafakoceerr.justrelax.core.ui.util.rememberFieldText
 import com.mustafakoceerr.justrelax.feature.ai.ui.R
 import androidx.compose.ui.res.stringResource
 
@@ -44,7 +45,8 @@ fun AiComposer(
     modifier: Modifier = Modifier,
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
-    val canSend = prompt.isNotBlank() && !isThinking
+    val field = rememberFieldText(prompt)
+    val canSend = field.value.isNotBlank() && !isThinking
     val send = {
         if (canSend) {
             keyboardController?.hide()
@@ -56,8 +58,11 @@ fun AiComposer(
         Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
             Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.padding(end = 6.dp, bottom = 6.dp)) {
                 TextField(
-                    value = prompt,
-                    onValueChange = onPromptChange,
+                    value = field.value,
+                    onValueChange = { text ->
+                        field.edit(text)
+                        onPromptChange(text)
+                    },
                     enabled = !isThinking,
                     placeholder = { Text(stringResource(R.string.ai_prompt_placeholder)) },
                     minLines = 1,

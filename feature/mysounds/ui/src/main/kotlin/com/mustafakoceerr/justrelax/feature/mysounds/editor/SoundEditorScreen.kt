@@ -62,6 +62,7 @@ import com.mustafakoceerr.justrelax.core.ui.R as CoreR
 import com.mustafakoceerr.justrelax.core.ui.icon.imageVector
 import com.mustafakoceerr.justrelax.core.ui.util.UserMessageEffect
 import com.mustafakoceerr.justrelax.feature.mysounds.components.WaveformTrimmer
+import com.mustafakoceerr.justrelax.core.ui.util.rememberFieldText
 import com.mustafakoceerr.justrelax.feature.mysounds.ui.R
 import com.mustafakoceerr.justrelax.feature.mysounds.choiceRes
 import androidx.annotation.StringRes
@@ -152,6 +153,7 @@ private fun EditorContent(
     onSave: () -> Unit,
 ) {
     // Save stays below the scrolling part, so it is in reach on a phone without scrolling.
+    val nameField = rememberFieldText(uiState.name)
     Column(modifier = Modifier.readableWidth().fillMaxSize().imePadding().navigationBarsPadding()) {
         Column(
             modifier = Modifier
@@ -162,8 +164,12 @@ private fun EditorContent(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             OutlinedTextField(
-                value = uiState.name,
-                onValueChange = onNameChange,
+                value = nameField.value,
+                onValueChange = { text ->
+                    val name = text.take(SoundEditorUiState.MAX_NAME_LENGTH)
+                    nameField.edit(name)
+                    onNameChange(name)
+                },
                 label = { Text(stringResource(R.string.mysounds_name)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
