@@ -21,7 +21,7 @@ import com.mustafakoceerr.justrelax.feature.ai.ui.R
 
 /**
  * The OpenAI notice in one line under the prompt field, always on screen: what the user writes and
- * the names of their sounds go to OpenAI, which may use them to improve its models. The whole line
+ * the names of their sounds go to OpenAI. The whole line
  * (at least 48 dp tall) opens the privacy policy; its last word is also a link for screen readers.
  */
 @Composable

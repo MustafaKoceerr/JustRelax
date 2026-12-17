@@ -17,7 +17,7 @@
     <string name="err_ai_busy">Too many requests. Wait a minute and try again.</string>
     <string name="err_ai_unverified">This copy of the app couldn’t be verified. Install Just Relax from the official app store to use the AI.</string>
     <string name="err_ai_unavailable">The AI isn’t responding right now. Please try again later.</string>
-    <string name="ai_data_notice_line">What you write and the names of your sounds are sent to OpenAI and may be used to improve its models.</string>
+    <string name="ai_data_notice_line">What you write and the names of your sounds are sent to OpenAI.</string>
     <string name="ai_data_notice_link">Privacy</string>
     <string name="ai_scene_greeting_body">Describe a place, a moment or a feeling, and a scene is built from your sounds.</string>
     <string name="ai_suggestion_fireplace">By the fireplace with a cat</string>

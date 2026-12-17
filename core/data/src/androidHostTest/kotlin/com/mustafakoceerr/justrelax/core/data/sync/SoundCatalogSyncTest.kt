@@ -164,7 +164,7 @@ class SoundCatalogSyncTest {
     }
 
     /**
-     * 3.0.0 synced the CDN catalog and downloaded its clips; from 3.1 the same ids come from the APK's
+     * 3.0.0 synced the CDN catalog and downloaded its clips; from 4.0.0 the same ids come from the APK's
      * pack with asset:/// clips. Saved scenes, the user's sounds and the ids stay; only the files change.
      */
     @Test

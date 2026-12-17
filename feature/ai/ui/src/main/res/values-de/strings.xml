@@ -17,7 +17,7 @@
     <string name="err_ai_busy">Zu viele Anfragen. Warte eine Minute und versuche es erneut.</string>
     <string name="err_ai_unverified">Diese Kopie der App konnte nicht überprüft werden. Installiere Just Relax aus dem offiziellen Store, um die KI zu nutzen.</string>
     <string name="err_ai_unavailable">Die KI antwortet gerade nicht. Bitte versuche es später erneut.</string>
-    <string name="ai_data_notice_line">Dein Text und die Namen deiner Klänge werden an OpenAI gesendet und können zur Verbesserung der Modelle genutzt werden.</string>
+    <string name="ai_data_notice_line">Dein Text und die Namen deiner Klänge werden an OpenAI gesendet.</string>
     <string name="ai_data_notice_link">Datenschutz</string>
     <string name="ai_scene_greeting_body">Beschreibe einen Ort, einen Moment oder ein Gefühl – daraus entsteht eine Szene aus deinen Klängen.</string>
     <string name="ai_suggestion_fireplace">Am Kamin mit einer Katze</string>

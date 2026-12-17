@@ -17,7 +17,7 @@
     <string name="err_ai_busy">リクエストが多すぎます。1分ほど待ってから、もう一度お試しください。</string>
     <string name="err_ai_unverified">このアプリを確認できませんでした。AIを使うには、公式ストアからJust Relaxをインストールしてください。</string>
     <string name="err_ai_unavailable">AIが現在応答していません。しばらくしてからもう一度お試しください。</string>
-    <string name="ai_data_notice_line">入力した文章とサウンドの名前は OpenAI に送信され、モデルの改善に使用される場合があります。</string>
+    <string name="ai_data_notice_line">入力した文章とサウンドの名前は OpenAI に送信されます。</string>
     <string name="ai_data_notice_link">プライバシー</string>
     <string name="ai_scene_greeting_body">場所や瞬間、気分を書いてください。あなたの音でシーンを作ります。</string>
     <string name="ai_suggestion_fireplace">暖炉のそばで猫と</string>

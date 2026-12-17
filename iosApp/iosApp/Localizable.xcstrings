@@ -1701,73 +1701,73 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Für einen Mix werden dein Text und die Namen deiner heruntergeladenen Sounds an OpenAI gesendet. OpenAI kann sie speichern und zur Verbesserung seiner Modelle nutzen. Bitte gib keine persönlichen Daten ein."
+            "value" : "Für einen Mix werden dein Text und die Namen deiner heruntergeladenen Sounds an OpenAI gesendet. Bitte gib keine persönlichen Daten ein."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "To create a mix, what you write and the names of your downloaded sounds are sent to OpenAI. OpenAI may keep them and use them to improve its models. Please don’t include personal information."
+            "value" : "To create a mix, what you write and the names of your downloaded sounds are sent to OpenAI. Please don’t include personal information."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para crear una mezcla, lo que escribes y los nombres de tus sonidos descargados se envían a OpenAI. OpenAI puede conservarlos y usarlos para mejorar sus modelos. No incluyas información personal."
+            "value" : "Para crear una mezcla, lo que escribes y los nombres de tus sonidos descargados se envían a OpenAI. No incluyas información personal."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pour créer un mix, ce que vous écrivez et les noms de vos sons téléchargés sont envoyés à OpenAI. OpenAI peut les conserver et les utiliser pour améliorer ses modèles. N’y mettez pas d’informations personnelles."
+            "value" : "Pour créer un mix, ce que vous écrivez et les noms de vos sons téléchargés sont envoyés à OpenAI. N’y mettez pas d’informations personnelles."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "मिक्स बनाने के लिए आपका लिखा पाठ और डाउनलोड की गई ध्वनियों के नाम OpenAI को भेजे जाते हैं। OpenAI इन्हें रख सकता है और अपने मॉडल बेहतर बनाने के लिए उपयोग कर सकता है। कृपया व्यक्तिगत जानकारी न लिखें।"
+            "value" : "मिक्स बनाने के लिए आपका लिखा पाठ और डाउनलोड की गई ध्वनियों के नाम OpenAI को भेजे जाते हैं। कृपया व्यक्तिगत जानकारी न लिखें।"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Per creare un mix, ciò che scrivi e i nomi dei suoni scaricati vengono inviati a OpenAI. OpenAI può conservarli e usarli per migliorare i propri modelli. Non inserire informazioni personali."
+            "value" : "Per creare un mix, ciò che scrivi e i nomi dei suoni scaricati vengono inviati a OpenAI. Non inserire informazioni personali."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ミックスを作成するため、入力した文章とダウンロード済みサウンドの名前が OpenAI に送信されます。OpenAI はこれらを保存し、モデルの改善に使用する場合があります。個人情報は入力しないでください。"
+            "value" : "ミックスを作成するため、入力した文章とダウンロード済みサウンドの名前が OpenAI に送信されます。個人情報は入力しないでください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "믹스를 만들기 위해 입력한 글과 다운로드한 사운드의 이름이 OpenAI로 전송됩니다. OpenAI는 이를 보관하고 모델 개선에 사용할 수 있습니다. 개인정보는 입력하지 마세요."
+            "value" : "믹스를 만들기 위해 입력한 글과 다운로드한 사운드의 이름이 OpenAI로 전송됩니다. 개인정보는 입력하지 마세요."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voor een mix worden wat je schrijft en de namen van je gedownloade geluiden naar OpenAI gestuurd. OpenAI kan ze bewaren en gebruiken om zijn modellen te verbeteren. Zet er geen persoonsgegevens in."
+            "value" : "Voor een mix worden wat je schrijft en de namen van je gedownloade geluiden naar OpenAI gestuurd. Zet er geen persoonsgegevens in."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para criar uma mixagem, o que você escreve e os nomes dos sons baixados são enviados à OpenAI. A OpenAI pode guardá-los e usá-los para melhorar seus modelos. Não inclua informações pessoais."
+            "value" : "Para criar uma mixagem, o que você escreve e os nomes dos sons baixados são enviados à OpenAI. Não inclua informações pessoais."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "För att skapa en mix skickas det du skriver och namnen på dina nedladdade ljud till OpenAI. OpenAI kan spara dem och använda dem för att förbättra sina modeller. Skriv inga personuppgifter."
+            "value" : "För att skapa en mix skickas det du skriver och namnen på dina nedladdade ljud till OpenAI. Skriv inga personuppgifter."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Karışım oluşturmak için yazdıklarınız ve indirdiğiniz seslerin adları OpenAI’a gönderilir. OpenAI bunları saklayabilir ve modellerini geliştirmek için kullanabilir. Lütfen kişisel bilgi yazmayın."
+            "value" : "Karışım oluşturmak için yazdıklarınız ve indirdiğiniz seslerin adları OpenAI’a gönderilir. Lütfen kişisel bilgi yazmayın."
           }
         }
       }
@@ -1855,73 +1855,73 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dein Text und die Namen deiner Klänge werden an OpenAI gesendet und können zur Verbesserung der Modelle genutzt werden."
+            "value" : "Dein Text und die Namen deiner Klänge werden an OpenAI gesendet."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "What you write and the names of your sounds are sent to OpenAI and may be used to improve its models."
+            "value" : "What you write and the names of your sounds are sent to OpenAI."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lo que escribes y los nombres de tus sonidos se envían a OpenAI y pueden usarse para mejorar sus modelos."
+            "value" : "Lo que escribes y los nombres de tus sonidos se envían a OpenAI."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce que vous écrivez et les noms de vos sons sont envoyés à OpenAI et peuvent servir à améliorer ses modèles."
+            "value" : "Ce que vous écrivez et les noms de vos sons sont envoyés à OpenAI."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आप जो लिखते हैं और आपकी आवाज़ों के नाम OpenAI को भेजे जाते हैं और उसके मॉडल बेहतर बनाने में उपयोग हो सकते हैं।"
+            "value" : "आप जो लिखते हैं और आपकी आवाज़ों के नाम OpenAI को भेजे जाते हैं।"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ciò che scrivi e i nomi dei tuoi suoni vengono inviati a OpenAI e possono essere usati per migliorare i suoi modelli."
+            "value" : "Ciò che scrivi e i nomi dei tuoi suoni vengono inviati a OpenAI."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "入力した文章とサウンドの名前は OpenAI に送信され、モデルの改善に使用される場合があります。"
+            "value" : "入力した文章とサウンドの名前は OpenAI に送信されます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "입력한 글과 내 소리의 이름은 OpenAI로 전송되며 모델 개선에 사용될 수 있습니다."
+            "value" : "입력한 글과 내 소리의 이름은 OpenAI로 전송됩니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wat je schrijft en de namen van je geluiden worden naar OpenAI gestuurd en kunnen worden gebruikt om zijn modellen te verbeteren."
+            "value" : "Wat je schrijft en de namen van je geluiden worden naar OpenAI gestuurd."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O que você escreve e os nomes dos seus sons são enviados à OpenAI e podem ser usados para melhorar seus modelos."
+            "value" : "O que você escreve e os nomes dos seus sons são enviados à OpenAI."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Det du skriver och namnen på dina ljud skickas till OpenAI och kan användas för att förbättra dess modeller."
+            "value" : "Det du skriver och namnen på dina ljud skickas till OpenAI."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yazdıklarınız ve seslerinizin adları OpenAI’a gönderilir ve modellerini geliştirmek için kullanılabilir."
+            "value" : "Yazdıklarınız ve seslerinizin adları OpenAI’a gönderilir."
           }
         }
       }
@@ -2086,73 +2086,73 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dein Text wird an OpenAI gesendet und kann zur Verbesserung der Modelle genutzt werden. Keine persönlichen Daten eingeben."
+            "value" : "Dein Text wird an OpenAI gesendet. Keine persönlichen Daten eingeben."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your text is sent to OpenAI and may be used to improve its models. Don’t include personal information."
+            "value" : "Your text is sent to OpenAI. Don’t include personal information."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu texto se envía a OpenAI y puede usarse para mejorar sus modelos. No incluyas información personal."
+            "value" : "Tu texto se envía a OpenAI. No incluyas información personal."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Votre texte est envoyé à OpenAI et peut servir à améliorer ses modèles. N’y mettez pas d’informations personnelles."
+            "value" : "Votre texte est envoyé à OpenAI. N’y mettez pas d’informations personnelles."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आपका पाठ OpenAI को भेजा जाता है और उसके मॉडल बेहतर बनाने में उपयोग हो सकता है। व्यक्तिगत जानकारी न लिखें।"
+            "value" : "आपका पाठ OpenAI को भेजा जाता है। व्यक्तिगत जानकारी न लिखें।"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il tuo testo viene inviato a OpenAI e può essere usato per migliorare i suoi modelli. Non inserire informazioni personali."
+            "value" : "Il tuo testo viene inviato a OpenAI. Non inserire informazioni personali."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "入力した文章は OpenAI に送信され、モデルの改善に使用される場合があります。個人情報は入力しないでください。"
+            "value" : "入力した文章は OpenAI に送信されます。個人情報は入力しないでください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "입력한 글은 OpenAI로 전송되며 모델 개선에 사용될 수 있습니다. 개인정보는 입력하지 마세요."
+            "value" : "입력한 글은 OpenAI로 전송됩니다. 개인정보는 입력하지 마세요."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je tekst wordt naar OpenAI gestuurd en kan worden gebruikt om zijn modellen te verbeteren. Geen persoonsgegevens invullen."
+            "value" : "Je tekst wordt naar OpenAI gestuurd. Geen persoonsgegevens invullen."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seu texto é enviado à OpenAI e pode ser usado para melhorar seus modelos. Não inclua informações pessoais."
+            "value" : "Seu texto é enviado à OpenAI. Não inclua informações pessoais."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Din text skickas till OpenAI och kan användas för att förbättra dess modeller. Skriv inga personuppgifter."
+            "value" : "Din text skickas till OpenAI. Skriv inga personuppgifter."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Metniniz OpenAI’a gönderilir ve modellerini geliştirmek için kullanılabilir. Kişisel bilgi yazmayın."
+            "value" : "Metniniz OpenAI’a gönderilir. Kişisel bilgi yazmayın."
           }
         }
       }

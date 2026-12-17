@@ -8,7 +8,7 @@ Google'ın tanımı: cihazdan **dışarı gönderilen** veri "toplanmış" sayı
 
 | Ne | Nereye | Ne zaman |
 |---|---|---|
-| AI karışımı için yazılan cümle (ya da dokunulan önerinin metni); cihazdaki her sesin adı, kategorisi, türü (sürekli ya da arada bir), etiketleri ve uygulama içi kimliği, kullanıcının kendi eklediği (içe aktardığı, Freesound'dan eklediği) sesler dahil; uygulama dili. Ses dosyaları gitmez | Kendi proxy'miz (`api.mustafakoceerr.com`) üzerinden OpenAI; OpenAI bunları kendi modellerini geliştirmek için de kullanabilir | Kullanıcı AI karışımı istediğinde. Uygulama bunu göndermeden önce gösterir: Android'de yazı alanının altındaki her zaman görünen satır, iOS'ta ilk karışımdan önceki onay penceresi |
+| AI karışımı için yazılan cümle (ya da dokunulan önerinin metni); cihazdaki her sesin adı, kategorisi, türü (sürekli ya da arada bir), etiketleri ve uygulama içi kimliği, kullanıcının kendi eklediği (içe aktardığı, Freesound'dan eklediği) sesler dahil; uygulama dili. Ses dosyaları gitmez | Kendi proxy'miz (`api.mustafakoceerr.com`) üzerinden OpenAI | Kullanıcı AI karışımı istediğinde. Uygulama bunu göndermeden önce gösterir: Android'de yazı alanının altındaki her zaman görünen satır, iOS'ta ilk karışımdan önceki onay penceresi |
 | Freesound arama metni | Proxy üzerinden Freesound | Kullanıcı arama yaptığında |
 | Kurulum kimliği (rastgele, uygulamaya özel, kişiyle bağlı değil) | Proxy | AI/arama kullanılırken, istek sınırı için |
 | Play Integrity belirteci | Proxy üzerinden Google | Oturum açılırken, saatte en fazla bir kez |
@@ -34,15 +34,15 @@ Proxy hiçbir şeyi saklamaz. İstek sınırları yalnızca 60 saniyelik sayaçl
 
 | Kategori → Tür | Toplanıyor | Paylaşılıyor | Geçici işleniyor | Zorunlu mu | Amaç |
 |---|---|---|---|---|---|
-| Uygulama etkinliği → Diğer kullanıcı tarafından oluşturulan içerik (AI cümlesi ve kullanıcının kendi eklediği seslerin adları) | Evet | **Evet**¹ | Hayır² | İsteğe bağlı | Uygulama işlevi |
+| Uygulama etkinliği → Diğer kullanıcı tarafından oluşturulan içerik (AI cümlesi ve kullanıcının kendi eklediği seslerin adları) | Evet | Hayır¹ | Hayır² | İsteğe bağlı | Uygulama işlevi |
 | Uygulama etkinliği → Uygulama içi arama geçmişi (Freesound araması) | Evet | Hayır³ | Hayır² | İsteğe bağlı | Uygulama işlevi |
 | Cihaz veya diğer kimlikler → Cihaz veya diğer kimlikler (kurulum kimliği, Play Integrity, Firebase uygulama örneği kimliği) | Evet | Hayır | Hayır | İsteğe bağlı⁴ | Dolandırıcılığı önleme, güvenlik ve uyumluluk; Analiz |
 | Uygulama etkinliği → Uygulama etkileşimleri (Analytics olayları) | Evet | Hayır⁵ | Hayır | İsteğe bağlı (onay) | Analiz |
 | Uygulama bilgileri ve performans → Kilitlenme günlükleri | Evet | Hayır⁵ | Hayır | İsteğe bağlı (onay) | Analiz, Uygulama işlevi |
 | Uygulama bilgileri ve performans → Diğer uygulama performans verileri / Teşhis | Evet | Hayır⁵ | Hayır | İsteğe bağlı (onay) | Analiz |
 
-1. OpenAI hesabında "Share inputs and outputs" açık (2026-10-18, ücretsiz günlük kota için). OpenAI cümleyi ve yanıtı kendi modellerini geliştirmek için kullanabildiğinden, yalnızca bizim adımıza işleyen bir hizmet sağlayıcı sayılmaz. Bu yüzden Google'ın tanımında "paylaşım" olur. Paylaşım amacı formda yine *Uygulama işlevi*dir. Uygulama bunu göndermeden önce gösteriyor: Android'de yazı alanının altında her zaman görünen bir satır (`ai_data_notice_line`), iOS'ta ilk karışımdan önce onay penceresi. Ayar kapatılırsa bu satır "Hayır"a döner, uygulamadaki satır ve politika da değişir.
-2. Proxy saklamıyor, ama OpenAI istekleri saklayabiliyor ve Workers günlükleri 3 gün kalıyor. Bu yüzden ihtiyatlı cevap "Hayır".
+1. **Yalnızca OpenAI hesabında "Share inputs and outputs" kapalıyken doğru.** O zaman OpenAI API verisini model eğitiminde kullanmaz ve bizim adımıza işleyen bir hizmet sağlayıcı olur; Google'ın tanımında bu "paylaşım" sayılmaz. Ayar açılırsa bu satır "Evet"e döner; uygulamadaki satır (`ai_data_notice_line`) ve politika da değişir.
+2. Proxy saklamıyor, ama OpenAI istekleri kötüye kullanım denetimi için 30 güne kadar saklayabiliyor ve Workers günlükleri 3 gün kalıyor. Bu yüzden ihtiyatlı cevap "Hayır".
 3. Arama, kullanıcının başlattığı ve verinin Freesound'a gideceğini beklediği bir işlem. Google bunu "paylaşım" saymaz.
 4. Kurulum kimliği yalnızca AI ve Freesound kullanılınca; Firebase kimliği yalnızca Analytics onayı varsa.
 5. Google Firebase bizim adımıza işleyen bir hizmet sağlayıcıdır. Google'ın tanımında bu "paylaşım" sayılmaz.
@@ -52,7 +52,7 @@ Proxy hiçbir şeyi saklamaz. İstek sınırları yalnızca 60 saniyelik sayaçl
 ## Bunlar da gerekiyor
 
 - **Gizlilik politikası** (`cdn.mustafakoceerr.com/legal/<dil>/privacy-policy.html`) şu üç noktayı söylemeli:
-  - AI cümlesinin ve cihazdaki seslerin adlarının (kullanıcının kendi eklediği sesler dahil, ses dosyaları hariç) OpenAI'a gittiği ve OpenAI'ın bunları modellerini geliştirmek için kullanabildiği; aramaların Freesound'a gittiği. (2026-12-17 sürümünde politikada var.)
+  - AI cümlesinin ve cihazdaki seslerin adlarının (kullanıcının kendi eklediği sesler dahil, ses dosyaları hariç) OpenAI'a gittiği ; aramaların Freesound'a gittiği. (2026-12-17 sürümünde politikada var.)
   - Rastgele kurulum kimliğinin yalnızca kötüye kullanımı önlemek için kullanıldığı.
   - Firebase Analytics ve Crashlytics'in yalnızca izinle çalıştığı (ana ekrandaki kart), neyi topladığı ve iznin Ayarlar'dan geri alınabileceği.
   - Kullanıcının içe aktardığı ses dosyalarının cihazdan çıkmadığı (adı, kategorisi gibi bilgileri yalnızca AI karışımında gider).
