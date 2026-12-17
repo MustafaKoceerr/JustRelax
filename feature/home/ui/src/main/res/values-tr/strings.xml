@@ -20,4 +20,14 @@
     <string name="home_action_undo">Geri al</string>
     <string name="home_more_options">%1$s için diğer seçenekler</string>
     <string name="home_action_delete">Sil</string>
+    <string name="onboarding_skip">Geç</string>
+    <string name="onboarding_next">İleri</string>
+    <string name="onboarding_page">Sayfa %1$d / %2$d</string>
+    <string name="onboarding_scenes_title">Bir sahneye dokun, rahatla</string>
+    <string name="onboarding_scenes_body">Çadırda yağmur, gece treni, sakin bir kafe. İnternet olmadan ve ekran kapalıyken de çalar.</string>
+    <string name="onboarding_mix_title">Kendine göre ayarla</string>
+    <string name="onboarding_mix_body">Her sesin düzeyini ve ne sıklıkla geleceğini seç. Kendi sahnen olarak kaydet.</string>
+    <string name="onboarding_choice_title">Şu an neye ihtiyacın var?</string>
+    <string name="onboarding_choice_body">Birini seç, hemen çalsın. İstersen uyku zamanlayıcısını kur, sesler yavaşça kısılsın.</string>
+    <string name="onboarding_browse">Sadece göz atacağım</string>
 </resources>

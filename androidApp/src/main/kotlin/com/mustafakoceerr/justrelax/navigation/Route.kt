@@ -12,6 +12,10 @@ sealed interface Route : NavKey {
     @Serializable
     data object Splash : Route
 
+    /** The introduction, at the first start only. */
+    @Serializable
+    data object Onboarding : Route
+
     /** Bottom-bar shell hosting the [MainTab]s. */
     @Serializable
     data object Main : Route
@@ -41,6 +45,7 @@ sealed interface Route : NavKey {
         val serializersModule = SerializersModule {
             polymorphic(NavKey::class) {
                 subclass(Splash::class)
+                subclass(Onboarding::class)
                 subclass(Main::class)
                 subclass(Settings::class)
                 subclass(Credits::class)
@@ -58,6 +63,7 @@ sealed interface Route : NavKey {
 val Route.screenName: String
     get() = when (this) {
         Route.Splash -> "splash"
+        Route.Onboarding -> "onboarding"
         Route.Main -> "main"
         Route.Settings -> "settings"
         Route.Credits -> "credits"

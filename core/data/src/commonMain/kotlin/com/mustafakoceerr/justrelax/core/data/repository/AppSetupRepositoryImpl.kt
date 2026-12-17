@@ -27,4 +27,13 @@ internal class AppSetupRepositoryImpl(
             }
         }
     }
+
+    override val isOnboardingDone: Flow<Boolean>
+        get() = dataStore.data.map { preferences -> preferences[DataConstants.KEY_ONBOARDING_DONE] ?: false }
+
+    override suspend fun setOnboardingDone() {
+        withContext(dispatchers.io) {
+            dataStore.edit { preferences -> preferences[DataConstants.KEY_ONBOARDING_DONE] = true }
+        }
+    }
 }

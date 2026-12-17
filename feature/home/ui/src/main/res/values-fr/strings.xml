@@ -20,4 +20,14 @@
     <string name="home_action_undo">Annuler</string>
     <string name="home_more_options">Plus d’options pour %1$s</string>
     <string name="home_action_delete">Supprimer</string>
+    <string name="onboarding_skip">Passer</string>
+    <string name="onboarding_next">Suivant</string>
+    <string name="onboarding_page">Page %1$d sur %2$d</string>
+    <string name="onboarding_scenes_title">Touche une scène et détends-toi</string>
+    <string name="onboarding_scenes_body">La pluie sur une tente, un train de nuit, un café tranquille. Elles jouent sans internet et écran éteint.</string>
+    <string name="onboarding_mix_title">Fais-en la tienne</string>
+    <string name="onboarding_mix_body">Choisis le volume de chaque son et sa fréquence. Enregistre le tout comme ta propre scène.</string>
+    <string name="onboarding_choice_title">De quoi as-tu besoin maintenant ?</string>
+    <string name="onboarding_choice_body">Choisis, et la lecture commence. Si tu veux, règle le minuteur de sommeil : les sons s’éteignent doucement.</string>
+    <string name="onboarding_browse">Juste jeter un œil</string>
 </resources>

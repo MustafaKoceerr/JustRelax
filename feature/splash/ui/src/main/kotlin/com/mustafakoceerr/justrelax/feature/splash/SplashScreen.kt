@@ -10,7 +10,9 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
@@ -29,18 +31,22 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mustafakoceerr.justrelax.core.ui.components.AppMark
+import com.mustafakoceerr.justrelax.core.ui.components.KocerLabsLogo
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun SplashRoute(
     onNavigateToMain: () -> Unit,
+    onNavigateToOnboarding: () -> Unit,
     viewModel: SplashViewModel = koinViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     LaunchedEffect(uiState) {
         val state = uiState
-        if (state is SplashUiState.Ready) onNavigateToMain()
+        if (state is SplashUiState.Ready) {
+            if (state.needsOnboarding) onNavigateToOnboarding() else onNavigateToMain()
+        }
     }
 
     SplashScreen()
@@ -48,7 +54,7 @@ fun SplashRoute(
 
 /**
  * The app's mark with a soft glow that breathes, on the same plain background as the system's
- * window, so the system splash hands over without a jump.
+ * window, so the system splash hands over without a jump. The maker's logo wakes at the bottom.
  */
 @Composable
 fun SplashScreen() {
@@ -93,6 +99,13 @@ fun SplashScreen() {
                     alpha = appear.value
                     translationY = (1f - appear.value) * 12.dp.toPx()
                 },
+        )
+        KocerLabsLogo(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+                .padding(bottom = 32.dp),
+            markSize = 60.dp,
         )
     }
 }
