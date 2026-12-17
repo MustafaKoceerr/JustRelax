@@ -31,6 +31,6 @@
     <string name="settings_version">Versão %1$s</string>
     <string name="settings_tagline">Sons para descansar e focar</string>
     <string name="consent_point_sent">Enviado com sua permissão: estatísticas de uso anônimas, como quais telas são usadas, e relatórios de falhas, pelo Google Firebase.</string>
-    <string name="consent_point_never">Nunca incluído: nada do que você digita, pesquisa ou importa. Seus sons ficam no seu celular.</string>
+    <string name="consent_point_never">Nunca incluído: nada do que você digita ou pesquisa, nem os sons que você adiciona.</string>
     <string name="section_legal">Jurídico</string>
 </resources>

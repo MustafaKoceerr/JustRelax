@@ -31,6 +31,6 @@
     <string name="settings_version">Version %1$s</string>
     <string name="settings_tagline">Ljud för vila och fokus</string>
     <string name="consent_point_sent">Skickas med ditt tillstånd: anonym användningsstatistik, till exempel vilka skärmar som används, och kraschrapporter, via Google Firebase.</string>
-    <string name="consent_point_never">Ingår aldrig: det du skriver, söker eller importerar. Dina ljud stannar på din telefon.</string>
+    <string name="consent_point_never">Ingår aldrig: det du skriver eller söker, eller de ljud du lägger till.</string>
     <string name="section_legal">Juridik</string>
 </resources>

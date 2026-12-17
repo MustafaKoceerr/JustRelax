@@ -31,6 +31,6 @@
     <string name="settings_version">Sürüm %1$s</string>
     <string name="settings_tagline">Dinlenmek ve odaklanmak için sesler</string>
     <string name="consent_point_sent">İzin verirsen gönderilir: hangi ekranların kullanıldığı gibi anonim kullanım istatistikleri ve çökme raporları, Google Firebase üzerinden.</string>
-    <string name="consent_point_never">Asla içermez: yazdığın, aradığın ya da içe aktardığın hiçbir şey. Seslerin telefonunda kalır.</string>
+    <string name="consent_point_never">Asla içermez: yazdığın ya da aradığın hiçbir şey, ve eklediğin sesler.</string>
     <string name="section_legal">Yasal</string>
 </resources>

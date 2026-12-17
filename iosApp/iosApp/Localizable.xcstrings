@@ -4473,73 +4473,73 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nie enthalten: alles, was du eingibst, suchst oder importierst. Deine Klänge bleiben auf deinem Telefon."
+            "value" : "Nie enthalten: alles, was du eingibst oder suchst, und die Klänge, die du hinzufügst."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Never included: anything you type, search or import. Your sounds stay on your phone."
+            "value" : "Never included: anything you type or search, or the sounds you add."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nunca se incluye: nada de lo que escribes, buscas o importas. Tus sonidos se quedan en tu teléfono."
+            "value" : "Nunca se incluye: nada de lo que escribes o buscas, ni los sonidos que añades."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jamais inclus : ce que vous tapez, cherchez ou importez. Vos sons restent sur votre téléphone."
+            "value" : "Jamais inclus : ce que vous tapez ou cherchez, ni les sons que vous ajoutez."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "कभी शामिल नहीं: जो भी आप लिखते, खोजते या इम्पोर्ट करते हैं। आपकी आवाज़ें आपके फ़ोन पर ही रहती हैं।"
+            "value" : "कभी शामिल नहीं: जो भी आप लिखते या खोजते हैं, और जो आवाज़ें आप जोड़ते हैं।"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mai incluso: ciò che scrivi, cerchi o importi. I tuoi suoni restano sul telefono."
+            "value" : "Mai incluso: ciò che scrivi o cerchi, né i suoni che aggiungi."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "含まれないもの：入力・検索・インポートした内容。あなたの音は端末に残ります。"
+            "value" : "含まれないもの：入力・検索した内容、追加した音。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "포함되지 않음: 입력하거나 검색하거나 가져온 내용. 내 소리는 휴대폰에만 있어요."
+            "value" : "포함되지 않음: 입력하거나 검색한 내용, 추가한 소리."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nooit inbegrepen: wat je typt, zoekt of importeert. Je geluiden blijven op je telefoon."
+            "value" : "Nooit inbegrepen: wat je typt of zoekt, of de geluiden die je toevoegt."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nunca incluído: nada do que você digita, pesquisa ou importa. Seus sons ficam no seu celular."
+            "value" : "Nunca incluído: nada do que você digita ou pesquisa, nem os sons que você adiciona."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingår aldrig: det du skriver, söker eller importerar. Dina ljud stannar på din telefon."
+            "value" : "Ingår aldrig: det du skriver eller söker, eller de ljud du lägger till."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Asla içermez: yazdığın, aradığın ya da içe aktardığın hiçbir şey. Seslerin telefonunda kalır."
+            "value" : "Asla içermez: yazdığın ya da aradığın hiçbir şey, ve eklediğin sesler."
           }
         }
       }

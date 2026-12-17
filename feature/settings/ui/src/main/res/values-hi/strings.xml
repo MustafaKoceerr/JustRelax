@@ -31,6 +31,6 @@
     <string name="settings_version">संस्करण %1$s</string>
     <string name="settings_tagline">आराम और एकाग्रता के लिए आवाज़ें</string>
     <string name="consent_point_sent">आपकी अनुमति से भेजा जाता है: गुमनाम उपयोग आँकड़े, जैसे कौन-सी स्क्रीन इस्तेमाल होती हैं, और क्रैश रिपोर्ट, Google Firebase के ज़रिए।</string>
-    <string name="consent_point_never">कभी शामिल नहीं: जो भी आप लिखते, खोजते या इम्पोर्ट करते हैं। आपकी आवाज़ें आपके फ़ोन पर ही रहती हैं।</string>
+    <string name="consent_point_never">कभी शामिल नहीं: जो भी आप लिखते या खोजते हैं, और जो आवाज़ें आप जोड़ते हैं।</string>
     <string name="section_legal">कानूनी</string>
 </resources>

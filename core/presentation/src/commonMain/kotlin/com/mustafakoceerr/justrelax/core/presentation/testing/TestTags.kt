@@ -9,6 +9,8 @@ object TestTags {
     const val CONSENT_ACCEPT = "consent_accept"
     const val CONSENT_DECLINE = "consent_decline"
 
+    /** Only iOS uses this (the category chips); Android has no category tabs any more. */
+    const val CATEGORY_TAB = "category_tab"
     const val SOUND_GRID = "sound_grid"
     const val SOUND_CARD = "sound_card"
     const val VOLUME_SLIDER = "volume_slider"

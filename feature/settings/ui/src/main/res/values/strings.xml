@@ -31,6 +31,6 @@
     <string name="settings_version">Version %1$s</string>
     <string name="settings_tagline">Sounds for rest and focus</string>
     <string name="consent_point_sent">Sent with your permission: anonymous usage statistics, such as which screens are used, and crash reports, through Google Firebase.</string>
-    <string name="consent_point_never">Never included: anything you type, search or import. Your sounds stay on your phone.</string>
+    <string name="consent_point_never">Never included: anything you type or search, or the sounds you add.</string>
     <string name="section_legal">Legal</string>
 </resources>

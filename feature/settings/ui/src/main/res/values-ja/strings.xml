@@ -31,6 +31,6 @@
     <string name="settings_version">バージョン %1$s</string>
     <string name="settings_tagline">休息と集中のための音</string>
     <string name="consent_point_sent">許可した場合に送信：どの画面が使われたかなどの匿名の利用統計とクラッシュレポート（Google Firebase 経由）。</string>
-    <string name="consent_point_never">含まれないもの：入力・検索・インポートした内容。あなたの音は端末に残ります。</string>
+    <string name="consent_point_never">含まれないもの：入力・検索した内容、追加した音。</string>
     <string name="section_legal">法的情報</string>
 </resources>

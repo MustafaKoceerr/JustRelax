@@ -77,6 +77,7 @@ import com.mustafakoceerr.justrelax.navigation.MainTabState
 import com.mustafakoceerr.justrelax.tabs.MainTabContent
 import com.mustafakoceerr.justrelax.tabs.icon
 import com.mustafakoceerr.justrelax.tabs.title
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import com.mustafakoceerr.justrelax.core.analytics.AnalyticsHelper
 import com.mustafakoceerr.justrelax.core.analytics.logScreenView
@@ -305,6 +306,8 @@ private fun MainScreenLayout(
             onDismissRequest = { isSceneSheetOpen = false },
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         ) {
+            // Closed before the scroll finished, the request must not wait for the next opening.
+            DisposableEffect(Unit) { onDispose { scrollToTimer = false } }
             scenePanel(Modifier, scrollToTimer) { scrollToTimer = false }
         }
     }
