@@ -28,7 +28,7 @@ Proxy hiçbir şeyi saklamaz. İstek sınırları yalnızca 60 saniyelik sayaçl
 **Veri toplama ve güvenlik**
 - Uygulama gerekli kullanıcı veri türlerinden herhangi birini topluyor veya paylaşıyor mu? → **Evet**
 - Tüm kullanıcı verileri aktarım sırasında şifreleniyor mu? → **Evet** (yalnızca HTTPS; release build düz HTTP'ye izin vermez)
-- Veri silme → **Veriler 90 gün içinde otomatik olarak silinir.** Bunun doğru olması için Google Analytics'te *Yönetici → Veri saklama* süresi **2 ay** olmalı (14 ayda bu cevap yanlıştır). Crashlytics 90 gün, Workers günlükleri 3 gün tutar. OpenAI'a giden metinler paylaşıldığı için OpenAI'ın kendi koşullarına tabidir.
+- Veri silme → **Veriler 90 gün içinde otomatik olarak silinir.** Bunun doğru olması için Google Analytics'te *Yönetici → Veri saklama* süresi **2 ay** olmalı (2026-12-17'de 2 aya indirildi; 14 ayda bu cevap yanlıştır). Crashlytics 90 gün, Workers günlükleri 3 gün tutar. OpenAI'a giden metinler paylaşıldığı için OpenAI'ın kendi koşullarına tabidir.
 
 **Veri türleri**
 
