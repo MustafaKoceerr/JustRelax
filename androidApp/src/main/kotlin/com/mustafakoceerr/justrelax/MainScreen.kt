@@ -32,6 +32,7 @@ import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -57,7 +58,7 @@ import com.mustafakoceerr.justrelax.core.ui.controller.GlobalSnackbarController
 import com.mustafakoceerr.justrelax.core.presentation.testing.TestTags
 import com.mustafakoceerr.justrelax.feature.scene.SceneViewModel
 import com.mustafakoceerr.justrelax.feature.scene.text
-import com.mustafakoceerr.justrelax.feature.freesound.FreesoundEditorRequest
+import com.mustafakoceerr.justrelax.core.media.ImportedAudio
 import com.mustafakoceerr.justrelax.feature.scene.components.MiniPlayerBar
 import com.mustafakoceerr.justrelax.feature.scene.MiniPlayerUiState
 import com.mustafakoceerr.justrelax.core.ui.util.UserMessageEffect
@@ -76,6 +77,7 @@ import com.mustafakoceerr.justrelax.navigation.MainTabState
 import com.mustafakoceerr.justrelax.tabs.MainTabContent
 import com.mustafakoceerr.justrelax.tabs.icon
 import com.mustafakoceerr.justrelax.tabs.title
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import com.mustafakoceerr.justrelax.core.analytics.AnalyticsHelper
 import com.mustafakoceerr.justrelax.core.analytics.logScreenView
@@ -83,7 +85,7 @@ import com.mustafakoceerr.justrelax.core.analytics.logScreenView
 /**
  * The main shell: a navigation bar on phones and a rail on wider windows (Material's navigation
  * suite). The scene that is playing shows as a mini player at the bottom, which opens the scene
- * panel in a bottom sheet; on expanded windows the panel sits beside the library instead. Tab
+ * panel in a bottom sheet; on expanded windows the panel sits beside the scenes and the sounds instead. Tab
  * ViewModels are scoped to this destination, so they survive tab switches and rotation, and are
  * cleared when the user leaves Main.
  */
@@ -91,8 +93,8 @@ import com.mustafakoceerr.justrelax.core.analytics.logScreenView
 fun MainRoute(
     onOpenSettings: () -> Unit,
     onOpenMySounds: () -> Unit,
-    onOpenTimer: () -> Unit,
-    onOpenSoundEditor: (FreesoundEditorRequest) -> Unit,
+    onOpenFreesound: () -> Unit,
+    onOpenSoundEditor: (ImportedAudio) -> Unit,
 ) {
     val sceneViewModel = koinViewModel<SceneViewModel>()
     // Only what the mini player shows: a volume drag changes the scene many times a second, and
@@ -110,13 +112,19 @@ fun MainRoute(
         timerRemaining = { timerRemaining.value },
         onPlayPause = sceneViewModel::togglePlayPause,
         onStopAll = sceneViewModel::stopAll,
-        onOpenTimer = onOpenTimer,
         onSaveScene = sceneViewModel::openSaveDialog,
-        scenePanel = { modifier, openTimer ->
-            ScenePanelRoute(sceneViewModel, timerRemaining = { timerRemaining.value }, openTimer, modifier)
+        scenePanel = { modifier, scrollToTimer, onTimerShown ->
+            ScenePanelRoute(
+                sceneViewModel,
+                timerRemaining = { timerRemaining.value },
+                scrollToTimer = scrollToTimer,
+                onTimerShown = onTimerShown,
+                modifier = modifier,
+            )
         },
         onOpenSettings = onOpenSettings,
         onOpenMySounds = onOpenMySounds,
+        onOpenFreesound = onOpenFreesound,
         onOpenSoundEditor = onOpenSoundEditor,
         snackbarHostState = snackbarController.hostState
     )
@@ -145,7 +153,8 @@ private fun SceneMessagesAndDialog(sceneViewModel: SceneViewModel, snackbarContr
 private fun ScenePanelRoute(
     sceneViewModel: SceneViewModel,
     timerRemaining: () -> Long?,
-    onOpenTimer: () -> Unit,
+    scrollToTimer: Boolean,
+    onTimerShown: () -> Unit,
     modifier: Modifier,
 ) {
     val sceneState by sceneViewModel.uiState.collectAsStateWithLifecycle()
@@ -156,10 +165,12 @@ private fun ScenePanelRoute(
         onPlayPause = sceneViewModel::togglePlayPause,
         onStopAll = sceneViewModel::stopAll,
         onSave = sceneViewModel::openSaveDialog,
-        onOpenTimer = onOpenTimer,
         timerRemaining = timerRemaining,
         onStartTimer = sceneViewModel::startTimer,
+        onExtendTimer = sceneViewModel::extendTimer,
         onCancelTimer = sceneViewModel::cancelTimer,
+        scrollToTimer = scrollToTimer,
+        onTimerShown = onTimerShown,
         onVolumeChange = sceneViewModel::changeVolume,
         onFrequencyChange = sceneViewModel::changeFrequency,
         onRemove = sceneViewModel::remove,
@@ -175,24 +186,26 @@ private fun MainScreenLayout(
     timerRemaining: () -> Long?,
     onPlayPause: () -> Unit,
     onStopAll: () -> Unit,
-    onOpenTimer: () -> Unit,
     /** Opens the save dialog from a tab, optionally with a suggested name. */
     onSaveScene: (suggestedName: String?) -> Unit,
-    scenePanel: @Composable (Modifier, onOpenTimer: () -> Unit) -> Unit,
+    scenePanel: @Composable (Modifier, scrollToTimer: Boolean, onTimerShown: () -> Unit) -> Unit,
     onOpenSettings: () -> Unit,
     onOpenMySounds: () -> Unit,
-    onOpenSoundEditor: (FreesoundEditorRequest) -> Unit,
+    onOpenFreesound: () -> Unit,
+    onOpenSoundEditor: (ImportedAudio) -> Unit,
     snackbarHostState: SnackbarHostState
 ) {
     val analytics = koinInject<AnalyticsHelper>()
     LaunchedEffect(tabState.selected) { analytics.logScreenView("main_${tabState.selected.name.lowercase()}") }
 
-    val showsScenePane = rememberWindowSizeClass() == WindowWidthSize.EXPANDED && tabState.selected == MainTab.HOME
+    val showsScenePane = rememberWindowSizeClass() == WindowWidthSize.EXPANDED && tabState.selected != MainTab.AI
     var isSceneSheetOpen by rememberSaveable { mutableStateOf(false) }
-    // The timer opens over the shell; a sheet it was opened from closes first.
+    // The panel scrolls to its timer once, when the player's Sleep button asked for it.
+    var scrollToTimer by rememberSaveable { mutableStateOf(false) }
+    // The timer is in the scene panel: beside the sounds it is already open, otherwise it opens in a sheet.
     val openTimer = {
-        isSceneSheetOpen = false
-        onOpenTimer()
+        scrollToTimer = true
+        if (!showsScenePane) isSceneSheetOpen = true
     }
 
     val density = LocalDensity.current
@@ -203,7 +216,7 @@ private fun MainScreenLayout(
         if (isKeyboardOpen) NavigationSuiteType.None
         else NavigationSuiteScaffoldDefaults.navigationSuiteType(currentWindowAdaptiveInfoV2())
 
-    // Back on a tab other than Home goes to Home; on Home the system handles it (leaves the app).
+    // Back on a tab other than Scenes goes to Scenes; on Scenes the system handles it (leaves the app).
     NavigationBackHandler(
         state = rememberNavigationEventState(NavigationEventInfo.None),
         isBackEnabled = tabState.interceptsBack,
@@ -263,7 +276,7 @@ private fun MainScreenLayout(
                                 tab = tab,
                                 onOpenSettings = onOpenSettings,
                                 onOpenMySounds = onOpenMySounds,
-                                onSelectTab = tabState::select,
+                                onOpenFreesound = onOpenFreesound,
                                 onSaveScene = onSaveScene,
                                 onOpenSoundEditor = onOpenSoundEditor,
                             )
@@ -279,7 +292,7 @@ private fun MainScreenLayout(
                                 .padding(8.dp)
                                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + WindowInsetsSides.End)),
                         ) {
-                            scenePanel(Modifier.padding(top = 16.dp), openTimer)
+                            scenePanel(Modifier.padding(top = 16.dp), scrollToTimer) { scrollToTimer = false }
                         }
                     }
                 }
@@ -288,8 +301,14 @@ private fun MainScreenLayout(
     }
 
     if (isSceneSheetOpen && !showsScenePane) {
-        ModalBottomSheet(onDismissRequest = { isSceneSheetOpen = false }) {
-            scenePanel(Modifier, openTimer)
+        // Opened whole: the panel is a long list, and the Sleep button scrolls it to the timer.
+        ModalBottomSheet(
+            onDismissRequest = { isSceneSheetOpen = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        ) {
+            // Closed before the scroll finished, the request must not wait for the next opening.
+            DisposableEffect(Unit) { onDispose { scrollToTimer = false } }
+            scenePanel(Modifier, scrollToTimer) { scrollToTimer = false }
         }
     }
 }
@@ -334,7 +353,9 @@ private fun MiniPlayer(
                 onStopAllClick = onStopAll,
                 onOpenTimer = onOpenTimer,
                 onOpenScene = onOpenScene,
-                modifier = Modifier.padding(bottom = 8.dp)
+                modifier = Modifier.padding(bottom = 8.dp),
+                presetId = state.presetId,
+                savedName = state.savedName,
             )
         }
     }

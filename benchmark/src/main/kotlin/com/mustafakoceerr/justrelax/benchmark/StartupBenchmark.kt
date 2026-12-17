@@ -32,7 +32,7 @@ class StartupBenchmark {
         setupBlock = { pressHome() },
     ) {
         startActivityAndWait()
-        // After the first frame, so it does not count: later iterations then start straight on Main.
-        skipConsentIfShown()
+        // After the first frame, so it does not count: the Scenes tab is what the app opens on.
+        waitForMain()
     }
 }

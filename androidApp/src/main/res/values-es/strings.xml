@@ -6,8 +6,6 @@
     <string name="notification_action_stop">Detener</string>
     <string name="notification_channel_name">Controles de reproducción</string>
     <string name="tab_ai">IA</string>
-    <string name="tab_home">Sonidos</string>
-    <string name="tab_mixer">Mezclador</string>
-    <string name="tab_saved">Guardado</string>
-    <string name="tab_discover">Explorar</string>
+    <string name="tab_scenes">Escenas</string>
+    <string name="tab_sounds">Sonidos</string>
 </resources>

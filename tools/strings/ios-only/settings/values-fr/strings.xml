@@ -7,4 +7,5 @@
     <string name="section_sounds">Sons</string>
     <string name="settings_my_sounds_title">Mes sons</string>
     <string name="settings_my_sounds_subtitle">Vos fichiers et trouvailles Freesound</string>
+    <string name="consent_later_hint">Vous pouvez changer cela à tout moment dans les Réglages.</string>
 </resources>

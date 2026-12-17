@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_home">Ljud</string>
+    <string name="tab_mixer">Mixer</string>
+    <string name="tab_saved">Sparat</string>
+    <string name="tab_discover">Upptäck</string>
+</resources>

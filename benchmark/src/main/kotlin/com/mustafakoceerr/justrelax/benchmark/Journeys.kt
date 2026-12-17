@@ -12,15 +12,14 @@ const val PACKAGE_NAME = "com.mustafakoceerr.justrelax.benchmark"
 
 /** A copy of core:presentation's TestTags; the benchmark module does not depend on app code. */
 object Tags {
-    const val CONSENT_DECLINE = "consent_decline"
-    const val CATEGORY_TAB = "category_tab"
     const val SOUND_GRID = "sound_grid"
     const val SOUND_CARD = "sound_card"
     const val VOLUME_SLIDER = "volume_slider"
-    const val TIMER_WHEEL_MINUTE = "timer_wheel_minute"
-    const val TIMER_START = "timer_start"
-    const val TIMER_CANCEL = "timer_cancel"
     const val MINI_PLAYER_TIMER = "mini_player_timer"
+    const val SCENE_SLEEP_TIMER = "scene_sleep_timer"
+
+    /** Every ready-made scene's card on the Scenes tab (`home_preset_<id>`). */
+    val ANY_PRESET: Pattern = Pattern.compile("home_preset_.*")
     fun tab(name: String) = "tab_$name"
 }
 
@@ -32,17 +31,14 @@ fun MacrobenchmarkScope.waitFor(tag: String, timeoutMs: Long = TIMEOUT_MS): UiOb
 
 fun MacrobenchmarkScope.findOrNull(tag: String): UiObject2? = device.findObject(By.res(tag))
 
-/** Starts the app and answers the first-launch consent screen if it shows. Ends on the Home tab. */
+/** Starts the app and waits for the Scenes tab, which is where it opens; the consent card, if any, sits below the scenes. */
 fun MacrobenchmarkScope.startApp() {
     pressHome()
     startActivityAndWait()
-    skipConsentIfShown()
+    waitForMain()
 }
 
-fun MacrobenchmarkScope.skipConsentIfShown() {
-    // The splash decides between Consent and Main; wait until one of them is on screen.
-    device.wait(Until.hasObject(By.res(Pattern.compile("${Tags.CONSENT_DECLINE}|${Tags.tab("home")}"))), TIMEOUT_MS)
-    findOrNull(Tags.CONSENT_DECLINE)?.click()
+fun MacrobenchmarkScope.waitForMain() {
     waitFor(Tags.tab("home"))
 }
 
@@ -51,19 +47,43 @@ fun MacrobenchmarkScope.openTab(name: String) {
     device.waitForIdle()
 }
 
+/** Taps the first scene card on the Scenes tab, so a scene plays and the mini player shows. */
+fun MacrobenchmarkScope.playFirstScene() {
+    openTab("home")
+    device.wait(Until.findObject(By.res(Tags.ANY_PRESET)), TIMEOUT_MS)?.click()
+        ?: error("No scene card on the Scenes tab after $TIMEOUT_MS ms")
+    waitFor(Tags.MINI_PLAYER_TIMER)
+}
+
 /**
- * The sleep timer in setup mode; a timer left running by an earlier run is cancelled. It is opened
- * from the mini player, so a sound is started first if nothing plays.
+ * The sleep timer card of the scene panel, in setup mode: a scene is started if nothing plays, the
+ * mini player's Sleep button opens the panel at the card, and a timer left running by an earlier run is cancelled.
  */
 fun MacrobenchmarkScope.openTimerSetup(): UiObject2 {
-    if (findOrNull(Tags.MINI_PLAYER_TIMER) == null) {
-        openTab("home")
-        waitFor(Tags.SOUND_CARD).click()
-    }
+    if (findOrNull(Tags.MINI_PLAYER_TIMER) == null) playFirstScene()
     waitFor(Tags.MINI_PLAYER_TIMER).click()
-    findOrNull(Tags.TIMER_CANCEL)?.click()
-    return waitFor(Tags.TIMER_WHEEL_MINUTE)
+    val card = waitFor(Tags.SCENE_SLEEP_TIMER)
+    // Running, the card has "+15 min" and cancel; setup has only the length chips.
+    if (card.findObjects(By.clickable(true)).size == RUNNING_BUTTONS) {
+        card.findObjects(By.clickable(true)).last().click()
+        device.waitForIdle()
+    }
+    return waitFor(Tags.SCENE_SLEEP_TIMER)
 }
+
+/** The first of the card's length chips starts its timer; the card then has two buttons, "+15 min" and cancel. */
+fun MacrobenchmarkScope.startTimerFromCard() {
+    waitFor(Tags.SCENE_SLEEP_TIMER).findObject(By.clickable(true)).click()
+    device.wait(Until.findObject(By.res(Tags.SCENE_SLEEP_TIMER)), TIMEOUT_MS)
+    device.waitForIdle()
+}
+
+fun MacrobenchmarkScope.cancelTimerFromCard() {
+    waitFor(Tags.SCENE_SLEEP_TIMER).findObjects(By.clickable(true)).last().click()
+    device.waitForIdle()
+}
+
+private const val RUNNING_BUTTONS = 2
 
 /**
  * Flicks [view] up and then down inside its own bounds. UiObject2.fling did not reach the timer's
@@ -87,25 +107,10 @@ fun MacrobenchmarkScope.flick(view: UiObject2, up: Boolean) {
 /** About 5 ms per step: a 80 ms swipe, fast enough to fling and with enough points to measure its speed. */
 private const val FLICK_STEPS = 16
 
-/**
- * Moves a few categories to the right on Home and back. The built-in pack has only a handful of
- * sounds per category, too few to scroll the grid, so changing category is what redraws it.
- * The row centers the selected tab, so the last visible tab is the next one and the first the previous.
- */
-fun MacrobenchmarkScope.switchCategories() {
-    waitFor(Tags.SOUND_GRID)
-    repeat(CATEGORY_HOPS) { selectVisibleCategory(last = true) }
-    repeat(CATEGORY_HOPS) { selectVisibleCategory(last = false) }
+/** Scrolls the Sounds tab's list down and back up; with a few dozen sounds it has plenty to scroll. */
+fun MacrobenchmarkScope.scrollSounds() {
+    flingTwice(waitFor(Tags.SOUND_GRID))
 }
-
-private fun MacrobenchmarkScope.selectVisibleCategory(last: Boolean) {
-    val tabs = device.findObjects(By.res(Tags.CATEGORY_TAB))
-    if (tabs.isEmpty()) return
-    (if (last) tabs.last() else tabs.first()).click()
-    device.waitForIdle()
-}
-
-private const val CATEGORY_HOPS = 3
 
 /** Drags across [view] (a slider or a playing sound tile) from one end to the other and back. */
 fun MacrobenchmarkScope.dragAcross(view: UiObject2) {

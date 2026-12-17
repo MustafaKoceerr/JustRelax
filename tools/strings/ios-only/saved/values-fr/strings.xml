@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="saved_empty_description">Une scène vous plaît ? Enregistrez-la pendant qu’elle joue, elle vous attendra ici.</string>
+    <string name="saved_empty_title">Aucun enregistrement</string>
+    <string name="saved_mix_metadata">%1$d sons • %2$s</string>
+    <string name="saved_screen_title">Mix enregistrés</string>
+    <string name="action_create_new_mix">Créer un nouveau mix</string>
+    <string name="action_undo">Annuler</string>
+    <string name="msg_mix_deleted">Mix supprimé</string>
+    <string name="err_play_mix_failed">Impossible de lire le mix</string>
+    <string name="saved_detail_placeholder">Choisis un mix enregistré pour voir ses sons.</string>
+</resources>

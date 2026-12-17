@@ -7,4 +7,5 @@
     <string name="section_sounds">आवाज़ें</string>
     <string name="settings_my_sounds_title">मेरी आवाज़ें</string>
     <string name="settings_my_sounds_subtitle">आपकी फ़ाइलें और Freesound से मिली आवाज़ें</string>
+    <string name="consent_later_hint">आप इसे कभी भी सेटिंग में बदल सकते हैं।</string>
 </resources>

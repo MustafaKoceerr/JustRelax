@@ -7,4 +7,5 @@
     <string name="section_sounds">Klänge</string>
     <string name="settings_my_sounds_title">Meine Klänge</string>
     <string name="settings_my_sounds_subtitle">Eigene Dateien und Funde von Freesound</string>
+    <string name="consent_later_hint">Du kannst das jederzeit in den Einstellungen ändern.</string>
 </resources>

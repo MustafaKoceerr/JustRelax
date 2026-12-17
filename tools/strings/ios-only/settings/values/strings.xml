@@ -7,4 +7,5 @@
     <string name="section_sounds">Sounds</string>
     <string name="settings_my_sounds_title">My sounds</string>
     <string name="settings_my_sounds_subtitle">Your own files and Freesound finds</string>
+    <string name="consent_later_hint">You can change this any time in Settings.</string>
 </resources>

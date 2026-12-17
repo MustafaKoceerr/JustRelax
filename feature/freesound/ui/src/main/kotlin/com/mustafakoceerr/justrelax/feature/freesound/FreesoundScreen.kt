@@ -77,12 +77,11 @@ import org.koin.compose.viewmodel.koinViewModel
 
 /**
  * Freesound search, a screen opened from "Add sound" and from My sounds, with a back button.
- * [onBack] has a default only so the old Discover tab keeps compiling until it is removed.
  */
 @Composable
 fun FreesoundRoute(
     onOpenEditor: (FreesoundEditorRequest) -> Unit,
-    onBack: () -> Unit = {},
+    onBack: () -> Unit,
     viewModel: FreesoundViewModel = koinViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()

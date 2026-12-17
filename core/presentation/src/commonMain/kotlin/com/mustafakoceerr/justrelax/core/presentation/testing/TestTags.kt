@@ -9,6 +9,7 @@ object TestTags {
     const val CONSENT_ACCEPT = "consent_accept"
     const val CONSENT_DECLINE = "consent_decline"
 
+    /** Only iOS uses this (the category chips); Android has no category tabs any more. */
     const val CATEGORY_TAB = "category_tab"
     const val SOUND_GRID = "sound_grid"
     const val SOUND_CARD = "sound_card"
@@ -26,6 +27,6 @@ object TestTags {
     /** The sleep timer card in the scene panel. */
     const val SCENE_SLEEP_TIMER = "scene_sleep_timer"
 
-    /** `tab_home`, `tab_mixer`, … */
+    /** `tab_home`, `tab_library`, `tab_ai` */
     fun tab(name: String): String = "tab_${name.lowercase()}"
 }

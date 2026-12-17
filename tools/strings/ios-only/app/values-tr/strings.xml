@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_home">Sesler</string>
+    <string name="tab_mixer">Mikser</string>
+    <string name="tab_saved">Kayıtlı</string>
+    <string name="tab_discover">Keşfet</string>
+</resources>

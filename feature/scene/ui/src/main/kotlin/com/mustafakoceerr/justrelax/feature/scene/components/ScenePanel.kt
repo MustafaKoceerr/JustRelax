@@ -66,8 +66,6 @@ fun ScenePanel(
     onStopAll: () -> Unit,
     /** [suggestedName] is the scene's own name when it has one, to start the name field with. */
     onSave: (suggestedName: String?) -> Unit,
-    /** Not used any more; the timer lives in the panel. Kept so callers compile until they drop it. */
-    onOpenTimer: () -> Unit = {},
     /** Seconds left on the sleep timer, or null; read only by the timer card's countdown. */
     timerRemaining: () -> Long?,
     onStartTimer: (seconds: Long) -> Unit,
@@ -75,12 +73,12 @@ fun ScenePanel(
     onVolumeChange: (soundId: String, volume: Float) -> Unit,
     onFrequencyChange: (soundId: String, frequency: EventFrequency) -> Unit,
     onRemove: (soundId: String) -> Unit,
-    modifier: Modifier = Modifier,
-    onExtendTimer: () -> Unit = {},
+    onExtendTimer: () -> Unit,
     /** True to scroll to the timer, such as when the mini player's Sleep button opened the panel. */
-    scrollToTimer: Boolean = false,
+    scrollToTimer: Boolean,
     /** Called once the panel has scrolled to the timer, so the caller can reset [scrollToTimer]. */
-    onTimerShown: () -> Unit = {},
+    onTimerShown: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()

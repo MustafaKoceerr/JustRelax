@@ -6,8 +6,6 @@
     <string name="notification_action_stop">Durdur</string>
     <string name="notification_channel_name">Oynatma kontrolleri</string>
     <string name="tab_ai">AI</string>
-    <string name="tab_home">Sesler</string>
-    <string name="tab_mixer">Mikser</string>
-    <string name="tab_saved">Kayıtlı</string>
-    <string name="tab_discover">Keşfet</string>
+    <string name="tab_scenes">Sahneler</string>
+    <string name="tab_sounds">Sesler</string>
 </resources>

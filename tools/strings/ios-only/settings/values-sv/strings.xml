@@ -7,4 +7,5 @@
     <string name="section_sounds">Ljud</string>
     <string name="settings_my_sounds_title">Mina ljud</string>
     <string name="settings_my_sounds_subtitle">Dina egna filer och fynd från Freesound</string>
+    <string name="consent_later_hint">Du kan ändra detta när som helst i Inställningar.</string>
 </resources>

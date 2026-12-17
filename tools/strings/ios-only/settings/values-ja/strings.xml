@@ -7,4 +7,5 @@
     <string name="section_sounds">サウンド</string>
     <string name="settings_my_sounds_title">マイサウンド</string>
     <string name="settings_my_sounds_subtitle">自分のファイルと Freesound の音</string>
+    <string name="consent_later_hint">この設定はいつでも「設定」で変更できます。</string>
 </resources>

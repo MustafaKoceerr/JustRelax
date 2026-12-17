@@ -16,14 +16,6 @@ sealed interface Route : NavKey {
     @Serializable
     data object Main : Route
 
-    /** Asks once, before the app opens, whether usage analytics and crash reports may be sent. */
-    @Serializable
-    data object Consent : Route
-
-    /** The sleep timer, opened from the player. */
-    @Serializable
-    data object Timer : Route
-
     @Serializable
     data object Settings : Route
 
@@ -50,13 +42,13 @@ sealed interface Route : NavKey {
             polymorphic(NavKey::class) {
                 subclass(Splash::class)
                 subclass(Main::class)
-                subclass(Consent::class)
-                subclass(Timer::class)
                 subclass(Settings::class)
                 subclass(Credits::class)
                 subclass(MySounds::class)
                 subclass(SoundEditor::class)
                 subclass(Freesound::class)
+                // A route an earlier version saved (Consent, Timer) restores as the splash, which opens Main.
+                defaultDeserializer { Splash.serializer() }
             }
         }
     }
@@ -67,8 +59,6 @@ val Route.screenName: String
     get() = when (this) {
         Route.Splash -> "splash"
         Route.Main -> "main"
-        Route.Consent -> "consent"
-        Route.Timer -> "timer"
         Route.Settings -> "settings"
         Route.Credits -> "credits"
         Route.MySounds -> "my_sounds"

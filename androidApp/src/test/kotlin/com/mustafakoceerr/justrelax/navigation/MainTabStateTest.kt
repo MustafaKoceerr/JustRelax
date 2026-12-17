@@ -1,5 +1,6 @@
 package com.mustafakoceerr.justrelax.navigation
 
+import androidx.compose.runtime.saveable.SaverScope
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -8,7 +9,7 @@ import kotlin.test.assertTrue
 class MainTabStateTest {
 
     @Test
-    fun startsOnHome() {
+    fun startsOnScenes() {
         assertEquals(MainTab.HOME, MainTabState().selected)
     }
 
@@ -16,28 +17,28 @@ class MainTabStateTest {
     fun selectingATab_makesItCurrent() {
         val state = MainTabState()
 
-        state.select(MainTab.SAVED)
+        state.select(MainTab.AI)
 
-        assertEquals(MainTab.SAVED, state.selected)
+        assertEquals(MainTab.AI, state.selected)
     }
 
     @Test
-    fun theBarHasFiveTabs_withDiscoverInTheMiddle() {
-        // The sleep timer is opened from the player, not from a tab.
-        assertEquals(listOf(MainTab.HOME, MainTab.MIXER, MainTab.DISCOVER, MainTab.AI, MainTab.SAVED), MainTab.entries)
+    fun theBarHasThreeTabs_scenesSoundsAndAi() {
+        // Freesound and My sounds open from the sounds tab; the sleep timer is in the scene panel.
+        assertEquals(listOf(MainTab.HOME, MainTab.LIBRARY, MainTab.AI), MainTab.entries)
     }
 
     @Test
-    fun backOnDiscover_returnsToHome() {
-        val state = MainTabState(MainTab.DISCOVER)
+    fun backOnSounds_returnsToScenes() {
+        val state = MainTabState(MainTab.LIBRARY)
 
         assertTrue(state.onBack())
         assertEquals(MainTab.HOME, state.selected)
     }
 
     @Test
-    fun backOnAnotherTab_returnsToHome() {
-        val state = MainTabState(MainTab.MIXER)
+    fun backOnAi_returnsToScenes() {
+        val state = MainTabState(MainTab.AI)
 
         val handled = state.onBack()
 
@@ -46,7 +47,7 @@ class MainTabStateTest {
     }
 
     @Test
-    fun backOnHome_isNotHandled_soTheAppCanExit() {
+    fun backOnScenes_isNotHandled_soTheAppCanExit() {
         val state = MainTabState()
 
         assertFalse(state.onBack())
@@ -54,8 +55,22 @@ class MainTabStateTest {
     }
 
     @Test
-    fun backIsOnlyInterceptedAwayFromHome() {
+    fun backIsOnlyInterceptedAwayFromScenes() {
         assertFalse(MainTabState(MainTab.HOME).interceptsBack)
         assertTrue(MainTabState(MainTab.AI).interceptsBack)
+    }
+
+    @Test
+    fun aSelectedTabIsRestoredByName() {
+        val saved = with(MainTabState.Saver) { SaverScope { true }.save(MainTabState(MainTab.LIBRARY)) }
+
+        assertEquals(MainTab.LIBRARY, MainTabState.Saver.restore(saved!!)?.selected)
+    }
+
+    @Test
+    fun aTabFromAnEarlierVersion_restoresAsScenes() {
+        for (old in listOf("MIXER", "DISCOVER", "SAVED")) {
+            assertEquals(MainTab.HOME, MainTabState.Saver.restore(old)?.selected)
+        }
     }
 }

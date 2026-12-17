@@ -7,4 +7,5 @@
     <string name="section_sounds">사운드</string>
     <string name="settings_my_sounds_title">내 사운드</string>
     <string name="settings_my_sounds_subtitle">내 파일과 Freesound에서 찾은 소리</string>
+    <string name="consent_later_hint">설정에서 언제든지 바꿀 수 있어요.</string>
 </resources>
