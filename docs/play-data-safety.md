@@ -28,7 +28,7 @@ Proxy hiçbir şeyi saklamaz. İstek sınırları yalnızca 60 saniyelik sayaçl
 **Veri toplama ve güvenlik**
 - Uygulama gerekli kullanıcı veri türlerinden herhangi birini topluyor veya paylaşıyor mu? → **Evet**
 - Tüm kullanıcı verileri aktarım sırasında şifreleniyor mu? → **Evet** (yalnızca HTTPS; release build düz HTTP'ye izin vermez)
-- Kullanıcıların verilerinin silinmesini istemesi için bir yol sunuyor musunuz? → **Hayır**. Hesap yok ve sunucuda kullanıcı verisi saklanmıyor. İstersen "Evet" deyip gizlilik politikasında e-posta adresi verebilirsin.
+- Kullanıcıların verilerinin silinmesini istemesi için bir yol sunuyor musunuz? → **Evet**. Bağlantı: `https://cdn.mustafakoceerr.com/legal/delete-data.html` (kaynağı `docs/legal/delete-data.html`). Talepler e-postayla gelir ve 30 gün içinde yanıtlanır. Uygulama kullanıcıya bir kimlik göstermediği için Firebase kayıtları çoğunlukla eşleştirilemez; sayfa bunu ve saklama sürelerini söyler.
 
 **Veri türleri**
 

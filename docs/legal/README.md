@@ -12,6 +12,12 @@ for l in en tr de es fr hi it ja ko nl pt sv; do for page in privacy-policy term
     --content-type "text/html; charset=utf-8" --cache-control "public, max-age=3600" --remote
 done; done
 ```
-Then purge the 24 URLs from the Cloudflare cache (zone `mustafakoceerr.com`); otherwise the old page stays up to an hour.
+`delete-data.html` is the data deletion link given in Play Console's data safety form: one page, in English and Turkish. Its retention periods have to match the policy. Publish it the same way:
+```
+npx wrangler r2 object put justrelax-assets/legal/delete-data.html \
+  --file ../../docs/legal/delete-data.html \
+  --content-type "text/html; charset=utf-8" --cache-control "public, max-age=3600" --remote
+```
+Then purge the changed URLs from the Cloudflare cache (zone `mustafakoceerr.com`); otherwise the old page stays up to an hour.
 
 The policy has to match what the app sends; `docs/play-data-safety.md` lists the data flows.
