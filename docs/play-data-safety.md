@@ -13,7 +13,7 @@ Google'ın tanımı: cihazdan **dışarı gönderilen** veri "toplanmış" sayı
 | Kurulum kimliği (rastgele, uygulamaya özel, kişiyle bağlı değil) | Proxy | AI/arama kullanılırken, istek sınırı için |
 | Play Integrity belirteci | Proxy üzerinden Google | Oturum açılırken, saatte en fazla bir kez |
 | Ses kataloğu ve ses indirme istekleri | CDN (`cdn.mustafakoceerr.com`) | Yalnızca iOS'ta; içerik yok, yalnızca dosya adı. Android'de sesler uygulamanın içinde gelir, indirilmez |
-| Kullanım olayları (ekran adı, çalınan katalog sesinin kimliği ve kategorisi, kaydedilen karışımın ses sayısı, AI isteği ve hata türü, arama sonuç sayısı, içe aktarılan sesin türü, zamanlayıcı süresi aralığı) ve Firebase uygulama örneği kimliği | Google Firebase Analytics | Yalnızca izin verildiyse |
+| Kullanım olayları (ekran adı, çalınan katalog sesinin kimliği ve kategorisi, kaydedilen karışımın ses sayısı, AI isteği ve hata türü, arama sonuç sayısı, içe aktarılan sesin türü, zamanlayıcı süresi aralığı) ve Firebase uygulama örneği kimliği; Google bunlara IP adresinden yaklaşık konum ekler | Google Firebase Analytics | Yalnızca izin verildiyse |
 | Çökme raporları ve yakalanan hatalar (yığın izi, cihaz modeli, Android sürümü) | Google Firebase Crashlytics | Yalnızca izin verildiyse |
 
 Proxy hiçbir şeyi saklamaz. İstek sınırları yalnızca 60 saniyelik sayaçlardır. Cloudflare Workers günlükleri istek yolunu (arama metni dahil) en fazla 3 gün tutar.
@@ -28,7 +28,7 @@ Proxy hiçbir şeyi saklamaz. İstek sınırları yalnızca 60 saniyelik sayaçl
 **Veri toplama ve güvenlik**
 - Uygulama gerekli kullanıcı veri türlerinden herhangi birini topluyor veya paylaşıyor mu? → **Evet**
 - Tüm kullanıcı verileri aktarım sırasında şifreleniyor mu? → **Evet** (yalnızca HTTPS; release build düz HTTP'ye izin vermez)
-- Kullanıcıların verilerinin silinmesini istemesi için bir yol sunuyor musunuz? → **Evet**. Bağlantı: `https://cdn.mustafakoceerr.com/legal/delete-data.html` (kaynağı `docs/legal/delete-data.html`). Talepler e-postayla gelir ve 30 gün içinde yanıtlanır. Uygulama kullanıcıya bir kimlik göstermediği için Firebase kayıtları çoğunlukla eşleştirilemez; sayfa bunu ve saklama sürelerini söyler.
+- Veri silme → **Veriler 90 gün içinde otomatik olarak silinir.** Bunun doğru olması için Google Analytics'te *Yönetici → Veri saklama* süresi **2 ay** olmalı (14 ayda bu cevap yanlıştır). Crashlytics 90 gün, Workers günlükleri 3 gün tutar. OpenAI'a giden metinler paylaşıldığı için OpenAI'ın kendi koşullarına tabidir.
 
 **Veri türleri**
 
@@ -39,7 +39,8 @@ Proxy hiçbir şeyi saklamaz. İstek sınırları yalnızca 60 saniyelik sayaçl
 | Cihaz veya diğer kimlikler → Cihaz veya diğer kimlikler (kurulum kimliği, Play Integrity, Firebase uygulama örneği kimliği) | Evet | Hayır | Hayır | İsteğe bağlı⁴ | Dolandırıcılığı önleme, güvenlik ve uyumluluk; Analiz |
 | Uygulama etkinliği → Uygulama etkileşimleri (Analytics olayları) | Evet | Hayır⁵ | Hayır | İsteğe bağlı (onay) | Analiz |
 | Uygulama bilgileri ve performans → Kilitlenme günlükleri | Evet | Hayır⁵ | Hayır | İsteğe bağlı (onay) | Analiz, Uygulama işlevi |
-| Uygulama bilgileri ve performans → Diğer uygulama performans verileri / Teşhis | Evet | Hayır⁵ | Hayır | İsteğe bağlı (onay) | Analiz |
+| Uygulama bilgileri ve performans → Teşhisler | Evet | Hayır⁵ | Hayır | İsteğe bağlı (onay) | Analiz |
+| Konum → Yaklaşık konum (Firebase Analytics IP adresinden şehir ve bölge çıkarır) | Evet | Hayır⁵ | Hayır | İsteğe bağlı (onay) | Analiz |
 
 1. OpenAI hesabında "Share inputs and outputs" açık (2026-10-18, ücretsiz günlük kota için). OpenAI cümleyi ve yanıtı kendi modellerini geliştirmek için kullanabildiğinden, yalnızca bizim adımıza işleyen bir hizmet sağlayıcı sayılmaz. Bu yüzden Google'ın tanımında "paylaşım" olur. Paylaşım amacı formda yine *Uygulama işlevi*dir. Uygulama bunu göndermeden önce gösteriyor: Android'de yazı alanının altında her zaman görünen bir satır (`ai_data_notice_line`), iOS'ta ilk karışımdan önce onay penceresi. Ayar kapatılırsa bu satır "Hayır"a döner, uygulamadaki satır ve politika da değişir.
 2. Proxy saklamıyor, ama OpenAI istekleri saklayabiliyor ve Workers günlükleri 3 gün kalıyor. Bu yüzden ihtiyatlı cevap "Hayır".
@@ -47,14 +48,14 @@ Proxy hiçbir şeyi saklamaz. İstek sınırları yalnızca 60 saniyelik sayaçl
 4. Kurulum kimliği yalnızca AI ve Freesound kullanılınca; Firebase kimliği yalnızca Analytics onayı varsa.
 5. Google Firebase bizim adımıza işleyen bir hizmet sağlayıcıdır. Google'ın tanımında bu "paylaşım" sayılmaz.
 
-**Beyan edilmeyenler:** Ses kayıtları, fotoğraf/video, dosyalar, konum, kişisel bilgiler, finansal bilgiler, sağlık, mesajlar, kişiler, takvim. Reklam kimliği (AD_ID) toplanmıyor.
+**Beyan edilmeyenler:** Ses kayıtları, fotoğraf/video, dosyalar, kesin konum, diğer performans verileri (Firebase Performance yok), kişisel bilgiler, finansal bilgiler, sağlık, mesajlar, kişiler, takvim. Reklam kimliği (AD_ID) toplanmıyor.
 
 ## Bunlar da gerekiyor
 
 - **Gizlilik politikası** (`cdn.mustafakoceerr.com/legal/<dil>/privacy-policy.html`) şu üç noktayı söylemeli:
   - AI cümlesinin ve cihazdaki seslerin adlarının (kullanıcının kendi eklediği sesler dahil, ses dosyaları hariç) OpenAI'a gittiği ve OpenAI'ın bunları modellerini geliştirmek için kullanabildiği; aramaların Freesound'a gittiği. (2026-12-17 sürümünde politikada var.)
   - Rastgele kurulum kimliğinin yalnızca kötüye kullanımı önlemek için kullanıldığı.
-  - Firebase Analytics ve Crashlytics'in yalnızca izinle çalıştığı (ana ekrandaki kart), neyi topladığı ve iznin Ayarlar'dan geri alınabileceği.
+  - Firebase Analytics ve Crashlytics'in yalnızca izinle çalıştığı (ana ekrandaki kart), neyi topladığı (IP adresinden yaklaşık konum dahil) ve iznin Ayarlar'dan geri alınabileceği.
   - Kullanıcının içe aktardığı ses dosyalarının cihazdan çıkmadığı (adı, kategorisi gibi bilgileri yalnızca AI karışımında gider).
 - **Mikrofon:** Uygulama mikrofon kullanmıyor; `RECORD_AUDIO` izni yok.
 - **Reklam kimliği:** *Uygulama içeriği → Reklam kimliği* sorusunun cevabı **Hayır**. Firebase Analytics'in eklediği `AD_ID` ve AdServices izinleri manifestten çıkarıldı (`tools:node="remove"`); `ManifestPermissionsTest` bunları geri gelirse yakalar.
