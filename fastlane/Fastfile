@@ -1,0 +1,133 @@
+# Uploads JustRelax to Google Play. How to set it up: docs/RELEASING.md.
+#
+#   fastlane check       local checks, no network: keys in place, text limits, pictures
+#   fastlane build       the signed bundle only
+#   fastlane validate    builds the bundle and has Play check everything; changes nothing on Play
+#   fastlane internal    uploads the bundle and release notes to internal testing
+#   fastlane listing     uploads the store texts and pictures (goes to review for the live page)
+#   fastlane production  copies the tested build from internal testing to production, as a draft
+#
+# The app itself reaches everyone only from Play Console, where the production draft is sent. The
+# listing lane changes the live store page once Google has reviewed it.
+
+default_platform(:android)
+skip_docs
+
+ROOT = File.expand_path("..", __dir__)
+APP = File.join(ROOT, "androidApp")
+METADATA = File.join(ROOT, "fastlane", "metadata", "android")
+AAB = File.join(APP, "build", "outputs", "bundle", "release", "androidApp-release.aab")
+MAPPING = File.join(APP, "build", "outputs", "mapping", "release", "mapping.txt")
+TEXT_LIMITS = { "title.txt" => 30, "short_description.txt" => 80, "full_description.txt" => 4000 }.freeze
+
+def local_properties
+  file = File.join(ROOT, "local.properties")
+  return {} unless File.file?(file)
+  File.readlines(file, encoding: "UTF-8").filter_map { |line| line.match(/^([A-Z_]+)=(.*)$/)&.captures }.to_h.transform_values(&:strip)
+end
+
+def version_code
+  File.read(File.join(APP, "build.gradle.kts"))[/versionCode\s*=\s*(\d+)/, 1].to_i
+end
+
+def play_key
+  key = File.expand_path(local_properties["PLAY_KEY_FILE"].to_s)
+  UI.user_error!("PLAY_KEY_FILE in local.properties doesn't point to a file (docs/RELEASING.md)") unless File.file?(key)
+  key
+end
+
+# A release without these builds fine but is broken: unsigned, no AI and no Freesound, or no Firebase.
+def check_build_keys
+  missing = %w[RELEASE_STORE_FILE RELEASE_STORE_PASSWORD RELEASE_KEY_ALIAS PLAY_INTEGRITY_CLOUD_PROJECT_NUMBER].select do |name|
+    local_properties[name].to_s.empty?
+  end
+  missing << "androidApp/google-services.json" unless File.file?(File.join(APP, "google-services.json"))
+  UI.user_error!("Missing: #{missing.join(', ')} (docs/RELEASING.md)") unless missing.empty?
+end
+
+def check_store_files
+  problems = []
+  Dir.children(METADATA).reject { |name| name.start_with?(".") }.each do |locale|
+    limits = TEXT_LIMITS.merge("changelogs/#{version_code}.txt" => 500)
+    limits.each do |name, limit|
+      file = File.join(METADATA, locale, name)
+      next problems << "#{locale}/#{name} is missing" unless File.file?(file)
+      length = File.read(file, encoding: "UTF-8").strip.length
+      problems << "#{locale}/#{name} is empty" if length.zero?
+      problems << "#{locale}/#{name} has #{length} characters; Play allows #{limit}" if length > limit
+    end
+  end
+  %w[phoneScreenshots sevenInchScreenshots tenInchScreenshots].each do |folder|
+    count = Dir.glob(File.join(METADATA, "en-US", "images", folder, "*.png")).size
+    problems << "#{folder} has #{count} pictures; Play takes 2 to 8" unless count.between?(2, 8)
+  end
+  UI.user_error!(problems.join("\n")) unless problems.empty?
+end
+
+def build_bundle
+  check_build_keys
+  sh("cd #{ROOT.shellescape} && ./gradlew :androidApp:bundleRelease")
+  UI.success("Signed bundle: #{AAB}")
+end
+
+# Everything is off unless a lane turns it on, so no lane changes more than it says.
+def play(**options)
+  upload_to_play_store(
+    json_key: play_key,
+    metadata_path: METADATA,
+    skip_upload_apk: true,
+    skip_upload_aab: true,
+    skip_upload_changelogs: true,
+    skip_upload_metadata: true,
+    skip_upload_images: true,
+    skip_upload_screenshots: true,
+    **options,
+  )
+end
+
+BUNDLE = { aab: AAB, mapping: MAPPING, skip_upload_aab: false, skip_upload_changelogs: false }.freeze
+LISTING = { skip_upload_metadata: false, skip_upload_images: false, skip_upload_screenshots: false, sync_image_upload: true }.freeze
+
+platform :android do
+  desc "Local checks: keys in place, Play's text limits, release notes for this versionCode, pictures"
+  lane :check do
+    check_store_files
+    check_build_keys
+    UI.success("Local checks passed for versionCode #{version_code}")
+  end
+
+  desc "Build the signed release bundle"
+  lane :build do
+    build_bundle
+  end
+
+  desc "Build the bundle and have Play check it with the texts and pictures; nothing is saved"
+  lane :validate do
+    play_key
+    check_store_files
+    build_bundle
+    play(track: "internal", validate_only: true, **BUNDLE, **LISTING)
+    UI.success("Play accepted versionCode #{version_code}; nothing was changed")
+  end
+
+  desc "Upload the bundle and release notes to internal testing"
+  lane :internal do
+    play_key
+    check_store_files
+    build_bundle
+    play(track: "internal", release_status: "completed", **BUNDLE)
+    UI.success("versionCode #{version_code} is in internal testing")
+  end
+
+  desc "Upload the store texts and pictures"
+  lane :listing do
+    check_store_files
+    play(**LISTING)
+  end
+
+  desc "Copy this versionCode from internal testing to production as a draft"
+  lane :production do
+    play(track: "internal", track_promote_to: "production", track_promote_release_status: "draft", version_code: version_code)
+    UI.success("versionCode #{version_code} is a draft in production; send it from Play Console")
+  end
+end

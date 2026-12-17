@@ -26,8 +26,8 @@ android {
 
     defaultConfig {
         applicationId = "com.mustafakoceerr.justrelax"
-        versionCode = 8
-        versionName = "3.0.0"
+        versionCode = 9
+        versionName = "4.0.0"
         buildConfigField(
             "long",
             "PLAY_INTEGRITY_CLOUD_PROJECT_NUMBER",
