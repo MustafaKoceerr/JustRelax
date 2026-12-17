@@ -102,7 +102,9 @@ class HomeViewModel(
 
     /**
      * Plays the preset, or pauses it if it is the one playing, or resumes it (with the levels the
-     * user set) if it is the one paused. A newer tap cancels one that is still preparing.
+     * user set) if it is the one paused. It is the one in the player if its card is marked or the
+     * player holds exactly its scene (also when a saved card is marked for it). A newer tap cancels
+     * one that is still preparing.
      */
     fun onPresetClick(id: String) {
         val preset = presets.find { it.id == id } ?: return
@@ -111,8 +113,8 @@ class HomeViewModel(
         val previousChoice = choice.value
         choice.value = Choice.Preset(id)
 
-        if (before.preset?.id == id) {
-            togglePlayback(before.preset.isPlaying)
+        if (before.preset?.id == id || isInPlayer(preset.scene)) {
+            togglePlayback(playbackController.isPlaying.value)
             return
         }
 
@@ -134,9 +136,10 @@ class HomeViewModel(
     }
 
     /**
-     * Pauses or resumes the saved scene if it is the one in the player (keeping the user's levels),
-     * otherwise plays it as it was saved, first fetching the sounds that are not on the device. As
-     * with presets, a newer tap on any card cancels one that is still preparing.
+     * Pauses or resumes the saved scene if it is the one in the player (its card is marked or the
+     * player holds exactly its scene), keeping the user's levels; otherwise plays it as it was saved,
+     * first fetching the sounds that are not on the device. As with presets, a newer tap on any card
+     * cancels one that is still preparing.
      */
     fun onSavedClick(id: Long) {
         val saved = savedScenes.value.find { it.id == id } ?: return
@@ -145,8 +148,8 @@ class HomeViewModel(
         val previousChoice = choice.value
         choice.value = Choice.Saved(id)
 
-        if (before.saved?.id == id) {
-            togglePlayback(before.saved.isPlaying)
+        if (before.saved?.id == id || isInPlayer(saved.scene)) {
+            togglePlayback(playbackController.isPlaying.value)
             return
         }
 
@@ -156,17 +159,6 @@ class HomeViewModel(
             choice.value = previousChoice
             message.value = HomeMessage.PlayFailed
         }
-    }
-
-    /**
-     * Pauses or resumes the saved scene if it is the one in the player (keeping the user's levels),
-     * otherwise asks [playFresh] to play it from what was saved.
-     */
-    fun onSavedClick(id: Long, playFresh: () -> Unit) {
-        startTap()
-        val before = currentNow()
-        choice.value = Choice.Saved(id)
-        if (before.saved?.id == id) togglePlayback(before.saved.isPlaying) else playFresh()
     }
 
     fun onMessageShown() {
@@ -180,6 +172,9 @@ class HomeViewModel(
         preparingId.value = null
         return token
     }
+
+    private fun isInPlayer(scene: Scene): Boolean =
+        sceneRepository.scene.value.let { it.layers.isNotEmpty() && it.isExactly(scene) }
 
     private fun togglePlayback(isPlaying: Boolean) {
         if (isPlaying) playbackController.pause() else playbackController.play()

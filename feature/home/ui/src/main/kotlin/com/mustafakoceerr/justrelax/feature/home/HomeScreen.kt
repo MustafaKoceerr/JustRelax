@@ -76,7 +76,7 @@ fun HomeRoute(onOpenSettings: () -> Unit, footer: @Composable () -> Unit = {}) {
         onOpenSettings = onOpenSettings,
         onPresetClick = viewModel::onPresetClick,
         // Paused or playing in the player: pause or resume it; otherwise play it as it was saved.
-        onSavedClick = { id -> viewModel.onSavedClick(id) },
+        onSavedClick = viewModel::onSavedClick,
         onSavedDelete = savedViewModel::deleteMix,
         footer = footer,
     )
@@ -85,18 +85,15 @@ fun HomeRoute(onOpenSettings: () -> Unit, footer: @Composable () -> Unit = {}) {
 /** A deleted scene offers "undo" as the snackbar's action. */
 @Composable
 private fun SavedMessageEffect(state: SavedUiState, viewModel: SavedViewModel, snackbarController: GlobalSnackbarController) {
-    val message = state.message
-    val text = when (message) {
-        is SavedMessage.Deleted -> stringResource(R.string.home_scene_deleted, message.name)
-        SavedMessage.PlayFailed -> stringResource(R.string.home_play_failed)
-        null -> null
-    }
+    // Saved cards play through the Scenes screen's own view model, so a deletion is the only message.
+    val message = state.message as? SavedMessage.Deleted
+    val text = message?.let { stringResource(R.string.home_scene_deleted, it.name) }
     val undo = stringResource(R.string.home_action_undo)
     LaunchedEffect(message) {
         if (message == null || text == null) return@LaunchedEffect
         val result = snackbarController.showSnackbar(
             message = text,
-            actionLabel = undo.takeIf { message is SavedMessage.Deleted },
+            actionLabel = undo,
             duration = SnackbarDuration.Long,
         )
         if (result == SnackbarResult.ActionPerformed) viewModel.undoDelete()
