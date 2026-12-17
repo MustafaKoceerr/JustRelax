@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="save_mix_dialog_title">Guardar mezcla</string>
-    <string name="save_mix_dialog_description">Ponle un nombre a esta mezcla:</string>
-    <string name="save_mix_dialog_name_label">Nombre de la mezcla</string>
+    <string name="save_scene_dialog_title">Guardar escena</string>
+    <string name="save_scene_dialog_description">Ponle un nombre a esta escena:</string>
+    <string name="save_scene_dialog_name_label">Nombre de la escena</string>
     <string name="save_mix_dialog_name_placeholder">p. ej., Modo sueño, Enfoque...</string>
     <string name="save_mix_dialog_name_error">Introduce un nombre</string>
     <string name="action_save">Guardar</string>

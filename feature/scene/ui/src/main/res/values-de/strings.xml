@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="msg_mix_saved_success">Mix \"%1$s\" wurde erfolgreich gespeichert!</string>
-    <string name="err_mix_save_empty_name">Der Mix-Name darf nicht leer sein.</string>
-    <string name="err_mix_save_name_exists">Ein Mix mit diesem Namen existiert bereits.</string>
+    <string name="msg_scene_saved">Szene „%1$s“ gespeichert</string>
+    <string name="err_scene_save_empty_name">Der Name der Szene darf nicht leer sein.</string>
+    <string name="err_scene_save_name_exists">Du hast schon eine Szene mit diesem Namen.</string>
     <string name="err_mix_save_no_sound">Es werden keine Sounds abgespielt, die gespeichert werden können.</string>
     <string name="err_mix_save_failed">Ein unerwarteter Fehler ist aufgetreten.</string>
     <string name="scene_panel_title">Deine Szene</string>

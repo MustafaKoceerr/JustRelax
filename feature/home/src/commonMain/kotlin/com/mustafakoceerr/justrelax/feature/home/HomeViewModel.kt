@@ -102,7 +102,9 @@ class HomeViewModel(
 
     /**
      * Plays the preset, or pauses it if it is the one playing, or resumes it (with the levels the
-     * user set) if it is the one paused. A newer tap cancels one that is still preparing.
+     * user set) if it is the one paused. It is the one in the player if its card is marked or the
+     * player holds exactly its scene (also when a saved card is marked for it). A newer tap cancels
+     * one that is still preparing.
      */
     fun onPresetClick(id: String) {
         val preset = presets.find { it.id == id } ?: return
@@ -111,8 +113,8 @@ class HomeViewModel(
         val previousChoice = choice.value
         choice.value = Choice.Preset(id)
 
-        if (before.preset?.id == id) {
-            togglePlayback(before.preset.isPlaying)
+        if (before.preset?.id == id || isInPlayer(preset.scene)) {
+            togglePlayback(playbackController.isPlaying.value)
             return
         }
 
@@ -134,14 +136,29 @@ class HomeViewModel(
     }
 
     /**
-     * Pauses or resumes the saved scene if it is the one in the player (keeping the user's levels),
-     * otherwise asks [playFresh] to play it from what was saved.
+     * Pauses or resumes the saved scene if it is the one in the player (its card is marked or the
+     * player holds exactly its scene), keeping the user's levels; otherwise plays it as it was saved,
+     * first fetching the sounds that are not on the device. As with presets, a newer tap on any card
+     * cancels one that is still preparing.
      */
-    fun onSavedClick(id: Long, playFresh: () -> Unit) {
-        startTap()
+    fun onSavedClick(id: Long) {
+        val saved = savedScenes.value.find { it.id == id } ?: return
+        val token = startTap()
         val before = currentNow()
+        val previousChoice = choice.value
         choice.value = Choice.Saved(id)
-        if (before.saved?.id == id) togglePlayback(before.saved.isPlaying) else playFresh()
+
+        if (before.saved?.id == id || isInPlayer(saved.scene)) {
+            togglePlayback(playbackController.isPlaying.value)
+            return
+        }
+
+        playJob = viewModelScope.launch {
+            val played = scenePlayer.play(saved.scene)
+            if (tapCount != token || played) return@launch
+            choice.value = previousChoice
+            message.value = HomeMessage.PlayFailed
+        }
     }
 
     fun onMessageShown() {
@@ -156,6 +173,9 @@ class HomeViewModel(
         return token
     }
 
+    private fun isInPlayer(scene: Scene): Boolean =
+        sceneRepository.scene.value.let { it.layers.isNotEmpty() && it.isExactly(scene) }
+
     private fun togglePlayback(isPlaying: Boolean) {
         if (isPlaying) playbackController.pause() else playbackController.play()
     }
@@ -169,10 +189,11 @@ class HomeViewModel(
     )
 
     /**
-     * The card for the scene in the player. The card tapped last wins if its scene has the playing
-     * sounds (a preset also with the exact set the player could set up for it). Otherwise, the same
-     * rule as the player's: a saved scene exactly like it (levels and frequencies too), then such a
-     * preset, then a saved scene with the same sounds (the newest), then such a preset.
+     * The card for the scene in the player. A saved scene exactly like it (levels and frequencies
+     * too) comes first, as in the player; among several, the one tapped last. Then the card tapped
+     * last wins if its scene has the playing sounds (a preset also with the exact set the player
+     * could set up for it). Otherwise, the same rule as the player's: such an exact preset, then a
+     * saved scene with the same sounds (the newest), then such a preset.
      */
     private fun current(scene: Scene, isPlaying: Boolean, choice: Choice?, partial: Partial?, saved: List<SavedScene>): Current {
         if (scene.layers.isEmpty()) return Current()
@@ -182,11 +203,14 @@ class HomeViewModel(
         val presetCard = preset?.let { Current(preset = CurrentPreset(it.id, isPlaying)) }
         fun savedCard(match: SavedScene) = Current(saved = CurrentSaved(match.id, isPlaying))
 
-        return when {
-            choice is Choice.Saved -> savedMatches.find { it.id == choice.id }?.let(::savedCard)
-            choice is Choice.Preset && preset?.id == choice.id -> presetCard
-            else -> null
-        } ?: savedMatches.find { it.scene.isExactly(scene) }?.let(::savedCard)
+        val exactSaved = savedMatches.filter { it.scene.isExactly(scene) }
+
+        return (exactSaved.find { choice is Choice.Saved && it.id == choice.id } ?: exactSaved.firstOrNull())?.let(::savedCard)
+            ?: when {
+                choice is Choice.Saved -> savedMatches.find { it.id == choice.id }?.let(::savedCard)
+                choice is Choice.Preset && preset?.id == choice.id -> presetCard
+                else -> null
+            }
             ?: presetCard?.takeIf { preset?.scene?.isExactly(scene) == true }
             ?: savedMatches.firstOrNull()?.let(::savedCard)
             ?: presetCard

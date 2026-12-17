@@ -32,7 +32,6 @@ internal actual val platformPlaybackModule = module {
         val eventPlayer: OneShotPlayer = get()
         SoundscapePlayer(
             context = androidContext(),
-            sceneRepository = get(),
             session = SoundscapeSession(
                 sceneRepository = get(),
                 soundRepository = get(),

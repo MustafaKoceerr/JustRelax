@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mysounds_category">श्रेणी</string>
+    <string name="mysounds_delete_text">%1$s आपकी लाइब्रेरी और सहेजे गए मिक्स से हटा दी जाएगी।</string>
 </resources>

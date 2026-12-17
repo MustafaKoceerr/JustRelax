@@ -321,7 +321,7 @@ private val LAYER_MIN_WIDTH = 320.dp
 @Composable
 private fun AiMessage.text(): String = stringResource(
     when (this) {
-        AiMessage.NoSounds -> R.string.err_ai_no_sounds
+        AiMessage.NoSounds -> R.string.err_ai_no_sounds_for_scene
         AiMessage.EmptyResponse -> R.string.err_ai_empty_response
         AiMessage.Offline -> R.string.err_ai_offline
         AiMessage.Busy -> R.string.err_ai_busy

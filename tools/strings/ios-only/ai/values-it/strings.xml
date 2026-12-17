@@ -10,4 +10,6 @@
     <string name="ai_suggestion_cafe">Ambiente caffè</string>
     <string name="ai_suggestion_meditation">Meditazione</string>
     <string name="ai_greeting_body">Descrivi un luogo, un momento o una sensazione: verrà creata una scena con i tuoi suoni scaricati.</string>
+    <string name="err_ai_no_sounds">Nessun suono scaricato trovato. L\'IA ha bisogno di suoni per creare un mix.</string>
+    <string name="ai_result_label">Mix IA</string>
 </resources>

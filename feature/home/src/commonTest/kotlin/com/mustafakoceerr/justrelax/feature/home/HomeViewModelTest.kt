@@ -69,15 +69,7 @@ class HomeViewModelTest {
     private fun savedScene(id: Long, scene: Scene = tentSounds) =
         SavedScene(id = id, name = "Mine $id", createdAt = Instant.DISTANT_PAST, scene = scene)
 
-    /** What a saved card's tap does when it cannot just pause or resume: plays the saved scene afresh. */
-    private val playedFresh = mutableListOf<Long>()
-    private fun TestScope.tap(viewModel: HomeViewModel, savedId: Long) = viewModel.onSavedClick(savedId) {
-        playedFresh += savedId
-        launch {
-            scenes.replaceWith(saved.scenes.value.single { it.id == savedId }.scene)
-            playback.play()
-        }
-    }
+    private fun tap(viewModel: HomeViewModel, savedId: Long) = viewModel.onSavedClick(savedId)
 
     @Test
     fun everyPresetIsListed_once_inItsGroup() = runMainTest {
@@ -280,6 +272,7 @@ class HomeViewModelTest {
     fun aPresetThatCannotPlay_givesTheMarkBackToTheCardThatHadIt() = runMainTest {
         saved.scenes.value = listOf(savedScene(5))
         val viewModel = viewModel()
+        advanceUntilIdle() // a saved card is on screen only once the saved scenes are loaded
         tap(viewModel, 5)
         advanceUntilIdle()
         assertEquals(CurrentSaved(5, isPlaying = true), viewModel.uiState.value.currentSaved)
@@ -296,6 +289,7 @@ class HomeViewModelTest {
     fun aSavedSceneWithThePlayingSounds_isMarked_andATapPausesAndResumesIt_keepingTheLevels() = runMainTest {
         saved.scenes.value = listOf(savedScene(5, Scene(listOf(Layer.Bed("travel_train", 0.5f)))))
         val viewModel = viewModel()
+        advanceUntilIdle() // a saved card is on screen only once the saved scenes are loaded
         tap(viewModel, 5)
         advanceUntilIdle()
         assertEquals(CurrentSaved(5, isPlaying = true), viewModel.uiState.value.currentSaved)
@@ -310,7 +304,7 @@ class HomeViewModelTest {
         advanceUntilIdle()
         assertTrue(playback.isPlaying.value)
         assertEquals(0.2f, scenes.scene.value.layer("travel_train")?.volume)
-        assertEquals(listOf(5L), playedFresh)
+        assertEquals(2, playback.playCount, "played afresh once, then resumed")
     }
 
     @Test
@@ -323,7 +317,7 @@ class HomeViewModelTest {
         tap(viewModel, 5)
         advanceUntilIdle()
 
-        assertEquals(listOf(5L), playedFresh)
+        assertEquals(2, playback.playCount)
         assertEquals(setOf("travel_train"), ids())
         assertEquals(CurrentSaved(5, isPlaying = true), viewModel.uiState.value.currentSaved)
         assertNull(viewModel.uiState.value.current)
@@ -380,7 +374,7 @@ class HomeViewModelTest {
         tap(viewModel, 5)
         advanceUntilIdle()
         assertTrue(playback.isPlaying.value)
-        assertEquals(emptyList(), playedFresh)
+        assertEquals(1, playback.playCount, "resumed, not played afresh")
         assertEquals(0.1f, scenes.scene.value.layer("travel_train")?.volume)
     }
 
@@ -430,5 +424,136 @@ class HomeViewModelTest {
 
         assertEquals(CurrentSaved(9, isPlaying = false), viewModel.uiState.value.currentSaved)
         assertNull(viewModel.uiState.value.current)
+    }
+
+    @Test
+    fun aTappedPreset_givesWayToASavedSceneExactlyLikeWhatPlays_butNotWhileTheLevelsDiffer() = runMainTest {
+        saved.scenes.value = listOf(savedScene(5, tentChanged))
+        val viewModel = viewModel()
+        viewModel.onPresetClick("tent_rain")
+        advanceUntilIdle()
+
+        scenes.setVolume("rain_tent", 0.2f)
+        advanceUntilIdle()
+        assertEquals("tent_rain", viewModel.uiState.value.current?.id, "a level change alone keeps the card")
+        assertNull(viewModel.uiState.value.currentSaved)
+
+        tentChanged.layers.forEach { layer ->
+            scenes.setVolume(layer.soundId, layer.volume)
+            if (layer is Layer.Event) scenes.setFrequency(layer.soundId, layer.frequency)
+        }
+        advanceUntilIdle()
+
+        assertEquals(CurrentSaved(5, isPlaying = true), viewModel.uiState.value.currentSaved)
+        assertNull(viewModel.uiState.value.current)
+    }
+
+    @Test
+    fun aSavedSceneWhoseSoundIsNotReady_waitsForItAndStartsWhole() = runMainTest {
+        // Right after an update the sound is in the catalog but not on the device yet.
+        sounds.sounds.value = sounds.sounds.value.map { if (it.id == "rain_tent") testSound("rain_tent") else it }
+        saved.scenes.value = listOf(savedScene(5))
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        viewModel.onSavedClick(5)
+        advanceUntilIdle()
+
+        assertEquals(listOf("rain_tent"), sounds.downloadRequests)
+        assertEquals(tentSounds.layers.toSet(), scenes.scene.value.layers.toSet())
+        assertTrue(playback.isPlaying.value)
+        assertEquals(CurrentSaved(5, isPlaying = true), viewModel.uiState.value.currentSaved)
+    }
+
+    @Test
+    fun aSavedSceneThatCannotPlay_saysSo_andLeavesThePlayerAlone() = runMainTest {
+        sounds.sounds.value = sounds.sounds.value.map { if (it.id == "travel_train") testSound("travel_train") else it }
+        sounds.onDownload = { false }
+        saved.scenes.value = listOf(savedScene(5, Scene(listOf(Layer.Bed("travel_train", 0.5f)))))
+        val viewModel = viewModel()
+        viewModel.onPresetClick("tent_rain")
+        advanceUntilIdle()
+
+        viewModel.onSavedClick(5)
+        advanceUntilIdle()
+
+        assertEquals(HomeMessage.PlayFailed, viewModel.uiState.value.message)
+        assertEquals(CurrentPreset("tent_rain", isPlaying = true), viewModel.uiState.value.current)
+        assertNull(viewModel.uiState.value.currentSaved)
+    }
+
+    @Test
+    fun betweenPresetAndSavedCards_theLastTapWins() = runMainTest {
+        val gate = CompletableDeferred<Boolean>()
+        sounds.sounds.value = sounds.sounds.value.map { if (it.id == "rain_tent") testSound("rain_tent") else it }
+        sounds.onDownload = { gate.await() }
+        saved.scenes.value = listOf(savedScene(5, Scene(listOf(Layer.Bed("travel_train", 0.5f)))), savedScene(6))
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        // A saved scene still preparing gives way to a preset tapped after it.
+        viewModel.onSavedClick(6)
+        advanceUntilIdle()
+        viewModel.onPresetClick("night_train")
+        advanceUntilIdle()
+        gate.complete(true)
+        advanceUntilIdle()
+        assertEquals(setOf("travel_train", "rain_window"), ids())
+        assertEquals("night_train", viewModel.uiState.value.current?.id)
+
+        // And a preset still preparing gives way to a saved scene tapped after it.
+        val gate2 = CompletableDeferred<Boolean>()
+        sounds.sounds.value = sounds.sounds.value.map { if (it.id == "rain_tent") testSound("rain_tent") else it }
+        sounds.onDownload = { gate2.await() }
+        viewModel.onPresetClick("tent_rain")
+        advanceUntilIdle()
+        viewModel.onSavedClick(5)
+        advanceUntilIdle()
+        gate2.complete(true)
+        advanceUntilIdle()
+        assertEquals(setOf("travel_train"), ids())
+        assertEquals(CurrentSaved(5, isPlaying = true), viewModel.uiState.value.currentSaved)
+        assertNull(viewModel.uiState.value.current)
+        assertNull(viewModel.uiState.value.preparingId)
+    }
+
+    @Test
+    fun aPresetSavedUnchanged_isMarkedAsTheSavedCard_yetATapOnThePresetPausesAndResumesIt() = runMainTest {
+        saved.scenes.value = listOf(savedScene(5, tentPreset))
+        val viewModel = viewModel()
+        viewModel.onPresetClick("tent_rain")
+        advanceUntilIdle()
+        assertEquals(CurrentSaved(5, isPlaying = true), viewModel.uiState.value.currentSaved)
+
+        viewModel.onPresetClick("tent_rain")
+        advanceUntilIdle()
+        assertFalse(playback.isPlaying.value)
+
+        viewModel.onPresetClick("tent_rain")
+        advanceUntilIdle()
+        assertTrue(playback.isPlaying.value)
+        assertEquals(2, playback.playCount, "played once, then resumed")
+    }
+
+    @Test
+    fun aSavedCardExactlyLikeWhatPlays_pausesAndResumes_evenWhenAnotherCardIsMarked() = runMainTest {
+        saved.scenes.value = listOf(savedScene(5), savedScene(6))
+        val viewModel = viewModel()
+        advanceUntilIdle() // a saved card is on screen only once the saved scenes are loaded
+        tap(viewModel, 6)
+        advanceUntilIdle()
+        assertEquals(6L, viewModel.uiState.value.currentSaved?.id)
+        scenes.setVolume("rain_tent", 0.2f) // the levels the user set must survive the pause
+        scenes.setVolume("rain_tent", 0.5f)
+
+        tap(viewModel, 5)
+        advanceUntilIdle()
+        assertFalse(playback.isPlaying.value)
+        assertEquals(CurrentSaved(5, isPlaying = false), viewModel.uiState.value.currentSaved)
+
+        tap(viewModel, 5)
+        advanceUntilIdle()
+        assertTrue(playback.isPlaying.value)
+        assertEquals(2, playback.playCount)
     }
 }

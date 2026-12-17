@@ -15,7 +15,6 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.common.util.WakeLockManager
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
-import com.mustafakoceerr.justrelax.core.data.repository.SceneRepository
 import com.mustafakoceerr.justrelax.core.playback.SoundscapeSession.PlayWhenReadyReason
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
@@ -28,11 +27,15 @@ import kotlinx.coroutines.launch
  * It takes audio focus, "becoming noisy" and the wake lock from the same Media3 classes ExoPlayer
  * uses, so interruptions behave like any Media3 app: a call pauses and resumes afterwards, another
  * app's music pauses for good, unplugging headphones pauses, short sounds duck the mix.
+ *
+ * A scene that has not played since this player started or since a media Stop (a scene restored at
+ * launch, or one paused from the notification or a headset) is reported as STATE_IDLE with the scene
+ * still the current item. Media3 shows no notification for an idle player that was never prepared,
+ * and keeps a dismissed one away; the first play makes it READY again.
  */
 @OptIn(UnstableApi::class)
 class SoundscapePlayer internal constructor(
     context: Context,
-    private val sceneRepository: SceneRepository,
     private val session: SoundscapeSession,
     private val mixMetadata: MediaMetadata,
 ) : SimpleBasePlayer(Looper.getMainLooper()) {
@@ -63,8 +66,12 @@ class SoundscapePlayer internal constructor(
 
     private var lastFocusInput: Pair<Boolean, Int>? = null
 
+    /** Whether the scene has played since this player started or since the last media Stop. */
+    private var hasPlayed = false
+
     private val observeJob = scope.launch {
         session.state.collect { state ->
+            if (state.playWhenReady) hasPlayed = true
             val playbackState = playbackStateOf(state)
             // Like ExoPlayer: ask for focus whenever playWhenReady or the playback state changes.
             val focusInput = state.playWhenReady to playbackState
@@ -100,8 +107,13 @@ class SoundscapePlayer internal constructor(
     /** Nothing to load up front: the scene is prepared as soon as it changes. */
     override fun handlePrepare(): ListenableFuture<*> = Futures.immediateVoidFuture()
 
+    /**
+     * A media Stop (headset, KEYCODE_MEDIA_STOP, dismissing the paused notification) only pauses: the
+     * scene and its saved copy stay. The notification's own Stop button and the app clear the scene.
+     */
     override fun handleStop(): ListenableFuture<*> {
-        sceneRepository.clear()
+        session.setPlayWhenReady(false)
+        hasPlayed = false
         return Futures.immediateVoidFuture()
     }
 
@@ -128,7 +140,7 @@ class SoundscapePlayer internal constructor(
     }
 
     private fun playbackStateOf(state: SoundscapeSession.State) =
-        if (state.hasContent) Player.STATE_READY else Player.STATE_IDLE
+        if (state.hasContent && (hasPlayed || state.playWhenReady)) Player.STATE_READY else Player.STATE_IDLE
 
     private fun mixItem() = MediaItemData.Builder(MIX_ID)
         .setMediaItem(MediaItem.Builder().setMediaId(MIX_ID).setMediaMetadata(mixMetadata).build())

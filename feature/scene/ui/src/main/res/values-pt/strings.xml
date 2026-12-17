@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="msg_mix_saved_success">Mix \"%1$s\" salvo com sucesso!</string>
-    <string name="err_mix_save_empty_name">O nome do mix não pode ficar vazio.</string>
-    <string name="err_mix_save_name_exists">Já existe um mix com esse nome.</string>
+    <string name="msg_scene_saved">Cena “%1$s” salva</string>
+    <string name="err_scene_save_empty_name">O nome da cena não pode ficar vazio.</string>
+    <string name="err_scene_save_name_exists">Você já tem uma cena com esse nome.</string>
     <string name="err_mix_save_no_sound">Não há sons tocando para salvar.</string>
     <string name="err_mix_save_failed">Ocorreu um erro inesperado.</string>
     <string name="scene_panel_title">Sua cena</string>

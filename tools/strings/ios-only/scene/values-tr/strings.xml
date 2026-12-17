@@ -5,4 +5,7 @@
     <string name="scene_timer_change">Değiştir</string>
     <string name="scene_timer_ends_in">%1$s sonra kısılarak durur</string>
     <string name="scene_timer_hint">Süre dolunca sesler yavaşça kısılır</string>
+    <string name="msg_mix_saved_success">Miks \"%1$s\" başarıyla kaydedildi!</string>
+    <string name="err_mix_save_empty_name">Miks adı boş olamaz.</string>
+    <string name="err_mix_save_name_exists">Bu isimde bir miks zaten var.</string>
 </resources>

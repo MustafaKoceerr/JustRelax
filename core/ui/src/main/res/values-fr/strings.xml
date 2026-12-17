@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="save_mix_dialog_title">Enregistrer le mix</string>
-    <string name="save_mix_dialog_description">Donne un nom à ce mix :</string>
-    <string name="save_mix_dialog_name_label">Nom du mix</string>
+    <string name="save_scene_dialog_title">Enregistrer la scène</string>
+    <string name="save_scene_dialog_description">Donne un nom à cette scène :</string>
+    <string name="save_scene_dialog_name_label">Nom de la scène</string>
     <string name="save_mix_dialog_name_placeholder">p. ex. Mode sommeil, Concentration...</string>
     <string name="save_mix_dialog_name_error">Veuillez saisir un nom</string>
     <string name="action_save">Enregistrer</string>

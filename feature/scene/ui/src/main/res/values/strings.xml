@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="msg_mix_saved_success">Mix \"%1$s\" saved successfully!</string>
-    <string name="err_mix_save_empty_name">Mix name cannot be empty.</string>
-    <string name="err_mix_save_name_exists">A mix with this name already exists.</string>
+    <string name="msg_scene_saved">Scene “%1$s” saved</string>
+    <string name="err_scene_save_empty_name">Scene name can’t be empty.</string>
+    <string name="err_scene_save_name_exists">You already have a scene with this name.</string>
     <string name="err_mix_save_no_sound">There are no sounds playing to save.</string>
     <string name="err_mix_save_failed">An unexpected error occurred.</string>
     <string name="scene_panel_title">Your scene</string>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="save_mix_dialog_title">मिक्स सहेजें</string>
-    <string name="save_mix_dialog_description">इस मिक्स को एक नाम दें:</string>
-    <string name="save_mix_dialog_name_label">मिक्स का नाम</string>
+    <string name="save_scene_dialog_title">दृश्य सहेजें</string>
+    <string name="save_scene_dialog_description">इस दृश्य को एक नाम दें:</string>
+    <string name="save_scene_dialog_name_label">दृश्य का नाम</string>
     <string name="save_mix_dialog_name_placeholder">जैसे, स्लीप मोड, फोकस...</string>
     <string name="save_mix_dialog_name_error">कृपया एक नाम दर्ज करें</string>
     <string name="action_save">सहेजें</string>

@@ -5,4 +5,7 @@
     <string name="scene_timer_change">Ändern</string>
     <string name="scene_timer_ends_in">Wird in %1$s ausgeblendet</string>
     <string name="scene_timer_hint">Zum Schluss werden die Sounds sanft ausgeblendet</string>
+    <string name="msg_mix_saved_success">Mix \"%1$s\" wurde erfolgreich gespeichert!</string>
+    <string name="err_mix_save_empty_name">Der Mix-Name darf nicht leer sein.</string>
+    <string name="err_mix_save_name_exists">Ein Mix mit diesem Namen existiert bereits.</string>
 </resources>

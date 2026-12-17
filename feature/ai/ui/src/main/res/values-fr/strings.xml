@@ -3,14 +3,14 @@
     <string name="ai_screen_title">Just Relax AI</string>
     <string name="ai_suggestion_rainforest">Forêt tropicale</string>
     <string name="ai_prompt_placeholder">Décris ton environnement idéal...</string>
-    <string name="err_ai_no_sounds">Aucun son téléchargé trouvé. L’IA a besoin de sons pour créer un mix.</string>
+    <string name="err_ai_no_sounds_for_scene">Aucun son téléchargé trouvé. L’IA a besoin de sons pour créer une scène.</string>
     <string name="err_ai_empty_response">L’IA a renvoyé une réponse vide ou invalide. Veuillez réessayer.</string>
     <string name="err_unknown">Une erreur inattendue s’est produite. Veuillez réessayer plus tard.</string>
     <string name="ai_action_try_another_variation">Essayer une autre variante</string>
     <string name="ai_action_send">Envoyer</string>
     <string name="ai_greeting_title">Qu’aimeriez-vous entendre ?</string>
     <string name="ai_thinking">Création de votre scène…</string>
-    <string name="ai_result_label">Mélange IA</string>
+    <string name="ai_result_scene_label">Scène IA</string>
     <string name="ai_action_new">Nouveau</string>
     <string name="ai_prompt_quote">« %1$s »</string>
     <string name="err_ai_offline">Impossible de joindre l’IA. Vérifie ta connexion internet et réessaie.</string>

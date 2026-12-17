@@ -5,4 +5,7 @@
     <string name="scene_timer_change">Modifier</string>
     <string name="scene_timer_ends_in">S’arrête dans %1$s</string>
     <string name="scene_timer_hint">À la fin, les sons s’estompent en douceur</string>
+    <string name="msg_mix_saved_success">Mix \"%1$s\" enregistré avec succès !</string>
+    <string name="err_mix_save_empty_name">Le nom du mix ne peut pas être vide.</string>
+    <string name="err_mix_save_name_exists">Un mix portant ce nom existe déjà.</string>
 </resources>
