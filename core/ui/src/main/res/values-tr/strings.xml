@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="save_mix_dialog_title">Miksi Kaydet</string>
-    <string name="save_mix_dialog_description">Bu mikse bir ad ver:</string>
-    <string name="save_mix_dialog_name_label">Miks Adı</string>
+    <string name="save_scene_dialog_title">Sahneyi kaydet</string>
+    <string name="save_scene_dialog_description">Bu sahneye bir ad ver:</string>
+    <string name="save_scene_dialog_name_label">Sahne adı</string>
     <string name="save_mix_dialog_name_placeholder">ör. Uyku Modu, Odak...</string>
     <string name="save_mix_dialog_name_error">Lütfen bir ad gir</string>
     <string name="action_save">Kaydet</string>

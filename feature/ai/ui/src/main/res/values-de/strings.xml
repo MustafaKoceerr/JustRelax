@@ -3,14 +3,14 @@
     <string name="ai_screen_title">Just Relax AI</string>
     <string name="ai_suggestion_rainforest">Regenwald</string>
     <string name="ai_prompt_placeholder">Beschreibe deine ideale Umgebung...</string>
-    <string name="err_ai_no_sounds">Keine heruntergeladenen Sounds gefunden. Die KI benötigt Sounds, um einen Mix zu erstellen.</string>
+    <string name="err_ai_no_sounds_for_scene">Keine heruntergeladenen Sounds gefunden. Die KI braucht Sounds, um eine Szene zu bauen.</string>
     <string name="err_ai_empty_response">Die KI hat eine leere oder ungültige Antwort zurückgegeben. Bitte versuche es erneut.</string>
     <string name="err_unknown">Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es später erneut.</string>
     <string name="ai_action_try_another_variation">Eine andere Variante ausprobieren</string>
     <string name="ai_action_send">Senden</string>
     <string name="ai_greeting_title">Was möchtest du hören?</string>
     <string name="ai_thinking">Deine Szene entsteht …</string>
-    <string name="ai_result_label">KI-Mix</string>
+    <string name="ai_result_scene_label">KI-Szene</string>
     <string name="ai_action_new">Neu</string>
     <string name="ai_prompt_quote">„%1$s“</string>
     <string name="err_ai_offline">Keine Verbindung zur KI. Prüfe dein Internet und versuche es erneut.</string>

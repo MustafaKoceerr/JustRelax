@@ -3,14 +3,14 @@
     <string name="ai_screen_title">Just Relax AI</string>
     <string name="ai_suggestion_rainforest">Regnskog</string>
     <string name="ai_prompt_placeholder">Beskriv din idealiska miljö...</string>
-    <string name="err_ai_no_sounds">Inga nedladdade ljud hittades. AI:n behöver ljud för att skapa en mix.</string>
+    <string name="err_ai_no_sounds_for_scene">Inga nedladdade ljud hittades. AI:n behöver ljud för att skapa en scen.</string>
     <string name="err_ai_empty_response">AI:n gav ett tomt eller ogiltigt svar. Försök igen.</string>
     <string name="err_unknown">Ett oväntat fel inträffade. Försök igen senare.</string>
     <string name="ai_action_try_another_variation">Prova en annan variation</string>
     <string name="ai_action_send">Skicka</string>
     <string name="ai_greeting_title">Vad vill du lyssna på?</string>
     <string name="ai_thinking">Din scen skapas …</string>
-    <string name="ai_result_label">AI-mix</string>
+    <string name="ai_result_scene_label">AI-scen</string>
     <string name="ai_action_new">Ny</string>
     <string name="ai_prompt_quote">”%1$s”</string>
     <string name="err_ai_offline">Ingen anslutning till AI:n. Kontrollera internet och försök igen.</string>

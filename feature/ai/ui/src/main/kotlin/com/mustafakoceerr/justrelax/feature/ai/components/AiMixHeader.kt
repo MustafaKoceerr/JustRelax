@@ -45,7 +45,7 @@ fun AiMixHeader(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(imageVector = AiSparkleIcon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(14.dp))
             Text(
-                text = stringResource(R.string.ai_result_label),
+                text = stringResource(R.string.ai_result_scene_label),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(start = 6.dp),

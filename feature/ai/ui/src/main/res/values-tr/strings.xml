@@ -3,14 +3,14 @@
     <string name="ai_screen_title">Just Relax AI</string>
     <string name="ai_suggestion_rainforest">Yağmur Ormanı</string>
     <string name="ai_prompt_placeholder">İdeal ortamını tarif et...</string>
-    <string name="err_ai_no_sounds">İndirilen ses bulunamadı. AI\'nin miks oluşturması için seslere ihtiyacı var.</string>
+    <string name="err_ai_no_sounds_for_scene">İndirilmiş ses bulunamadı. Yapay zekânın sahne kurması için seslere ihtiyacı var.</string>
     <string name="err_ai_empty_response">AI boş veya geçersiz bir yanıt döndürdü. Lütfen tekrar deneyin.</string>
     <string name="err_unknown">Beklenmeyen bir hata oluştu. Lütfen daha sonra tekrar deneyin.</string>
     <string name="ai_action_try_another_variation">Başka bir varyasyon dene</string>
     <string name="ai_action_send">Gönder</string>
     <string name="ai_greeting_title">Ne dinlemek istersin?</string>
     <string name="ai_thinking">Sahnen hazırlanıyor…</string>
-    <string name="ai_result_label">Yapay zekâ miksi</string>
+    <string name="ai_result_scene_label">Yapay zekâ sahnesi</string>
     <string name="ai_action_new">Yeni</string>
     <string name="ai_prompt_quote">“%1$s”</string>
     <string name="err_ai_offline">AI’a bağlanılamadı. İnternetini kontrol edip tekrar dene.</string>

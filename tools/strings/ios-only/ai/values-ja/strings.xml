@@ -10,4 +10,6 @@
     <string name="ai_suggestion_cafe">カフェの環境音</string>
     <string name="ai_suggestion_meditation">瞑想</string>
     <string name="ai_greeting_body">場所や瞬間、気分を書いてください。ダウンロード済みの音でシーンを作ります。</string>
+    <string name="err_ai_no_sounds">ダウンロード済みのサウンドが見つかりません。ミックス作成にはサウンドが必要です。</string>
+    <string name="ai_result_label">AIミックス</string>
 </resources>

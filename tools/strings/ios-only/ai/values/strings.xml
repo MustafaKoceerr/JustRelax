@@ -10,4 +10,6 @@
     <string name="ai_suggestion_cafe">Cafe Ambience</string>
     <string name="ai_suggestion_meditation">Meditation</string>
     <string name="ai_greeting_body">Describe a place, a moment or a feeling, and a scene is built from your downloaded sounds.</string>
+    <string name="err_ai_no_sounds">No downloaded sounds found. The AI needs sounds to create a mix.</string>
+    <string name="ai_result_label">AI mix</string>
 </resources>

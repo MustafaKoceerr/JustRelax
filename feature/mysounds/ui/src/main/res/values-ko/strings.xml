@@ -6,7 +6,7 @@
     <string name="mysounds_import">파일 가져오기</string>
     <string name="mysounds_import_failed">이 파일을 열 수 없어요.</string>
     <string name="mysounds_delete_title">이 사운드를 삭제할까요?</string>
-    <string name="mysounds_delete_text">%1$s 사운드가 라이브러리와 저장된 믹스에서 삭제돼요.</string>
+    <string name="mysounds_delete_from_scenes_text">%1$s 사운드가 라이브러리와 저장된 장면에서 삭제돼요.</string>
     <string name="mysounds_kind_bed">루프</string>
     <string name="mysounds_kind_event">원샷</string>
     <string name="mysounds_kind_bed_hint">비처럼 배경에서 계속 재생돼요.</string>

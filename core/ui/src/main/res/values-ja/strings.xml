@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="save_mix_dialog_title">ミックスを保存</string>
-    <string name="save_mix_dialog_description">このミックスに名前を付けてください:</string>
-    <string name="save_mix_dialog_name_label">ミックス名</string>
+    <string name="save_scene_dialog_title">シーンを保存</string>
+    <string name="save_scene_dialog_description">このシーンに名前を付けてください:</string>
+    <string name="save_scene_dialog_name_label">シーン名</string>
     <string name="save_mix_dialog_name_placeholder">例: スリープモード、集中...</string>
     <string name="save_mix_dialog_name_error">名前を入力してください</string>
     <string name="action_save">保存</string>

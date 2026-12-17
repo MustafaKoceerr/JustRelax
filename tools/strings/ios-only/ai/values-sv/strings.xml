@@ -10,4 +10,6 @@
     <string name="ai_suggestion_cafe">Café-stämning</string>
     <string name="ai_suggestion_meditation">Meditation</string>
     <string name="ai_greeting_body">Beskriv en plats, ett ögonblick eller en känsla, så skapas en scen av dina nedladdade ljud.</string>
+    <string name="err_ai_no_sounds">Inga nedladdade ljud hittades. AI:n behöver ljud för att skapa en mix.</string>
+    <string name="ai_result_label">AI-mix</string>
 </resources>

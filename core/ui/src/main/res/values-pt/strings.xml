@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="save_mix_dialog_title">Salvar mix</string>
-    <string name="save_mix_dialog_description">Dê um nome para este mix:</string>
-    <string name="save_mix_dialog_name_label">Nome do mix</string>
+    <string name="save_scene_dialog_title">Salvar cena</string>
+    <string name="save_scene_dialog_description">Dê um nome para esta cena:</string>
+    <string name="save_scene_dialog_name_label">Nome da cena</string>
     <string name="save_mix_dialog_name_placeholder">ex.: Modo Sono, Foco...</string>
     <string name="save_mix_dialog_name_error">Por favor, insira um nome</string>
     <string name="action_save">Salvar</string>

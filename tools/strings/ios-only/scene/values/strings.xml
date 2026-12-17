@@ -5,4 +5,7 @@
     <string name="scene_timer_change">Change</string>
     <string name="scene_timer_ends_in">Fades out in %1$s</string>
     <string name="scene_timer_hint">The sounds fade out gently when time is up</string>
+    <string name="msg_mix_saved_success">Mix \"%1$s\" saved successfully!</string>
+    <string name="err_mix_save_empty_name">Mix name cannot be empty.</string>
+    <string name="err_mix_save_name_exists">A mix with this name already exists.</string>
 </resources>

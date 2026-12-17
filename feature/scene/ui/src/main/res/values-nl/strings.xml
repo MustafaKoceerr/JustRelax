@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="msg_mix_saved_success">Mix \"%1$s\" succesvol opgeslagen!</string>
-    <string name="err_mix_save_empty_name">Mixnaam mag niet leeg zijn.</string>
-    <string name="err_mix_save_name_exists">Er bestaat al een mix met deze naam.</string>
+    <string name="msg_scene_saved">Scène “%1$s” opgeslagen</string>
+    <string name="err_scene_save_empty_name">De naam van de scène mag niet leeg zijn.</string>
+    <string name="err_scene_save_name_exists">Je hebt al een scène met deze naam.</string>
     <string name="err_mix_save_no_sound">Er worden geen geluiden afgespeeld om op te slaan.</string>
     <string name="err_mix_save_failed">Er is een onverwachte fout opgetreden.</string>
     <string name="scene_panel_title">Jouw scène</string>

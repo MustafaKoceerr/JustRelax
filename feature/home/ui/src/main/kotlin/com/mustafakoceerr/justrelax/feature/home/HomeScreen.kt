@@ -76,7 +76,7 @@ fun HomeRoute(onOpenSettings: () -> Unit, footer: @Composable () -> Unit = {}) {
         onOpenSettings = onOpenSettings,
         onPresetClick = viewModel::onPresetClick,
         // Paused or playing in the player: pause or resume it; otherwise play it as it was saved.
-        onSavedClick = { id -> viewModel.onSavedClick(id) { savedViewModel.playMix(id) } },
+        onSavedClick = { id -> viewModel.onSavedClick(id) },
         onSavedDelete = savedViewModel::deleteMix,
         footer = footer,
     )

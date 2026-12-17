@@ -10,4 +10,6 @@
     <string name="ai_suggestion_cafe">카페 분위기</string>
     <string name="ai_suggestion_meditation">명상</string>
     <string name="ai_greeting_body">장소나 순간, 느낌을 적어 보세요. 다운로드한 소리로 장면을 만들어 드려요.</string>
+    <string name="err_ai_no_sounds">다운로드한 사운드를 찾을 수 없습니다. 믹스를 만들려면 사운드가 필요합니다.</string>
+    <string name="ai_result_label">AI 믹스</string>
 </resources>

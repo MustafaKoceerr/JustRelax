@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="save_mix_dialog_title">Spara mix</string>
-    <string name="save_mix_dialog_description">Ge den här mixen ett namn:</string>
-    <string name="save_mix_dialog_name_label">Mixnamn</string>
+    <string name="save_scene_dialog_title">Spara scen</string>
+    <string name="save_scene_dialog_description">Ge den här scenen ett namn:</string>
+    <string name="save_scene_dialog_name_label">Scenens namn</string>
     <string name="save_mix_dialog_name_placeholder">t.ex. Sovläge, Fokus...</string>
     <string name="save_mix_dialog_name_error">Ange ett namn</string>
     <string name="action_save">Spara</string>

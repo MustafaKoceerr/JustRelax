@@ -57,6 +57,7 @@ Simülatör kilit ekranında uygulamaların sesini göstermiyor ve uygulamalar a
 - [ ] Arama gelince ses duruyor, kapanınca devam ediyor; kulaklığı çıkarınca duruyor.
 - [ ] Uygulamayı açık bırakıp kilitle, 10 dakika bekle: ses sürüyor.
 - [ ] Döngünün başa dönüşünde boşluk ya da tık var mı (yerleşik bir ses ve içe aktarılmış uzun bir ses)?
+- [ ] **Kaldığı yerden devam iOS'ta da çalışıyor.** Son sahneyi saklayan ve açılışta geri yükleyen kod ortak; iOS ekranlarına dokunulmadı ama iOS da açılışta son sahneyi duraklatılmış getirir. iOS işinde dene: bir sahne çal, uygulamayı kapat, yeniden aç; oynatıcıda duraklatılmış bekliyor ve tek dokunuşla devam ediyor mu, kilit ekranında henüz çalınmamışken ne görünüyor?
 
 ## 10. iOS yayını
 Xcode projesi hazır (bundle id `com.mustafakoceerr.justrelax`, sürüm 3.0.0) ve arayüz SwiftUI ile yazıldı. iOS henüz yayında değil; iOS hâlâ eski 5 sesi CDN'den indirir, Android'deki gibi 51 sesi uygulamayla getirmez. Bu işi iOS'a geçerken ayrıca ele alırız.

@@ -431,4 +431,94 @@ class HomeViewModelTest {
         assertEquals(CurrentSaved(9, isPlaying = false), viewModel.uiState.value.currentSaved)
         assertNull(viewModel.uiState.value.current)
     }
+
+    @Test
+    fun aTappedPreset_givesWayToASavedSceneExactlyLikeWhatPlays_butNotWhileTheLevelsDiffer() = runMainTest {
+        saved.scenes.value = listOf(savedScene(5, tentChanged))
+        val viewModel = viewModel()
+        viewModel.onPresetClick("tent_rain")
+        advanceUntilIdle()
+
+        scenes.setVolume("rain_tent", 0.2f)
+        advanceUntilIdle()
+        assertEquals("tent_rain", viewModel.uiState.value.current?.id, "a level change alone keeps the card")
+        assertNull(viewModel.uiState.value.currentSaved)
+
+        tentChanged.layers.forEach { layer ->
+            scenes.setVolume(layer.soundId, layer.volume)
+            if (layer is Layer.Event) scenes.setFrequency(layer.soundId, layer.frequency)
+        }
+        advanceUntilIdle()
+
+        assertEquals(CurrentSaved(5, isPlaying = true), viewModel.uiState.value.currentSaved)
+        assertNull(viewModel.uiState.value.current)
+    }
+
+    @Test
+    fun aSavedSceneWhoseSoundIsNotReady_waitsForItAndStartsWhole() = runMainTest {
+        // Right after an update the sound is in the catalog but not on the device yet.
+        sounds.sounds.value = sounds.sounds.value.map { if (it.id == "rain_tent") testSound("rain_tent") else it }
+        saved.scenes.value = listOf(savedScene(5))
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        viewModel.onSavedClick(5)
+        advanceUntilIdle()
+
+        assertEquals(listOf("rain_tent"), sounds.downloadRequests)
+        assertEquals(tentSounds.layers.toSet(), scenes.scene.value.layers.toSet())
+        assertTrue(playback.isPlaying.value)
+        assertEquals(CurrentSaved(5, isPlaying = true), viewModel.uiState.value.currentSaved)
+    }
+
+    @Test
+    fun aSavedSceneThatCannotPlay_saysSo_andLeavesThePlayerAlone() = runMainTest {
+        sounds.sounds.value = sounds.sounds.value.map { if (it.id == "travel_train") testSound("travel_train") else it }
+        sounds.onDownload = { false }
+        saved.scenes.value = listOf(savedScene(5, Scene(listOf(Layer.Bed("travel_train", 0.5f)))))
+        val viewModel = viewModel()
+        viewModel.onPresetClick("tent_rain")
+        advanceUntilIdle()
+
+        viewModel.onSavedClick(5)
+        advanceUntilIdle()
+
+        assertEquals(HomeMessage.PlayFailed, viewModel.uiState.value.message)
+        assertEquals(CurrentPreset("tent_rain", isPlaying = true), viewModel.uiState.value.current)
+        assertNull(viewModel.uiState.value.currentSaved)
+    }
+
+    @Test
+    fun betweenPresetAndSavedCards_theLastTapWins() = runMainTest {
+        val gate = CompletableDeferred<Boolean>()
+        sounds.sounds.value = sounds.sounds.value.map { if (it.id == "rain_tent") testSound("rain_tent") else it }
+        sounds.onDownload = { gate.await() }
+        saved.scenes.value = listOf(savedScene(5, Scene(listOf(Layer.Bed("travel_train", 0.5f)))), savedScene(6))
+        val viewModel = viewModel()
+
+        // A saved scene still preparing gives way to a preset tapped after it.
+        viewModel.onSavedClick(6)
+        advanceUntilIdle()
+        viewModel.onPresetClick("night_train")
+        advanceUntilIdle()
+        gate.complete(true)
+        advanceUntilIdle()
+        assertEquals(setOf("travel_train", "rain_window"), ids())
+        assertEquals("night_train", viewModel.uiState.value.current?.id)
+
+        // And a preset still preparing gives way to a saved scene tapped after it.
+        val gate2 = CompletableDeferred<Boolean>()
+        sounds.sounds.value = sounds.sounds.value.map { if (it.id == "rain_tent") testSound("rain_tent") else it }
+        sounds.onDownload = { gate2.await() }
+        viewModel.onPresetClick("tent_rain")
+        advanceUntilIdle()
+        viewModel.onSavedClick(5)
+        advanceUntilIdle()
+        gate2.complete(true)
+        advanceUntilIdle()
+        assertEquals(setOf("travel_train"), ids())
+        assertEquals(CurrentSaved(5, isPlaying = true), viewModel.uiState.value.currentSaved)
+        assertNull(viewModel.uiState.value.current)
+        assertNull(viewModel.uiState.value.preparingId)
+    }
 }

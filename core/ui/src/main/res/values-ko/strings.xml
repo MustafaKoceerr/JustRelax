@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="save_mix_dialog_title">믹스 저장</string>
-    <string name="save_mix_dialog_description">이 믹스의 이름을 정하세요:</string>
-    <string name="save_mix_dialog_name_label">믹스 이름</string>
+    <string name="save_scene_dialog_title">장면 저장</string>
+    <string name="save_scene_dialog_description">이 장면의 이름을 정하세요:</string>
+    <string name="save_scene_dialog_name_label">장면 이름</string>
     <string name="save_mix_dialog_name_placeholder">예: 수면 모드, 집중...</string>
     <string name="save_mix_dialog_name_error">이름을 입력해주세요</string>
     <string name="action_save">저장</string>

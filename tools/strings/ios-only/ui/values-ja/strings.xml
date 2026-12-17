@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="save_mix_dialog_title">ミックスを保存</string>
+    <string name="save_mix_dialog_description">このミックスに名前を付けてください:</string>
+    <string name="save_mix_dialog_name_label">ミックス名</string>
+</resources>

@@ -70,7 +70,7 @@ fun MySoundsRoute(
         AlertDialog(
             onDismissRequest = viewModel::dismissDelete,
             title = { Text(stringResource(R.string.mysounds_delete_title)) },
-            text = { Text(stringResource(R.string.mysounds_delete_text, sound.name)) },
+            text = { Text(stringResource(R.string.mysounds_delete_from_scenes_text, sound.name)) },
             confirmButton = {
                 TextButton(onClick = viewModel::confirmDelete) { Text(stringResource(CoreR.string.action_delete)) }
             },

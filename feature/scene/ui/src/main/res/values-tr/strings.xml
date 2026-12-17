@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="msg_mix_saved_success">Miks \"%1$s\" başarıyla kaydedildi!</string>
-    <string name="err_mix_save_empty_name">Miks adı boş olamaz.</string>
-    <string name="err_mix_save_name_exists">Bu isimde bir miks zaten var.</string>
+    <string name="msg_scene_saved">“%1$s” sahnesi kaydedildi</string>
+    <string name="err_scene_save_empty_name">Sahne adı boş olamaz.</string>
+    <string name="err_scene_save_name_exists">Bu adla bir sahnen zaten var.</string>
     <string name="err_mix_save_no_sound">Kaydetmek için çalan bir ses yok.</string>
     <string name="err_mix_save_failed">Beklenmeyen bir hata oluştu.</string>
     <string name="scene_panel_title">Sahnen</string>
