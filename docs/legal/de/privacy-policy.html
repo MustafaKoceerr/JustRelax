@@ -15,7 +15,7 @@
 <body>
 
 <h1>Datenschutzerklärung</h1>
-<p class="muted">Gültig ab: 2026-10-18</p>
+<p class="muted">Gültig ab: 2026-12-17</p>
 
 <p>
   Diese Datenschutzerklärung gilt für die mobile App JustRelax (die „App“), entwickelt und bereitgestellt von
@@ -27,8 +27,8 @@
 <ul>
   <li>Kein Konto, keine Registrierung. Keine Werbung und keine Werbe-ID.</li>
   <li>Nutzungsstatistiken und Absturzberichte (Google Firebase) werden <strong>nur gesendet, wenn Sie zustimmen</strong>, und Sie können dies jederzeit in den Einstellungen abschalten.</li>
-  <li>Wenn Sie den KI-Mix nutzen, geht Ihr Text an OpenAI, das ihn zur Verbesserung seiner Modelle nutzen kann; die App fragt vor Ihrem ersten Mix. Wenn Sie online nach Sounds suchen, geht Ihre Suche an Freesound.</li>
-  <li>Sounds, die Sie aus eigenen Dateien importieren, verlassen Ihr Gerät nie.</li>
+  <li>Wenn Sie den KI-Mix nutzen, gehen Ihr Text und die Namen Ihrer Sounds an OpenAI, das sie zur Verbesserung seiner Modelle nutzen kann; die App zeigt Ihnen das, bevor sie etwas sendet. Wenn Sie online nach Sounds suchen, geht Ihre Suche an Freesound.</li>
+  <li>Die Audiodateien von Sounds, die Sie aus eigenen Dateien importieren, verlassen Ihr Gerät nie (nur Angaben zu ihnen, etwa Name und Kategorie, werden gesendet, und zwar nur mit einer KI-Mix-Anfrage).</li>
   <li>Der Anbieter verkauft Ihre Daten nicht und speichert auf seinen eigenen Servern keine personenbezogenen Daten.</li>
 </ul>
 
@@ -36,7 +36,7 @@
 <table>
   <tr><th>Was</th><th>Wohin</th><th>Wann</th></tr>
   <tr>
-    <td>Der Text, den Sie für einen KI-Mix eingeben, sowie Namen, Kategorien und Tags der heruntergeladenen Sounds</td>
+    <td>Der Text, den Sie für einen KI-Mix eingeben (oder der Text eines Vorschlags, den Sie antippen); für jeden Sound auf Ihrem Gerät, auch für selbst hinzugefügte, Name, Kategorie, Art (dauerhaft oder gelegentlich), Tags und App-interne ID; sowie die App-Sprache. Die Sounddateien selbst werden nicht gesendet</td>
     <td>OpenAI, über den Server des Anbieters (<code>api.mustafakoceerr.com</code>)</td>
     <td>Nur wenn Sie einen KI-Mix anfordern</td>
   </tr>
@@ -56,9 +56,9 @@
     <td>Wenn der KI-Mix oder die Online-Suche eine Sitzung startet, höchstens etwa einmal pro Stunde</td>
   </tr>
   <tr>
-    <td>Anfragen nach Sounddateien und dem Soundkatalog</td>
+    <td>Anfragen nach dem Soundkatalog und nach Sounddateien (nur iOS; unter Android sind die Sounds in der App enthalten und werden nicht heruntergeladen)</td>
     <td>Das Content-Delivery-Netzwerk des Anbieters (<code>cdn.mustafakoceerr.com</code>, Cloudflare)</td>
-    <td>Wenn Sounds aufgelistet oder heruntergeladen werden</td>
+    <td>Wenn unter iOS Sounds aufgelistet oder heruntergeladen werden</td>
   </tr>
   <tr>
     <td>Nutzungsereignisse und die Firebase-App-Instanz-ID</td>
@@ -75,12 +75,7 @@
 <h2>Einzelheiten</h2>
 
 <p><strong>KI-Mix.</strong>
-  Um einen Mix zu erstellen, sendet die App den von Ihnen geschriebenen Satz zusammen mit Namen, Kategorien und Tags Ihrer
-  heruntergeladenen Sounds an die API von OpenAI. Ihr Satz kann personenbezogene Daten enthalten, wenn Sie solche hineinschreiben;
-  bitte geben Sie keine sensiblen Informationen ein. Der Server des Anbieters leitet die Anfrage weiter und speichert sie nicht.
-  Der Anbieter nimmt am Datenfreigabeprogramm von OpenAI teil; daher kann OpenAI Anfragen und Antworten speichern und nach
-  seinen eigenen Bedingungen zur Entwicklung und Verbesserung seiner Modelle verwenden. Die App weist Sie darauf hin und bittet
-  vor Ihrem ersten KI-Mix um Ihre Zustimmung.
+  Um einen Mix zu erstellen, sendet die App den von Ihnen geschriebenen Satz (oder den Text eines Vorschlags, den Sie antippen) zusammen mit Name, Kategorie, Art (dauerhaft oder gelegentlich), Tags und App-interner ID jedes Sounds auf Ihrem Gerät sowie der Sprache der App an die API von OpenAI. Das schließt Sounds ein, die Sie selbst hinzugefügt haben, etwa importierte oder aus Freesound hinzugefügte Sounds: Auch ihre Namen, Kategorien und Tags werden gesendet. Die Sounddateien selbst werden nie gesendet. Ihr Satz und die Namen Ihrer Sounds können personenbezogene Daten enthalten, wenn Sie solche hineinschreiben; bitte geben Sie keine sensiblen Informationen ein. Der Server des Anbieters leitet die Anfrage weiter und speichert sie nicht. Der Anbieter nimmt am Datenfreigabeprogramm von OpenAI teil; daher kann OpenAI Anfragen und Antworten speichern und nach seinen eigenen Bedingungen zur Entwicklung und Verbesserung seiner Modelle verwenden. Die App zeigt Ihnen das, bevor sie Ihren Text sendet: unter Android als Hinweiszeile, die unter dem Textfeld immer sichtbar ist, unter iOS als Dialog, der vor Ihrem ersten KI-Mix um Ihre Zustimmung bittet.
 </p>
 
 <p><strong>Online-Sounds (Freesound).</strong>
@@ -104,8 +99,7 @@
 </p>
 
 <p><strong>Nutzungsstatistiken und Absturzberichte.</strong>
-  Beim ersten Start fragt die App, ob sie anonyme Nutzungsstatistiken und Absturzberichte über Google Firebase senden darf.
-  Wenn Sie ablehnen, wird nichts gesendet. Wenn Sie zustimmen:
+  Die App zeigt auf dem Startbildschirm eine Karte, die fragt, ob sie anonyme Nutzungsstatistiken und Absturzberichte über Google Firebase senden darf. Bis Sie antworten, wird nichts gesendet. Wenn Sie ablehnen, wird nichts gesendet. Wenn Sie zustimmen:
 </p>
 <ul>
   <li><strong>Firebase Analytics</strong> erhält Ereignisse wie: welche Bildschirme geöffnet werden, welcher Katalog-Sound abgespielt wird
@@ -120,16 +114,9 @@
   Google höchstens 14 Monate aufbewahrt. Zum Zeitpunkt der Erstellung werden diese Dienste nur in der Android-Version verwendet.
 </p>
 
-<p><strong>Trinkgeld.</strong>
-  Wo die App optionales Trinkgeld anbietet, handelt es sich um einmalige Käufe, die von Google Play oder dem Apple App Store
-  abgewickelt werden. Der Anbieter erhält nur eine Bestätigung, dass der Kauf erfolgt ist; Ihre Zahlungsdaten sieht er nie.
-  Ein Trinkgeld schaltet nichts frei.
-</p>
-
 <h2>Was auf Ihrem Gerät bleibt</h2>
 <ul>
-  <li><strong>Sounds, die Sie aus Ihren Dateien importieren,</strong> bleiben im privaten Speicher der App. Sie werden nie hochgeladen und
-    sind nicht in Gerätesicherungen enthalten.</li>
+  <li><strong>Die Audiodateien von Sounds, die Sie aus Ihren Dateien importieren,</strong> bleiben im privaten Speicher der App. Sie werden nie hochgeladen und sind nicht in Gerätesicherungen enthalten. Nur Angaben zu diesen Sounds, etwa Name und Kategorie, können Ihr Gerät verlassen, und zwar nur, wenn Sie einen KI-Mix anfordern (siehe oben).</li>
   <li><strong>Gespeicherte Mixe, Ihre Bibliothek und heruntergeladene Sounds</strong> liegen im Speicher der App auf Ihrem Gerät.</li>
   <li><strong>Einstellungen</strong> (Design, Sprache, Ihre Wahl zu Nutzungsdaten) werden auf dem Gerät gespeichert; unter Android können
     sie in Ihrer Google-Gerätesicherung enthalten sein. Das sind die einzigen App-Daten, für die das gilt.</li>
@@ -141,7 +128,6 @@
   <li><strong>OpenAI</strong> (KI-Mix): <a href="https://openai.com/policies/privacy-policy">Datenschutzerklärung</a></li>
   <li><strong>Freesound</strong>, betrieben von der Music Technology Group der Universitat Pompeu Fabra (Online-Sounds): <a href="https://freesound.org/help/privacy/">Datenschutzerklärung</a></li>
   <li><strong>Google</strong> (Firebase Analytics, Firebase Crashlytics, Play Integrity, Google Play): <a href="https://policies.google.com/privacy">Datenschutzerklärung</a></li>
-  <li><strong>Apple</strong> (App-Store-Käufe unter iOS): <a href="https://www.apple.com/legal/privacy/">Datenschutzerklärung</a></li>
   <li><strong>Cloudflare</strong> (Server und Content Delivery): <a href="https://www.cloudflare.com/privacypolicy/">Datenschutzerklärung</a></li>
 </ul>
 <p>
@@ -153,7 +139,7 @@
 <h2>Rechtsgrundlage (EWR, Vereinigtes Königreich und ähnliche Gesetze)</h2>
 <ul>
   <li>Nutzungsstatistiken und Absturzberichte: Ihre Einwilligung, die Sie in den Einstellungen widerrufen können.</li>
-  <li>KI-Mix: Ihre Einwilligung im Hinweis vor Ihrem ersten Mix; Sie widerrufen sie, indem Sie den KI-Mix nicht mehr nutzen.</li>
+  <li>KI-Mix: Ihre Einwilligung; die App zeigt vor dem Senden, was gesendet wird (unter iOS in einem Dialog vor Ihrem ersten Mix), und mit dem Senden Ihres Textes oder dem Antippen eines Vorschlags willigen Sie ein; Sie widerrufen, indem Sie den KI-Mix nicht mehr nutzen.</li>
   <li>Online-Suche: Bereitstellung der von Ihnen gewünschten Funktion.</li>
   <li>Installations-ID und Play Integrity: das berechtigte Interesse, Missbrauch des Dienstes zu verhindern.</li>
 </ul>
