@@ -26,8 +26,8 @@ android {
 
     defaultConfig {
         applicationId = "com.mustafakoceerr.justrelax"
-        versionCode = 8
-        versionName = "3.0.0"
+        versionCode = 9
+        versionName = "4.0.0"
         buildConfigField(
             "long",
             "PLAY_INTEGRITY_CLOUD_PROJECT_NUMBER",
@@ -107,13 +107,12 @@ dependencies {
     implementation(projects.core.analytics)
     implementation(projects.core.playback)
     implementation(projects.core.data)
+    implementation(projects.core.media)
     implementation(projects.core.network)
 
+    implementation(projects.feature.home.ui)
     implementation(projects.feature.library.ui)
-    implementation(projects.feature.mixer.ui)
-    implementation(projects.feature.saved.ui)
     implementation(projects.feature.ai.ui)
-    implementation(projects.feature.timer.ui)
     implementation(projects.feature.settings.ui)
     implementation(projects.feature.scene.ui)
     implementation(projects.feature.splash.ui)

@@ -10,8 +10,8 @@ import okio.source
 import okio.use
 
 /**
- * Copies `asset:///` URLs out of the APK (the debug build's sound pack) and downloads every other
- * URL over the network.
+ * Copies `asset:///` URLs out of the APK (the bundled sound pack, in debug and release builds) and
+ * downloads every other URL over the network.
  */
 internal class AndroidFileDownloader(
     private val assets: AssetManager,

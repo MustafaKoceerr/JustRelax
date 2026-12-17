@@ -22,14 +22,15 @@ class BaselineProfileGenerator {
         includeInStartupProfile = true,
     ) {
         startApp()
-        switchCategories()
+        playFirstScene()
 
-        flingTwice(openTimerSetup())
+        // The panel at its sleep timer, then the Sounds list and the AI tab.
+        openTimerSetup()
         device.pressBack()
 
+        openTab("library")
+        scrollSounds()
         openTab("ai")
-        openTab("saved")
-        openTab("mixer")
         openTab("home")
     }
 }

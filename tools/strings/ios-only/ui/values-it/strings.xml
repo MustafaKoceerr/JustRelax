@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="save_mix_dialog_title">Salva mix</string>
+    <string name="save_mix_dialog_description">Dai un nome a questo mix:</string>
+    <string name="save_mix_dialog_name_label">Nome del mix</string>
+</resources>

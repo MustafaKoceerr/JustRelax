@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_data_notice_title">आपका पाठ OpenAI को जाता है</string>
+    <string name="ai_data_notice_body">मिक्स बनाने के लिए आपका लिखा पाठ और डाउनलोड की गई ध्वनियों के नाम OpenAI को भेजे जाते हैं। OpenAI इन्हें रख सकता है और अपने मॉडल बेहतर बनाने के लिए उपयोग कर सकता है। कृपया व्यक्तिगत जानकारी न लिखें।</string>
+    <string name="ai_data_notice_accept">जारी रखें</string>
+    <string name="ai_data_notice_dismiss">अभी नहीं</string>
+    <string name="ai_data_notice_privacy">गोपनीयता नीति</string>
+    <string name="ai_data_notice_short">आपका पाठ OpenAI को भेजा जाता है और उसके मॉडल बेहतर बनाने में उपयोग हो सकता है। व्यक्तिगत जानकारी न लिखें।</string>
+    <string name="ai_suggestion_deep_sleep">गहरी नींद</string>
+    <string name="ai_suggestion_cafe">कैफ़े का माहौल</string>
+    <string name="ai_suggestion_meditation">ध्यान</string>
+    <string name="ai_greeting_body">कोई जगह, पल या एहसास बताइए, और आपकी डाउनलोड की गई आवाज़ों से एक दृश्य बनेगा।</string>
+    <string name="err_ai_no_sounds">कोई डाउनलोड की गई ध्वनि नहीं मिली। मिक्स बनाने के लिए AI को ध्वनियों की आवश्यकता है।</string>
+    <string name="ai_result_label">AI मिक्स</string>
+</resources>

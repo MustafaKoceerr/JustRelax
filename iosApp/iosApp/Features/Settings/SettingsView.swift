@@ -123,11 +123,6 @@ struct SettingsView: View {
 
     private var support: some View {
         Section {
-            if model.state.canTip {
-                row(.settingsSupportTitle, subtitle: .settingsSupportSubtitle, icon: "cup.and.saucer.fill", pushes: true) {
-                    navigator?.push(.support)
-                }
-            }
             row(.rateAppTitle, subtitle: .rateAppSubtitle, icon: "star.fill", opensOutside: true, action: model.rateApp)
             row(.feedbackTitle, subtitle: .feedbackSubtitle, icon: "envelope.fill", opensOutside: true, action: model.sendFeedback)
             row(.creditsTitle, subtitle: .creditsSubtitle, icon: "heart.fill", pushes: true) {

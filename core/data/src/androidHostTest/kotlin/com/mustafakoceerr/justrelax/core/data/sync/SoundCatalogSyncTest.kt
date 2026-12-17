@@ -10,6 +10,7 @@ import com.mustafakoceerr.justrelax.core.data.repository.DatabaseSavedSceneRepos
 import com.mustafakoceerr.justrelax.core.database.createDatabase
 import com.mustafakoceerr.justrelax.core.model.Sound
 import com.mustafakoceerr.justrelax.core.model.SoundSource
+import com.mustafakoceerr.justrelax.core.model.soundscape.EventFrequency
 import com.mustafakoceerr.justrelax.core.model.soundscape.Layer
 import com.mustafakoceerr.justrelax.core.model.soundscape.Scene
 import com.mustafakoceerr.justrelax.core.testing.testDispatchers
@@ -160,6 +161,45 @@ class SoundCatalogSyncTest {
         assertEquals(SoundSource.USER, sounds.getValue("user_mine").source)
         assertEquals("user_mine", sounds.getValue("user_mine").getDisplayName("en"))
         assertTrue(sounds.getValue("freesound_1").isDownloaded)
+    }
+
+    /**
+     * 3.0.0 synced the CDN catalog and downloaded its clips; from 4.0.0 the same ids come from the APK's
+     * pack with asset:/// clips. Saved scenes, the user's sounds and the ids stay; only the files change.
+     */
+    @Test
+    fun updatingFromTheCdnCatalogToTheBundledPack_keepsSavedScenesAndTheUsersSounds() = runTest {
+        remote.sounds = listOf(
+            networkSound("rain_light", "https://cdn.mustafakoceerr.com/v2/audio/rain_light.ogg"),
+            networkSound(
+                "nature_birds",
+                "https://cdn.mustafakoceerr.com/v2/audio/nature_birds_0.ogg",
+                "https://cdn.mustafakoceerr.com/v2/audio/nature_birds_1.ogg",
+            ),
+        )
+        sync()
+        download("rain_light")
+        download("nature_birds")
+        database.soundQueries.insert(testSound("user_mine", source = SoundSource.USER, localPath = "/mine.m4a"))
+        val scene = Scene(
+            listOf(Layer.Bed("rain_light", 0.6f), Layer.Event("nature_birds", 0.4f, EventFrequency.RARE), Layer.Bed("user_mine", 0.3f)),
+        )
+        savedScenes().save("Night", scene)
+
+        remote.sounds = listOf(
+            networkSound("rain_light", "asset:///sounds/audio/rain_light.ogg"),
+            networkSound("nature_birds", "asset:///sounds/audio/nature_birds_0.ogg", "asset:///sounds/audio/nature_birds_1.ogg"),
+            networkSound("owl", "asset:///sounds/audio/owl_0.ogg", "asset:///sounds/audio/owl_1.ogg"),
+        )
+        assertIs<Resource.Success<Unit>>(sync())
+
+        assertEquals(scene.layers, savedScenes().getSavedScenes().first().single().scene.layers)
+        val sounds = localSounds()
+        assertEquals(setOf("rain_light", "nature_birds", "owl", "user_mine"), sounds.keys)
+        assertTrue(sounds.getValue("user_mine").isDownloaded)
+        val bundled = listOf("rain_light", "nature_birds", "owl").flatMap { sounds.getValue(it).clips }
+        assertTrue(bundled.all { it.remoteUrl.orEmpty().startsWith("asset:///sounds/audio/") && it.localPath == null })
+        assertTrue(storage.files.isEmpty(), "old CDN files left: ${storage.files}")
     }
 
     @Test

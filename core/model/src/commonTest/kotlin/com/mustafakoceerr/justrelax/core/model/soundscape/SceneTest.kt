@@ -74,4 +74,14 @@ class SceneTest {
         assertEquals(1f, scene.layer("wind")?.volume)
         assertFailsWith<IllegalArgumentException> { bed("rain", volume = -0.1f) }
     }
+
+    @Test
+    fun hasSameSoundsAs_ignoresOrderVolumeAndFrequency_butNotTheSounds() {
+        val scene = Scene(listOf(bed("rain", 0.7f), event("owl", EventFrequency.RARE)))
+
+        assertTrue(scene.hasSameSoundsAs(Scene(listOf(event("owl", EventFrequency.OFTEN), bed("rain", 0.2f)))))
+        assertFalse(scene.hasSameSoundsAs(Scene(listOf(bed("rain")))))
+        assertFalse(scene.hasSameSoundsAs(Scene(listOf(bed("rain"), event("owl"), bed("creek")))))
+        assertTrue(Scene.EMPTY.hasSameSoundsAs(Scene.EMPTY))
+    }
 }

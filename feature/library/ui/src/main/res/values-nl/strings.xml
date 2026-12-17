@@ -6,9 +6,13 @@
     <string name="library_empty_message">Maak verbinding met internet om de geluidsbibliotheek te downloaden.</string>
     <string name="action_retry">Opnieuw proberen</string>
     <string name="action_my_sounds">Mijn geluiden</string>
-    <string name="greeting_morning">Goedemorgen</string>
-    <string name="greeting_afternoon">Goedemiddag</string>
-    <string name="greeting_evening">Goedenavond</string>
-    <string name="greeting_night">Een rustige nacht</string>
     <string name="library_hint">Tik op een geluid om het af te spelen. Schuif eroverheen om het volume te regelen.</string>
+    <string name="library_title">Geluiden</string>
+    <string name="library_add_sound">Geluid toevoegen</string>
+    <string name="library_add_title">Een geluid toevoegen</string>
+    <string name="library_add_file">Bestand kiezen</string>
+    <string name="library_add_file_description">Een audiobestand van je telefoon</string>
+    <string name="library_add_freesound">Zoeken op Freesound</string>
+    <string name="library_add_freesound_description">Gratis geluiden die anderen delen</string>
+    <string name="library_add_mine_description">Bekijk of verwijder de geluiden die je hebt toegevoegd</string>
 </resources>

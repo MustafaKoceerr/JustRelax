@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting_morning">Buongiorno</string>
+    <string name="home_greeting_afternoon">Buon pomeriggio</string>
+    <string name="home_greeting_evening">Buonasera</string>
+    <string name="home_greeting_night">Una notte tranquilla</string>
+    <string name="home_action_settings">Impostazioni</string>
+    <string name="home_section_yours">Le tue scene</string>
+    <string name="home_mood_sleep">Sonno</string>
+    <string name="home_mood_focus">Concentrazione</string>
+    <string name="home_mood_unwind">Relax</string>
+    <string name="home_state_playing">In riproduzione</string>
+    <string name="home_state_paused">In pausa</string>
+    <string name="home_state_preparing">Preparazione…</string>
+    <string name="home_action_play">Riproduci</string>
+    <string name="home_action_pause">Pausa</string>
+    <string name="home_action_resume">Riprendi</string>
+    <string name="home_play_failed">Impossibile avviare questa scena. Riprova.</string>
+    <string name="home_scene_deleted">“%1$s” eliminata</string>
+    <string name="home_action_undo">Annulla</string>
+    <string name="home_more_options">Altre opzioni per %1$s</string>
+    <string name="home_action_delete">Elimina</string>
+    <string name="onboarding_skip">Salta</string>
+    <string name="onboarding_next">Avanti</string>
+    <string name="onboarding_page">Pagina %1$d di %2$d</string>
+    <string name="onboarding_scenes_title">Tocca una scena e rilassati</string>
+    <string name="onboarding_scenes_body">Pioggia sulla tenda, un treno notturno, un caffè tranquillo. Suonano senza internet e a schermo spento.</string>
+    <string name="onboarding_mix_title">Falla tua</string>
+    <string name="onboarding_mix_body">Scegli il volume di ogni suono e quanto spesso arriva. Salvala come una tua scena.</string>
+    <string name="onboarding_choice_title">Di cosa hai bisogno adesso?</string>
+    <string name="onboarding_choice_body">Scegline una e parte subito. Se vuoi, imposta il timer di spegnimento: i suoni sfumano piano piano.</string>
+    <string name="onboarding_browse">Voglio solo dare un’occhiata</string>
+</resources>

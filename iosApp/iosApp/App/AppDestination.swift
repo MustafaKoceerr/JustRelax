@@ -10,8 +10,6 @@ struct AppDestination: View {
             SettingsScreen()
         case .credits:
             CreditsScreen()
-        case .support:
-            SupportScreen()
         case .mySounds:
             MySoundsScreen()
         case .freesound:

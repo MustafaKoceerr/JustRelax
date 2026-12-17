@@ -3,8 +3,10 @@ package com.mustafakoceerr.justrelax.feature.ai.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -35,13 +37,14 @@ fun AiSuggestionGrid(
         val columns = if (maxWidth >= ONE_ROW_MIN_WIDTH) suggestions.size.coerceAtLeast(1) else 2
         Column(verticalArrangement = Arrangement.spacedBy(GAP)) {
             suggestions.chunked(columns).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(GAP)) {
+                // The tallest tile sets the row's height, so the tiles in a row are equally tall.
+                Row(modifier = Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(GAP)) {
                     row.forEach { suggestion ->
                         SuggestionTile(
                             suggestion = suggestion,
                             enabled = enabled,
                             onClick = { onClick(suggestion.text) },
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).fillMaxHeight(),
                         )
                     }
                     // Keeps a short last row's tiles as wide as the others.

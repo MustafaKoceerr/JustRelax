@@ -148,6 +148,33 @@ class SoundEditorViewModelTest {
     }
 
     @Test
+    fun theDefaultCategoryLetsAPlatformSkipTheCategoryQuestion() = runMainTest {
+        val viewModel = viewModel()
+        assertFalse(viewModel.uiState.value.canSave)
+
+        viewModel.useDefaultCategory()
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.canSave)
+
+        viewModel.save()
+        advanceUntilIdle()
+        val draft = repository.drafts.single()
+        assertEquals(SoundEditorUiState.DEFAULT_CATEGORY, draft.category)
+        assertEquals(SoundEditorUiState.DEFAULT_CATEGORY.defaultIcon, draft.icon)
+    }
+
+    @Test
+    fun theDefaultCategoryDoesNotReplaceOneThatWasChosen() = runMainTest {
+        val viewModel = viewModel()
+        viewModel.selectCategory(SoundCategory.CITY)
+
+        viewModel.useDefaultCategory()
+        advanceUntilIdle()
+
+        assertEquals(SoundCategory.CITY, viewModel.uiState.value.category)
+    }
+
+    @Test
     fun aLongNameIsCut() = runMainTest {
         val viewModel = viewModel()
 

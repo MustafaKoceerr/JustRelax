@@ -36,34 +36,34 @@ interface Story {
 
 const stories: ReadonlyArray<Story> = [
   {
-    name: '1_layers',
-    title: 'Your calm, layer by layer',
-    body: 'Mix rain, waves, fire and birds into one soundscape.',
+    name: '1_scenes',
+    title: 'Tap a scene. Relax.',
+    body: 'Rain on a tent, a ship at night, a snowed-in cabin. Ready when you are.',
   },
   {
-    name: '2_now_and_then',
-    title: 'Rain all night. Thunder now and then.',
+    name: '2_sleep',
+    title: 'The scene falls asleep with you',
+    body: 'Set the timer. Thunder grows rare, then the rain slowly fades out.',
+  },
+  {
+    name: '3_now_and_then',
+    title: 'Thunder, only now and then',
     body: 'Steady sounds keep going. Choose how often the rest drift in.',
   },
   {
-    name: '3_ai',
+    name: '4_focus',
+    title: 'A quiet place to study',
+    body: 'A café, a library, a night train. Company without the distraction.',
+  },
+  {
+    name: '5_sounds',
+    title: 'Or start from one sound',
+    body: 'Tap to play, slide to set its volume. Every one plays offline.',
+  },
+  {
+    name: '6_ai',
     title: 'Describe a moment. Hear it.',
-    body: 'Tell the AI a place or a feeling and it builds a scene from your sounds.',
-  },
-  {
-    name: '4_sleep',
-    title: 'Drift off. It fades out gently.',
-    body: 'Set a sleep timer. The sounds keep playing with the screen off.',
-  },
-  {
-    name: '5_discover',
-    title: 'Discover free sounds',
-    body: 'Search Freesound.org and add what you find to your library.',
-  },
-  {
-    name: '6_shuffle',
-    title: 'Can’t decide? Shuffle.',
-    body: 'Lock the sounds you love and let chance pick the rest.',
+    body: 'Write a place or a feeling and AI builds a scene from your sounds.',
   },
   {
     name: '7_your_sounds',
@@ -72,35 +72,41 @@ const stories: ReadonlyArray<Story> = [
   },
   {
     name: '8_saved',
-    title: 'Keep the mixes you love',
-    body: 'No ads and no subscription. Your sounds play offline.',
+    title: 'Keep the scenes you love',
+    body: 'Save them under your own names. No ads, no subscription.',
   },
 ];
 
 // Phone slides are 1080×1920; phone captures are 1080×2400.
 export const phoneSlides: ReadonlyArray<Slide> = [
-  { ...stories[0], capture: phone('scene.png') },
+  { ...stories[0], capture: phone('home.png') },
   {
     ...stories[1],
-    capture: phone('scene-how-often.png'),
+    capture: phone('sleep.png'),
+    hanging: true,
+    // The running timer.
+    callout: { src: phone('sleep.png'), x: 42, y: 1544, width: 996, height: 572, shownWidth: 880, left: 100, top: 790 },
+  },
+  {
+    ...stories[2],
+    capture: phone('how-often.png'),
     hanging: true,
     // The How often menu under Thunder.
-    callout: { src: phone('scene-how-often.png'), x: 222, y: 1236, width: 292, height: 424, shownWidth: 380, left: 620, top: 560 },
+    callout: { src: phone('how-often.png'), x: 223, y: 1453, width: 291, height: 418, shownWidth: 400, left: 620, top: 660 },
   },
-  { ...stories[2], capture: phone('ai.png') },
+  { ...stories[3], capture: phone('focus.png') },
+  { ...stories[4], capture: phone('sounds.png') },
   {
-    ...stories[3],
-    capture: phone('timer.png'),
-    // The media controls in the notification shade, over the empty space above the ring.
-    callout: { src: phone('notification.png'), x: 43, y: 485, width: 994, height: 480, shownWidth: 820, left: 130, top: 790 },
+    ...stories[5],
+    capture: phone('ai.png'),
+    // The prompt field with the sentence in it, and the notice under it.
+    callout: { src: phone('ai.png'), x: 42, y: 1640, width: 996, height: 285, shownWidth: 960, left: 60, top: 1632 },
   },
-  { ...stories[4], capture: phone('discover.png') },
-  { ...stories[5], capture: phone('mixer.png') },
   {
     ...stories[6],
     capture: phone('editor.png'),
     // The waveform with its trim handles.
-    callout: { src: phone('editor.png'), x: 0, y: 330, width: 1080, height: 400, shownWidth: 960, left: 60, top: 1000 },
+    callout: { src: phone('editor.png'), x: 0, y: 610, width: 1080, height: 420, shownWidth: 960, left: 60, top: 1040 },
   },
   { ...stories[7], capture: phone('saved.png') },
 ];
@@ -110,21 +116,21 @@ export const tabletSlides: ReadonlyArray<Slide> = [
   { ...stories[0], capture: tablet('home.png') },
   {
     ...stories[1],
-    capture: tablet('scene-how-often.png'),
-    callout: { src: tablet('scene-how-often.png'), x: 1960, y: 840, width: 270, height: 370, shownWidth: 330, left: 2150, top: 760 },
+    capture: tablet('sleep.png'),
+    callout: { src: tablet('sleep.png'), x: 1848, y: 908, width: 664, height: 436, shownWidth: 760, left: 1720, top: 850 },
   },
-  { ...stories[2], capture: tablet('ai.png') },
   {
-    ...stories[3],
-    capture: tablet('timer.png'),
-    callout: { src: tablet('notification.png'), x: 81, y: 896, width: 1118, height: 367, shownWidth: 760, left: 150, top: 1010 },
+    ...stories[2],
+    capture: tablet('how-often.png'),
+    callout: { src: tablet('how-often.png'), x: 1986, y: 797, width: 221, height: 316, shownWidth: 340, left: 2130, top: 740 },
   },
-  { ...stories[4], capture: tablet('discover.png') },
-  { ...stories[5], capture: tablet('mixer.png') },
+  { ...stories[3], capture: tablet('focus.png') },
+  { ...stories[4], capture: tablet('sounds.png') },
+  { ...stories[5], capture: tablet('ai.png') },
   {
     ...stories[6],
     capture: tablet('editor.png'),
-    callout: { src: tablet('editor.png'), x: 560, y: 270, width: 1440, height: 320, shownWidth: 1200, left: 1180, top: 1040 },
+    callout: { src: tablet('editor.png'), x: 560, y: 410, width: 1440, height: 330, shownWidth: 1200, left: 1180, top: 1040 },
   },
   { ...stories[7], capture: tablet('saved.png') },
 ];

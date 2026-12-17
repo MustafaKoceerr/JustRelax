@@ -8,6 +8,10 @@ data class LibraryUiState(
     val isLoading: Boolean = true,
     val categories: Map<SoundCategory, List<LocalizedSound>> = emptyMap(),
     val selectedCategory: SoundCategory? = null,
+    /** What the user added (own files, Freesound), newest last as the repository lists them. */
+    val userSounds: List<LocalizedSound> = emptyList(),
+    /** The built-in sounds by category, in the order of [SoundCategory]; one list for the whole screen. */
+    val builtInCategories: Map<SoundCategory, List<LocalizedSound>> = emptyMap(),
     /** Which sounds play and how often, for the sound cards. Volumes are in [LibraryViewModel.volumes]. */
     val sceneCards: SceneCards = SceneCards(),
     val downloadingSoundIds: Set<String> = emptySet(),

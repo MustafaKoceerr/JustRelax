@@ -13,7 +13,6 @@
     <string name="freesound_failed">検索できませんでした。もう一度お試しください。</string>
     <string name="freesound_unverified">このアプリを確認できませんでした。Freesoundで検索するには、公式ストアからJust Relaxをインストールしてください。</string>
     <string name="freesound_download_failed">サウンドをダウンロードできませんでした。もう一度お試しください。</string>
-    <string name="freesound_discover_title">サウンドを探す</string>
     <string name="freesound_try">たとえば</string>
     <string name="freesound_suggestion_rain">雨</string>
     <string name="freesound_suggestion_thunder">雷</string>

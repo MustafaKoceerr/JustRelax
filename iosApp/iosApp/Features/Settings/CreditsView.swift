@@ -31,7 +31,7 @@ struct CreditsView: View {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(credit.title)
-                            Text(SupportText.credit(credit))
+                            Text(CreditsText.credit(credit))
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }

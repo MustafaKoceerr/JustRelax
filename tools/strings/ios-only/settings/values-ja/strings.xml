@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_all_completed_title">ライブラリ完了</string>
+    <string name="download_all_subtitle_recommended">中断のない体験におすすめです。</string>
+    <string name="download_all_title">すべてのサウンドをダウンロード</string>
+    <string name="download_progress">ダウンロード中… %1$d%%</string>
+    <string name="section_sounds">サウンド</string>
+    <string name="settings_my_sounds_title">マイサウンド</string>
+    <string name="settings_my_sounds_subtitle">自分のファイルと Freesound の音</string>
+    <string name="consent_later_hint">この設定はいつでも「設定」で変更できます。</string>
+</resources>

@@ -17,6 +17,7 @@ val exportedProjects = listOf(
     ":core:presentation",
     // The sound editor's TrimRange and TrimProblem.
     ":core:media",
+    ":feature:home",
     ":feature:library",
     ":feature:mixer",
     ":feature:saved",

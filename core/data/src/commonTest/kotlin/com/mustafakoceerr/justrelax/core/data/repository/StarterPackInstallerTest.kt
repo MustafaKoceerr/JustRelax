@@ -1,5 +1,7 @@
 package com.mustafakoceerr.justrelax.core.data.repository
 
+import com.mustafakoceerr.justrelax.core.common.AppError
+import com.mustafakoceerr.justrelax.core.common.Resource
 import com.mustafakoceerr.justrelax.core.testing.fake.FakeAppSetupRepository
 import com.mustafakoceerr.justrelax.core.testing.fake.FakeSoundRepository
 import com.mustafakoceerr.justrelax.core.testing.testSound
@@ -22,7 +24,7 @@ class StarterPackInstallerTest {
     private fun TestScope.installer() = StarterPackInstaller(sounds, setup, scope = this)
 
     @Test
-    fun aFreshInstall_downloadsTheStarterPackInTheBackground_andRemembersIt() = runTest {
+    fun aFreshInstall_preparesTheStarterPackInTheBackground_andRemembersIt() = runTest {
         installer().install()
         advanceUntilIdle()
 
@@ -31,13 +33,28 @@ class StarterPackInstallerTest {
     }
 
     @Test
-    fun anInstalledPack_isNotDownloadedAgain() = runTest {
+    fun everyStart_preparesOnlyTheStarterSoundsThatAreMissing() = runTest {
         setup.isStarterPackInstalled.value = true
+        sounds.sounds.value = listOf(testSound("rain", localPath = "/sounds/rain.ogg", isInitial = true), testSound("new_sound", isInitial = true), testSound("optional"))
 
         installer().install()
         advanceUntilIdle()
 
-        assertTrue(sounds.downloadRequests.isEmpty())
+        assertEquals(listOf("new_sound"), sounds.downloadRequests)
+    }
+
+    @Test
+    fun aRunThatSucceeded_isNotRepeatedInTheSameStart() = runTest {
+        val installer = installer()
+        installer.install()
+        advanceUntilIdle()
+        val syncs = sounds.syncCount
+
+        installer.install()
+        advanceUntilIdle()
+
+        assertEquals(syncs, sounds.syncCount)
+        assertTrue(installer.succeeded)
     }
 
     @Test
@@ -65,5 +82,17 @@ class StarterPackInstallerTest {
         advanceUntilIdle()
 
         assertEquals(listOf("rain", "owl"), sounds.downloadRequests)
+    }
+
+    @Test
+    fun withoutANetwork_itFailsQuietly() = runTest {
+        sounds.syncResult = Resource.Error(AppError.Network.NoInternet())
+        val installer = installer()
+
+        installer.install()
+        advanceUntilIdle()
+
+        assertFalse(installer.succeeded)
+        assertFalse(setup.isStarterPackInstalled.value)
     }
 }

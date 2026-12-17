@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="save_mix_dialog_title">मिक्स सहेजें</string>
+    <string name="save_mix_dialog_description">इस मिक्स को एक नाम दें:</string>
+    <string name="save_mix_dialog_name_label">मिक्स का नाम</string>
+</resources>

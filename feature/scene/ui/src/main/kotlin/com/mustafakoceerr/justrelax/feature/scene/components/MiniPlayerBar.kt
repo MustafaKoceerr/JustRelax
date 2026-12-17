@@ -30,6 +30,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -46,7 +47,7 @@ import androidx.compose.ui.res.stringResource
 import com.mustafakoceerr.justrelax.core.ui.R as CoreR
 
 /**
- * The scene that is playing, as a bar: its sounds, the sleep timer's time left, and the timer,
+ * The scene that is playing, as a bar: its name (the sounds' names when it has none), the sleep timer's time left, and the timer,
  * play/pause and stop buttons. Tapping the bar elsewhere opens the scene panel. The caller animates
  * it in and out.
  */
@@ -61,7 +62,9 @@ fun MiniPlayerBar(
     onStopAllClick: () -> Unit,
     onOpenTimer: () -> Unit,
     onOpenScene: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    presetId: String? = null,
+    savedName: String? = null,
 ) {
     val throttledPlayPause = rememberThrottledOnClick(throttleMs = 500L, onClick = onPlayPauseClick)
     val throttledStopAll = rememberThrottledOnClick(throttleMs = 1000L, onClick = onStopAllClick)
@@ -80,13 +83,16 @@ fun MiniPlayerBar(
             modifier = Modifier.padding(start = 12.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconStack(icons = activeIcons)
-            Spacer(modifier = Modifier.width(12.dp))
+            // With large text the icons would squeeze the name to a few letters, so the name wins.
+            if (LocalDensity.current.fontScale <= LARGE_TEXT_SCALE) {
+                IconStack(icons = activeIcons)
+                Spacer(modifier = Modifier.width(12.dp))
+            }
             Text(
-                text = names.joinToString(", "),
+                text = sceneName(presetId, savedName, fallback = names.joinToString(", ")),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
@@ -120,33 +126,33 @@ fun MiniPlayerBar(
     }
 }
 
-/** Up to three icons overlapping; any more show as one "+n" badge. */
+/** Up to three badges overlapping, the last one a "+n" when there are more sounds, so the name keeps its room. */
 @Composable
 private fun IconStack(icons: List<SoundIcon>) {
+    val shown = if (icons.size > MAX_BADGES) MAX_BADGES - 1 else icons.size
     Row(horizontalArrangement = Arrangement.spacedBy((-10).dp), verticalAlignment = Alignment.CenterVertically) {
-        icons.take(MAX_ICONS).forEach { icon ->
+        icons.take(shown).forEach { icon ->
             SoundIconBadge(
                 icon = icon,
                 borderColor = MaterialTheme.colorScheme.primaryContainer,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (icons.size > MAX_ICONS) {
+        if (icons.size > shown) {
             Surface(
                 shape = CircleShape,
                 color = MaterialTheme.colorScheme.surfaceContainerHighest,
                 modifier = Modifier.size(36.dp),
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Text(text = "+${icons.size - MAX_ICONS}", style = MaterialTheme.typography.labelMedium)
+                    Text(text = "+${icons.size - shown}", style = MaterialTheme.typography.labelMedium)
                 }
             }
         }
     }
 }
 
-/** The sleep timer's countdown; the only part of the bar redrawn each second. */
-/** The sleep timer, labelled so it is seen: "Sleep" when off, the time left while it runs. */
+/** The sleep timer, labelled so it is seen: "Sleep" when off, the time left while it runs. Opens the panel at the timer. */
 @Composable
 private fun TimerChip(timerRemaining: () -> Long?, onClick: () -> Unit) {
     val timerDescription = stringResource(CoreR.string.sleep_timer)
@@ -181,4 +187,5 @@ private fun TimerChipText(timerRemaining: () -> Long?) {
     )
 }
 
-private const val MAX_ICONS = 3
+private const val MAX_BADGES = 3
+private const val LARGE_TEXT_SCALE = 1.3f

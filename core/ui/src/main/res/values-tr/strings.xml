@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="save_mix_dialog_title">Miksi Kaydet</string>
-    <string name="save_mix_dialog_description">Bu mikse bir ad ver:</string>
-    <string name="save_mix_dialog_name_label">Miks Adı</string>
+    <string name="save_scene_dialog_title">Sahneyi kaydet</string>
+    <string name="save_scene_dialog_description">Bu sahneye bir ad ver:</string>
+    <string name="save_scene_dialog_name_label">Sahne adı</string>
     <string name="save_mix_dialog_name_placeholder">ör. Uyku Modu, Odak...</string>
     <string name="save_mix_dialog_name_error">Lütfen bir ad gir</string>
     <string name="action_save">Kaydet</string>
@@ -40,4 +40,23 @@
     <string name="duration_hour_short">sa</string>
     <string name="duration_minute_short">dk</string>
     <string name="duration_second_short">sn</string>
+    <string name="preset_tent_rain">Çadırda yağmur</string>
+    <string name="preset_winter_sea">Kışın denizde</string>
+    <string name="preset_snow_cabin">Kar fırtınasında kulübe</string>
+    <string name="preset_deep_sleep">Derin uyku</string>
+    <string name="preset_river_night">Gece nehri</string>
+    <string name="preset_night_drive">Yağmurda gece yolculuğu</string>
+    <string name="preset_lullaby">Ninni</string>
+    <string name="preset_rainy_cafe">Yağmurlu kafe</string>
+    <string name="preset_night_library">Gece kütüphanesi</string>
+    <string name="preset_night_train">Gece treni</string>
+    <string name="preset_night_flight">Gece uçuşu</string>
+    <string name="preset_lofi_study">Lo-fi çalışma odası</string>
+    <string name="preset_late_office">Geç saatte ofis</string>
+    <string name="preset_summer_camp">Yaz akşamı kampı</string>
+    <string name="preset_beach_morning">Sahilde sabah</string>
+    <string name="preset_forest_creek">Orman deresi</string>
+    <string name="preset_rain_piano">Yağmurda piyano</string>
+    <string name="preset_waterfall_meadow">Şelale kenarında</string>
+    <string name="preset_meditation">Meditasyon</string>
 </resources>

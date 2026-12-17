@@ -13,7 +13,6 @@
     <string name="freesound_failed">검색하지 못했어요. 다시 시도하세요.</string>
     <string name="freesound_unverified">이 앱을 확인할 수 없습니다. Freesound에서 검색하려면 공식 스토어에서 Just Relax를 설치하세요.</string>
     <string name="freesound_download_failed">사운드를 다운로드하지 못했어요. 다시 시도하세요.</string>
-    <string name="freesound_discover_title">사운드 둘러보기</string>
     <string name="freesound_try">이런 건 어때요</string>
     <string name="freesound_suggestion_rain">비</string>
     <string name="freesound_suggestion_thunder">천둥</string>

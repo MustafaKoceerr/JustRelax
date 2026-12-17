@@ -106,6 +106,36 @@ class AiViewModelTest {
     }
 
     @Test
+    fun submitting_sendsAtOnce_whateverTheNoticeState() = runMainTest {
+        preferences.aiDataNoticeAccepted.value = false
+        val viewModel = viewModel()
+        viewModel.updatePrompt("rain")
+
+        viewModel.submitPrompt()
+        advanceUntilIdle()
+
+        assertFalse(viewModel.uiState.value.showAiDataNotice)
+        assertFalse(preferences.aiDataNoticeAccepted.value)
+        assertEquals("rain", ai.lastPrompt)
+    }
+
+    @Test
+    fun submittingASuggestionOrAgain_sendsAtOnce() = runMainTest {
+        preferences.aiDataNoticeAccepted.value = false
+        val viewModel = viewModel()
+
+        viewModel.submitSuggestion("fire")
+        advanceUntilIdle()
+        assertEquals("fire", ai.lastPrompt)
+        viewModel.updatePrompt("edited")
+        viewModel.submitAgain()
+        advanceUntilIdle()
+
+        assertEquals("fire", ai.lastPrompt)
+        assertFalse(viewModel.uiState.value.showAiDataNotice)
+    }
+
+    @Test
     fun onceAccepted_theNoticeIsNotShownAgain() = runMainTest {
         val viewModel = viewModel()
         viewModel.updatePrompt("rain")

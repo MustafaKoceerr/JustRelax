@@ -252,7 +252,7 @@ ${fontFaces}
 h1{margin:0;font-weight:700;font-size:76px;line-height:1;letter-spacing:-0.02em;color:#FFE9D2}
 p{margin:22px 0 0;font-weight:500;font-size:30px;line-height:1.3;color:#D9C7B6}
 </style></head><body><div class="slide"><div class="horizon">${horizon}</div>
-<div class="words"><h1>JustRelax</h1><p>Layer sounds into your own calm.</p></div></div></body></html>`;
+<div class="words"><h1>JustRelax</h1><p>Tap a scene. Relax.</p></div></div></body></html>`;
 }
 
 /** A review page with every slide side by side, the way the store lines them up. */

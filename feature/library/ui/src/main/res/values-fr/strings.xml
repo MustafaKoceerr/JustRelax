@@ -6,9 +6,13 @@
     <string name="library_empty_message">Connecte-toi à Internet pour télécharger la bibliothèque de sons.</string>
     <string name="action_retry">Réessayer</string>
     <string name="action_my_sounds">Mes sons</string>
-    <string name="greeting_morning">Bonjour</string>
-    <string name="greeting_afternoon">Bon après-midi</string>
-    <string name="greeting_evening">Bonsoir</string>
-    <string name="greeting_night">Une nuit paisible</string>
     <string name="library_hint">Touchez un son pour le lancer. Glissez dessus pour régler le volume.</string>
+    <string name="library_title">Sons</string>
+    <string name="library_add_sound">Ajouter un son</string>
+    <string name="library_add_title">Ajouter un son</string>
+    <string name="library_add_file">Choisir un fichier</string>
+    <string name="library_add_file_description">Un fichier audio de ton téléphone</string>
+    <string name="library_add_freesound">Chercher sur Freesound</string>
+    <string name="library_add_freesound_description">Des sons gratuits partagés par d\'autres personnes</string>
+    <string name="library_add_mine_description">Voir ou supprimer les sons que tu as ajoutés</string>
 </resources>

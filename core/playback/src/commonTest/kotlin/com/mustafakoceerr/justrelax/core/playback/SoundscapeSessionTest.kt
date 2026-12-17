@@ -8,7 +8,10 @@ import com.mustafakoceerr.justrelax.core.playback.soundscape.SoundscapeEngine
 import com.mustafakoceerr.justrelax.core.testing.fake.FakeSleepTimer
 import com.mustafakoceerr.justrelax.core.testing.fake.FakeSoundRepository
 import com.mustafakoceerr.justrelax.core.model.soundscape.EventFrequency
+import com.mustafakoceerr.justrelax.core.model.soundscape.Layer
 import com.mustafakoceerr.justrelax.core.model.soundscape.SoundKind
+import com.mustafakoceerr.justrelax.core.playback.timer.TimerState
+import com.mustafakoceerr.justrelax.core.playback.timer.TimerStatus
 import com.mustafakoceerr.justrelax.core.testing.testClip
 import com.mustafakoceerr.justrelax.core.testing.testSound
 import kotlinx.coroutines.currentCoroutineContext
@@ -23,6 +26,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlin.math.abs
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 class SoundscapeSessionTest {
@@ -242,6 +247,201 @@ class SoundscapeSessionTest {
 
         assertTrue(session.state.value.playWhenReady)
         assertEquals(1f, engine.masterVolume)
+    }
+
+    private fun runningTimer(total: Long, remaining: Long) =
+        TimerState(TimerStatus.RUNNING, totalSeconds = total, remainingSeconds = remaining)
+
+    /** Ticks the timer down to [remaining] once a second, as the real one does, so the fade settles on it. */
+    private fun TestScope.tickTo(total: Long, remaining: Long) {
+        for (r in remaining + 4 downTo remaining) {
+            timer.state.value = runningTimer(total, r)
+            runCurrent()
+            if (r > remaining) advanceTimeBy(1.seconds)
+        }
+    }
+
+    private val appliedBirds get() = engine.applied.last().layer("birds") as PlayableLayer.Event
+
+    @Test
+    fun inTheTimersLastPart_theSceneFadesAndEventsComeRarely_butTheSavedSceneStaysTheSame() = runTest {
+        val session = session()
+        play("rain", "birds")
+        session.setPlayWhenReady(true)
+        runCurrent()
+
+        timer.state.value = runningTimer(total = 3600, remaining = 900)
+        runCurrent()
+        assertEquals(1f, engine.masterVolume)
+        assertEquals(EventFrequency.OFTEN, appliedBirds.frequency)
+
+        tickTo(total = 3600, remaining = 450)
+        assertEquals(SleepFade.at(450.0, 3600).volume, engine.masterVolume)
+        assertEquals(EventFrequency.RARE, appliedBirds.frequency)
+        assertEquals(0.5f, appliedBirds.volume)
+
+        tickTo(total = 3600, remaining = 200)
+        assertEquals(0f, appliedBirds.volume)
+        assertEquals(0.5f, engine.applied.last().layer("rain")!!.volume)
+        val savedBirds = scene.scene.value.layers.first { it.soundId == "birds" } as Layer.Event
+        assertEquals(EventFrequency.OFTEN, savedBirds.frequency)
+    }
+
+    @Test
+    fun aShortWindow_fadesBetweenTheTimersTicks_inSmallSteps() = runTest {
+        val session = session()
+        play("rain")
+        session.setPlayWhenReady(true)
+        runCurrent()
+        tickTo(total = 60, remaining = 15)
+
+        val before = engine.masterVolumes.size
+        advanceTimeBy(1.seconds)
+        runCurrent()
+        val steps = listOf(SleepFade.at(15.0, 60).volume) + engine.masterVolumes.drop(before)
+
+        assertTrue(steps.size > 2, "steps $steps")
+        assertEquals(SleepFade.at(14.0, 60).volume, steps.last(), absoluteTolerance = 0.001f)
+        steps.zipWithNext().forEach { (a, b) -> assertTrue(b < a && a - b <= 0.021f, "step $a -> $b") }
+    }
+
+    @Test
+    fun aLongWindow_touchesTheEngine_atMostOnceASecond() = runTest {
+        val session = session()
+        play("rain")
+        session.setPlayWhenReady(true)
+        runCurrent()
+        tickTo(total = 3600, remaining = 500)
+
+        val before = engine.masterVolumes.size
+        advanceTimeBy(1.seconds)
+        runCurrent()
+
+        assertTrue(engine.masterVolumes.size - before <= 1, "calls ${engine.masterVolumes.drop(before)}")
+    }
+
+    @Test
+    fun cancellingTheTimer_bringsTheSceneBack_withAShortTransition() = runTest {
+        val session = session()
+        play("rain", "birds")
+        session.setPlayWhenReady(true)
+        runCurrent()
+        tickTo(total = 60, remaining = 5)
+        val faded = engine.masterVolume
+
+        timer.cancel()
+        runCurrent()
+        assertEquals(faded, engine.masterVolume)
+        assertEquals(EventFrequency.OFTEN, appliedBirds.frequency)
+        assertEquals(0.5f, appliedBirds.volume)
+
+        advanceTimeBy(1.seconds)
+        runCurrent()
+        assertTrue(engine.masterVolume > faded && engine.masterVolume < 1f, "volume ${engine.masterVolume}")
+        engine.masterVolumes.zipWithNext().forEach { (a, b) -> assertTrue(abs(b - a) <= 0.05f, "jump $a -> $b") }
+
+        advanceTimeBy(5.seconds)
+        runCurrent()
+        assertEquals(1f, engine.masterVolume)
+    }
+
+    @Test
+    fun extendingTheTimer_bringsTheSceneBack_withAShortTransition() = runTest {
+        val session = session()
+        play("rain")
+        session.setPlayWhenReady(true)
+        runCurrent()
+        tickTo(total = 60, remaining = 5)
+        val faded = engine.masterVolume
+
+        timer.start(3600)
+        runCurrent()
+        assertEquals(faded, engine.masterVolume)
+
+        repeat(6) { second ->
+            advanceTimeBy(1.seconds)
+            timer.state.value = runningTimer(total = 3600, remaining = 3599L - second) // keeps ticking
+            runCurrent()
+        }
+        assertEquals(1f, engine.masterVolume)
+        engine.masterVolumes.zipWithNext().forEach { (a, b) -> assertTrue(abs(b - a) <= 0.05f, "jump $a -> $b") }
+    }
+
+    @Test
+    fun aPausedTimer_holdsTheLevel() = runTest {
+        val session = session()
+        play("rain")
+        session.setPlayWhenReady(true)
+        runCurrent()
+        tickTo(total = 60, remaining = 10)
+        timer.pause()
+        runCurrent()
+        val held = engine.masterVolume
+
+        advanceTimeBy(30.seconds)
+        runCurrent()
+
+        assertEquals(held, engine.masterVolume)
+        assertTrue(held < 1f)
+    }
+
+    @Test
+    fun pausingAndPlayingDuringTheFade_carriesOnWhereItWas() = runTest {
+        val session = session()
+        play("rain")
+        session.setPlayWhenReady(true)
+        runCurrent()
+        tickTo(total = 60, remaining = 10)
+        val faded = engine.masterVolume
+
+        session.setPlayWhenReady(false)
+        runCurrent()
+        session.setPlayWhenReady(true)
+        runCurrent()
+
+        assertTrue(engine.running)
+        assertEquals(faded, engine.masterVolume)
+    }
+
+    @Test
+    fun duckingDuringTheFade_scalesTheFadedVolume() = runTest {
+        val session = session()
+        play("rain")
+        session.setPlayWhenReady(true)
+        runCurrent()
+        tickTo(total = 60, remaining = 10)
+        val faded = engine.masterVolume
+
+        session.setDuckVolume(0.5f)
+        runCurrent()
+
+        assertEquals(faded * 0.5f, engine.masterVolume)
+    }
+
+    @Test
+    fun whenTheTimerRunsOutAfterTheFade_itPausesPromptly_andTheNextPlayIsWholeAgain() = runTest {
+        val session = session()
+        play("rain", "birds")
+        session.setPlayWhenReady(true)
+        runCurrent()
+        tickTo(total = 60, remaining = 1)
+        advanceTimeBy(1.seconds)
+        runCurrent()
+
+        timer.expire()
+        advanceTimeBy(500.milliseconds)
+        runCurrent()
+
+        assertFalse(session.state.value.playWhenReady)
+        assertEquals(PlayWhenReadyReason.SLEEP_TIMER, session.state.value.reason)
+        assertFalse(engine.running)
+
+        session.setPlayWhenReady(true)
+        runCurrent()
+        assertTrue(engine.running)
+        assertEquals(1f, engine.masterVolume)
+        assertEquals(EventFrequency.OFTEN, appliedBirds.frequency)
+        assertEquals(0.5f, appliedBirds.volume)
     }
 
     @Test

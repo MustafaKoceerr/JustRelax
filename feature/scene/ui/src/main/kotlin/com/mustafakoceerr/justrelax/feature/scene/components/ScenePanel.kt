@@ -7,6 +7,25 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import com.mustafakoceerr.justrelax.core.presentation.util.formatCountdown
+import com.mustafakoceerr.justrelax.core.ui.util.presetSceneName
+import kotlinx.coroutines.launch
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BookmarkAdd
 import androidx.compose.material.icons.rounded.Close
@@ -35,8 +54,9 @@ import androidx.compose.ui.res.stringResource
 import com.mustafakoceerr.justrelax.core.ui.R as CoreR
 
 /**
- * Every sound of the scene with its own controls: volume for all, how often for events. Shown in
- * a bottom sheet on phones and beside the library on wide windows.
+ * The scene that is playing: its name and play/pause, every sound with its own controls (volume for
+ * all, how often for events), the sleep timer, then save and stop all. Shown in a bottom sheet on
+ * phones and beside the sounds on wide windows.
  */
 @Composable
 fun ScenePanel(
@@ -44,8 +64,8 @@ fun ScenePanel(
     volumeOf: (soundId: String) -> Float,
     onPlayPause: () -> Unit,
     onStopAll: () -> Unit,
-    onSave: () -> Unit,
-    onOpenTimer: () -> Unit,
+    /** [suggestedName] is the scene's own name when it has one, to start the name field with. */
+    onSave: (suggestedName: String?) -> Unit,
     /** Seconds left on the sleep timer, or null; read only by the timer card's countdown. */
     timerRemaining: () -> Long?,
     onStartTimer: (seconds: Long) -> Unit,
@@ -53,18 +73,37 @@ fun ScenePanel(
     onVolumeChange: (soundId: String, volume: Float) -> Unit,
     onFrequencyChange: (soundId: String, frequency: EventFrequency) -> Unit,
     onRemove: (soundId: String) -> Unit,
+    onExtendTimer: () -> Unit,
+    /** True to scroll to the timer, such as when the mini player's Sleep button opened the panel. */
+    scrollToTimer: Boolean,
+    /** Called once the panel has scrolled to the timer, so the caller can reset [scrollToTimer]. */
+    onTimerShown: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+    val timerIndex = state.layers.size
+    val showTimer = { scope.launch { listState.animateScrollToItem(timerIndex) }; Unit }
+    LaunchedEffect(scrollToTimer, state.isVisible) {
+        if (scrollToTimer && state.isVisible) {
+            listState.animateScrollToItem(state.layers.size)
+            onTimerShown()
+        }
+    }
+    // A ready-made scene's name starts the save field; a saved scene's own name is taken already.
+    val suggestedName = if (state.savedName == null) state.presetId?.let { presetSceneName(it) } else null
+    val title = sceneName(state.presetId, state.savedName, fallback = stringResource(R.string.scene_panel_title))
+
     Column(modifier = modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = stringResource(R.string.scene_panel_title),
+                text = title,
                 style = MaterialTheme.typography.titleLarge,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
-            IconButton(onClick = onSave, enabled = state.isVisible) {
-                Icon(Icons.Outlined.BookmarkAdd, contentDescription = stringResource(R.string.action_save_scene))
-            }
+            if (state.isVisible) SleepButton(timerRemaining = timerRemaining, onClick = showTimer)
             FilledIconButton(onClick = onPlayPause, enabled = state.isVisible) {
                 if (state.isPlaying) {
                     Icon(Icons.Rounded.Pause, contentDescription = stringResource(CoreR.string.action_pause))
@@ -72,26 +111,16 @@ fun ScenePanel(
                     Icon(Icons.Rounded.PlayArrow, contentDescription = stringResource(CoreR.string.action_play))
                 }
             }
-            IconButton(onClick = onStopAll, enabled = state.isVisible) {
-                Icon(Icons.Rounded.Stop, contentDescription = stringResource(R.string.action_stop_all))
-            }
-        }
-
-        if (state.isVisible) {
-            SleepTimerCard(
-                timerRemaining = timerRemaining,
-                onStart = onStartTimer,
-                onCancel = onCancelTimer,
-                onOpenTimer = onOpenTimer,
-            )
         }
 
         if (state.layers.isEmpty()) {
-            EmptyHint(stringResource(R.string.scene_empty))
+            EmptyHint(stringResource(R.string.scene_panel_empty))
         } else {
             LazyColumn(
+                state = listState,
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 contentPadding = PaddingValues(bottom = 24.dp),
+                modifier = Modifier.imePadding(),
             ) {
                 items(state.layers, key = { it.soundId }) { layer ->
                     LayerControls(
@@ -103,9 +132,56 @@ fun ScenePanel(
                         onRemove = { onRemove(layer.soundId) },
                     )
                 }
+                item(key = "sleep_timer") {
+                    SleepTimerCard(
+                        timerRemaining = timerRemaining,
+                        onStart = onStartTimer,
+                        onExtend = onExtendTimer,
+                        onCancel = onCancelTimer,
+                    )
+                }
+                item(key = "actions") {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                        OutlinedButton(onClick = { onSave(suggestedName) }) {
+                            Icon(Icons.Outlined.BookmarkAdd, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.action_save_scene))
+                        }
+                        TextButton(onClick = onStopAll) {
+                            Icon(Icons.Rounded.Stop, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.action_stop_all))
+                        }
+                    }
+                }
             }
         }
     }
+}
+
+/** "Sleep" while the timer is off, the time left while it runs; takes the panel to the timer. */
+@Composable
+private fun SleepButton(timerRemaining: () -> Long?, onClick: () -> Unit) {
+    val description = stringResource(CoreR.string.sleep_timer)
+    FilledTonalButton(
+        onClick = onClick,
+        contentPadding = PaddingValues(horizontal = 12.dp),
+        modifier = Modifier.semantics { contentDescription = description },
+    ) {
+        Icon(Icons.Rounded.Bedtime, contentDescription = null, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(4.dp))
+        SleepButtonText(timerRemaining)
+    }
+}
+
+/** Reads the time left on its own, so the tick each second redraws only this text. */
+@Composable
+private fun SleepButtonText(timerRemaining: () -> Long?) {
+    val remaining = timerRemaining()
+    Text(
+        text = if (remaining != null) formatCountdown(remaining) else stringResource(R.string.scene_timer_chip),
+        maxLines = 1,
+    )
 }
 
 /** A layer of the scene with its volume, frequency for events, and a remove button. */

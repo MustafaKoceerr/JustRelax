@@ -15,7 +15,7 @@
 <body>
 
 <h1>Integritetspolicy</h1>
-<p class="muted">Gäller från: 2026-10-18</p>
+<p class="muted">Gäller från: 2026-12-17</p>
 
 <p>
   Denna integritetspolicy gäller mobilappen JustRelax (”Appen”), skapad och tillhandahållen av Mustafa Kocer
@@ -26,8 +26,8 @@
 <ul>
   <li>Inget konto och ingen registrering. Ingen reklam och inget annons-ID.</li>
   <li>Användningsstatistik och kraschrapporter (Google Firebase) skickas <strong>bara om du tillåter det</strong>, och du kan stänga av det när som helst i Inställningar.</li>
-  <li>Om du använder AI-mixen skickas din text till OpenAI, som kan använda den för att förbättra sina modeller; Appen frågar före din första mix. Om du söker efter ljud på nätet skickas din sökning till Freesound.</li>
-  <li>Ljud som du importerar från dina egna filer lämnar aldrig din enhet.</li>
+  <li>Om du använder AI-mixen skickas din text och namnen på dina ljud till OpenAI, som kan använda dem för att förbättra sina modeller; Appen visar detta innan något skickas. Om du söker efter ljud på nätet skickas din sökning till Freesound.</li>
+  <li>Ljudfilerna för ljud som du importerar från dina egna filer lämnar aldrig din enhet (bara uppgifter om dem, till exempel namn och kategori, skickas, och bara med en AI-mixförfrågan).</li>
   <li>Tjänsteleverantören säljer inte dina uppgifter och lagrar inga personuppgifter på sina egna servrar.</li>
 </ul>
 
@@ -35,7 +35,7 @@
 <table>
   <tr><th>Vad</th><th>Vart</th><th>När</th></tr>
   <tr>
-    <td>Texten du skriver för en AI-mix, samt namn, kategorier och taggar för ljuden du har laddat ner</td>
+    <td>Texten du skriver för en AI-mix (eller texten i ett förslag som du trycker på); för varje ljud på din enhet, även de du själv har lagt till, namn, kategori, typ (kontinuerligt eller tillfälligt), taggar och Appens interna id; samt Appens språk. Själva ljudfilerna skickas inte</td>
     <td>OpenAI, via Tjänsteleverantörens server (<code>api.mustafakoceerr.com</code>)</td>
     <td>Bara när du ber om en AI-mix</td>
   </tr>
@@ -55,9 +55,9 @@
     <td>När AI-mixen eller nätsökningen startar en session, högst ungefär en gång i timmen</td>
   </tr>
   <tr>
-    <td>Förfrågningar efter ljudfiler och ljudkatalogen</td>
+    <td>Förfrågningar efter ljudkatalogen och ljudfiler (endast iOS; på Android följer ljuden med i Appen och laddas inte ner)</td>
     <td>Tjänsteleverantörens innehållsnätverk (<code>cdn.mustafakoceerr.com</code>, Cloudflare)</td>
-    <td>När ljud listas eller laddas ner</td>
+    <td>När ljud listas eller laddas ner på iOS</td>
   </tr>
   <tr>
     <td>Användningshändelser och Firebase-appinstansens ID</td>
@@ -74,11 +74,7 @@
 <h2>Detaljer</h2>
 
 <p><strong>AI-mix.</strong>
-  För att skapa en mix skickar Appen meningen du skriver, tillsammans med namn, kategorier och taggar för dina nedladdade ljud,
-  till OpenAI:s API. Din mening kan innehålla personuppgifter om du väljer att skriva in sådana, så skriv inte känslig information.
-  Tjänsteleverantörens server skickar vidare förfrågan och sparar den inte. Tjänsteleverantören deltar i OpenAI:s program för
-  datadelning, så OpenAI kan spara förfrågningar och svar och använda dem för att utveckla och förbättra sina modeller enligt
-  sina egna villkor. Appen berättar detta och ber om ditt godkännande före din första AI-mix.
+  För att skapa en mix skickar Appen meningen du skriver (eller texten i ett förslag som du trycker på), tillsammans med namn, kategori, typ (kontinuerligt eller tillfälligt), taggar och Appens interna id för varje ljud på din enhet, samt Appens språk, till OpenAI:s API. Det omfattar ljud som du själv har lagt till, till exempel importerade filer och ljud som lagts till från Freesound: även deras namn, kategorier och taggar skickas. Själva ljudfilerna skickas aldrig. Din mening och namnen på dina ljud kan innehålla personuppgifter om du väljer att skriva in sådana, så skriv inte känslig information. Tjänsteleverantörens server skickar vidare förfrågan och sparar den inte. Tjänsteleverantören deltar i OpenAI:s program för datadelning, så OpenAI kan spara förfrågningar och svar och använda dem för att utveckla och förbättra sina modeller enligt sina egna villkor. Appen visar detta innan din text skickas: på Android som en notisrad som alltid syns under textfältet; på iOS som en dialogruta som ber om ditt godkännande före din första AI-mix.
 </p>
 
 <p><strong>Ljud på nätet (Freesound).</strong>
@@ -102,31 +98,24 @@
 </p>
 
 <p><strong>Användningsstatistik och kraschrapporter.</strong>
-  Vid första start frågar Appen om den får skicka anonym användningsstatistik och kraschrapporter via Google Firebase.
-  Om du tackar nej skickas ingenting. Om du tillåter det:
+  Appen visar på startskärmen ett kort som frågar om den får skicka anonym användningsstatistik och kraschrapporter via Google Firebase. Ingenting skickas förrän du har svarat. Om du tackar nej skickas ingenting. Om du tillåter det:
 </p>
 <ul>
   <li><strong>Firebase Analytics</strong> tar emot händelser som vilka skärmar som öppnas, vilket katalogljud som spelas och dess kategori,
     hur många ljud en sparad mix har, om en AI-förfrågan eller sökning lyckades och typen av fel, hur många sökresultat som hittades,
     typen av ett importerat ljud och intervallet för en sömntimers längd, tillsammans med ett Firebase-appinstans-ID. Den tar inte
-    emot det du skriver, söker eller importerar.</li>
+    emot det du skriver, söker eller importerar. Google härleder också en ungefärlig plats, till exempel din stad eller region, från din IP-adress; Applikationen själv frågar aldrig efter enhetens plats.</li>
   <li><strong>Firebase Crashlytics</strong> tar emot kraschrapporter och fångade fel med stackspårning, enhetsmodell och
     operativsystemversion.</li>
 </ul>
 <p>
   Du kan ändra ditt val när som helst under <em>Inställningar → Användningsdata och kraschrapporter</em>. Google sparar
-  Analytics-data i högst 14 månader. När detta skrivs används dessa tjänster bara i Android-versionen.
-</p>
-
-<p><strong>Dricks.</strong>
-  När Appen erbjuder valfri dricks är det engångsköp som hanteras av Google Play eller Apples App Store. Tjänsteleverantören får
-  bara en bekräftelse på att köpet gick igenom; den ser aldrig dina betalningsuppgifter. Dricks låser inte upp något.
+  Analytics-data i högst 2 månader. När detta skrivs används dessa tjänster bara i Android-versionen.
 </p>
 
 <h2>Vad som stannar på din enhet</h2>
 <ul>
-  <li><strong>Ljud som du importerar</strong> från dina filer stannar i Appens privata lagring. De laddas aldrig upp och ingår inte i
-    enhetens säkerhetskopior.</li>
+  <li><strong>Ljudfilerna för ljud som du importerar</strong> från dina filer stannar i Appens privata lagring. De laddas aldrig upp och ingår inte i enhetens säkerhetskopior. Bara uppgifter om dessa ljud, till exempel namn och kategori, kan lämna din enhet, och bara när du ber om en AI-mix (se ovan).</li>
   <li><strong>Sparade mixar, ditt bibliotek och nedladdade ljud</strong> sparas i Appens lagring på din enhet.</li>
   <li><strong>Inställningar</strong> (tema, språk, ditt val om användningsdata) sparas på enheten; på Android kan de ingå i din
     Google-säkerhetskopia, och det är de enda appdata som gör det.</li>
@@ -138,7 +127,6 @@
   <li><strong>OpenAI</strong> (AI-mix): <a href="https://openai.com/policies/privacy-policy">integritetspolicy</a></li>
   <li><strong>Freesound</strong>, drivs av Music Technology Group vid Universitat Pompeu Fabra (ljud på nätet): <a href="https://freesound.org/help/privacy/">integritetspolicy</a></li>
   <li><strong>Google</strong> (Firebase Analytics, Firebase Crashlytics, Play Integrity, Google Play): <a href="https://policies.google.com/privacy">integritetspolicy</a></li>
-  <li><strong>Apple</strong> (App Store-köp på iOS): <a href="https://www.apple.com/legal/privacy/">integritetspolicy</a></li>
   <li><strong>Cloudflare</strong> (server och innehållsleverans): <a href="https://www.cloudflare.com/privacypolicy/">integritetspolicy</a></li>
 </ul>
 <p>
@@ -150,7 +138,7 @@
 <h2>Rättslig grund (EES, Storbritannien och liknande lagar)</h2>
 <ul>
   <li>Användningsstatistik och kraschrapporter: ditt samtycke, som du kan återkalla i Inställningar.</li>
-  <li>AI-mix: ditt samtycke, som du ger i meddelandet före din första mix; du återkallar det genom att sluta använda AI-mixen.</li>
+  <li>AI-mix: ditt samtycke; Appen visar vad som skickas innan du skickar något (på iOS i en dialogruta före din första mix), och genom att skicka din text eller trycka på ett förslag samtycker du; du återkallar det genom att sluta använda AI-mixen.</li>
   <li>Nätsökning: att leverera funktionen du bad om.</li>
   <li>Installations-ID och Play Integrity: det berättigade intresset att förhindra missbruk av tjänsten.</li>
 </ul>

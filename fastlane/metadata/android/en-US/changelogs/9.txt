@@ -1,0 +1,7 @@
+A simpler way to relax: open the app and tap a scene.
+• Ready-made scenes for sleep, focus and unwinding
+• All built-in sounds now come with the app and play offline
+• The sleep timer lets the whole scene drift off, not just the volume
+• Your last scene is waiting when you come back
+• Three tabs instead of five: Scenes, Sounds and AI
+• The random mixer is gone; your saved mixes are now under Scenes

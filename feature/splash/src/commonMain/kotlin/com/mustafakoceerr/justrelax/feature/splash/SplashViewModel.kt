@@ -2,6 +2,7 @@ package com.mustafakoceerr.justrelax.feature.splash
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mustafakoceerr.justrelax.core.data.repository.AppSetupRepository
 import com.mustafakoceerr.justrelax.core.data.repository.ConsentRepository
 import com.mustafakoceerr.justrelax.core.data.repository.SoundRepository
 import com.mustafakoceerr.justrelax.core.model.ConsentStatus
@@ -23,6 +24,7 @@ class SplashViewModel(
     private val soundRepository: SoundRepository,
     private val starterPackInstaller: StarterPackInstaller,
     private val consentRepository: ConsentRepository,
+    private val appSetupRepository: AppSetupRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<SplashUiState>(SplashUiState.Loading)
@@ -40,7 +42,10 @@ class SplashViewModel(
             val remaining = MIN_SPLASH_DURATION - start.elapsedNow()
             if (remaining.isPositive()) delay(remaining)
 
-            _uiState.value = SplashUiState.Ready(needsConsent = consentRepository.consent.first() == ConsentStatus.UNKNOWN)
+            _uiState.value = SplashUiState.Ready(
+                needsConsent = consentRepository.consent.first() == ConsentStatus.UNKNOWN,
+                needsOnboarding = !appSetupRepository.isOnboardingDone.first(),
+            )
         }
     }
 

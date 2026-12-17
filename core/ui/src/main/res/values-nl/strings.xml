@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="save_mix_dialog_title">Mix opslaan</string>
-    <string name="save_mix_dialog_description">Geef deze mix een naam:</string>
-    <string name="save_mix_dialog_name_label">Mixnaam</string>
+    <string name="save_scene_dialog_title">Scène opslaan</string>
+    <string name="save_scene_dialog_description">Geef deze scène een naam:</string>
+    <string name="save_scene_dialog_name_label">Naam van de scène</string>
     <string name="save_mix_dialog_name_placeholder">bijv. Slaapmodus, Focus...</string>
     <string name="save_mix_dialog_name_error">Voer een naam in</string>
     <string name="action_save">Opslaan</string>
@@ -40,4 +40,23 @@
     <string name="duration_hour_short">u</string>
     <string name="duration_minute_short">min</string>
     <string name="duration_second_short">s</string>
+    <string name="preset_tent_rain">Tent in de regen</string>
+    <string name="preset_winter_sea">Winter op zee</string>
+    <string name="preset_snow_cabin">Hut in de sneeuwstorm</string>
+    <string name="preset_deep_sleep">Diepe slaap</string>
+    <string name="preset_river_night">Rivier bij nacht</string>
+    <string name="preset_night_drive">Nachtrit in de regen</string>
+    <string name="preset_lullaby">Wiegenlied</string>
+    <string name="preset_rainy_cafe">Café in de regen</string>
+    <string name="preset_night_library">Bibliotheek bij nacht</string>
+    <string name="preset_night_train">Nachttrein</string>
+    <string name="preset_night_flight">Nachtvlucht</string>
+    <string name="preset_lofi_study">Lo-fi studeerkamer</string>
+    <string name="preset_late_office">Laat op kantoor</string>
+    <string name="preset_summer_camp">Zomeravond bij het kampvuur</string>
+    <string name="preset_beach_morning">Ochtend op het strand</string>
+    <string name="preset_forest_creek">Bosbeek</string>
+    <string name="preset_rain_piano">Piano in de regen</string>
+    <string name="preset_waterfall_meadow">Bij de waterval</string>
+    <string name="preset_meditation">Meditatie</string>
 </resources>

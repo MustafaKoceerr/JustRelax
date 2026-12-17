@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="saved_empty_description">¿Te gusta una escena? Guárdala mientras suena y te esperará aquí.</string>
+    <string name="saved_empty_title">Aún no hay registros</string>
+    <string name="saved_mix_metadata">%1$d sonidos • %2$s</string>
+    <string name="saved_screen_title">Mezclas guardadas</string>
+    <string name="action_create_new_mix">Crear nueva mezcla</string>
+    <string name="action_undo">Deshacer</string>
+    <string name="msg_mix_deleted">Mezcla eliminada</string>
+    <string name="err_play_mix_failed">No se pudo reproducir la mezcla</string>
+    <string name="saved_detail_placeholder">Elige una mezcla guardada para ver sus sonidos.</string>
+</resources>

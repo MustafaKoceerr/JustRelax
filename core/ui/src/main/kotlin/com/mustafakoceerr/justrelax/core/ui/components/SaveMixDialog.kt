@@ -83,7 +83,7 @@ fun SaveMixDialog(
                         )
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
-                            text = stringResource(R.string.save_mix_dialog_title),
+                            text = stringResource(R.string.save_scene_dialog_title),
                             style = MaterialTheme.typography.headlineSmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -92,7 +92,7 @@ fun SaveMixDialog(
                     Spacer(modifier = Modifier.height(16.dp))
 
                     Text(
-                        text = stringResource(R.string.save_mix_dialog_description),
+                        text = stringResource(R.string.save_scene_dialog_description),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.fillMaxWidth()
@@ -106,7 +106,7 @@ fun SaveMixDialog(
                             nameField = it
                             if (isError) isError = false
                         },
-                        label = { Text(stringResource(R.string.save_mix_dialog_name_label)) },
+                        label = { Text(stringResource(R.string.save_scene_dialog_name_label)) },
                         placeholder = { Text(stringResource(R.string.save_mix_dialog_name_placeholder)) },
                         singleLine = true,
                         isError = isError,

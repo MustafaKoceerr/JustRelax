@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting_morning">God morgon</string>
+    <string name="home_greeting_afternoon">God eftermiddag</string>
+    <string name="home_greeting_evening">God kväll</string>
+    <string name="home_greeting_night">En lugn natt</string>
+    <string name="home_action_settings">Inställningar</string>
+    <string name="home_section_yours">Dina scener</string>
+    <string name="home_mood_sleep">Sömn</string>
+    <string name="home_mood_focus">Fokus</string>
+    <string name="home_mood_unwind">Varva ner</string>
+    <string name="home_state_playing">Spelas</string>
+    <string name="home_state_paused">Pausad</string>
+    <string name="home_state_preparing">Förbereds…</string>
+    <string name="home_action_play">Spela</string>
+    <string name="home_action_pause">Pausa</string>
+    <string name="home_action_resume">Fortsätt</string>
+    <string name="home_play_failed">Scenen kunde inte starta. Försök igen.</string>
+    <string name="home_scene_deleted">”%1$s” borttagen</string>
+    <string name="home_action_undo">Ångra</string>
+    <string name="home_more_options">Fler alternativ för %1$s</string>
+    <string name="home_action_delete">Ta bort</string>
+    <string name="onboarding_skip">Hoppa över</string>
+    <string name="onboarding_next">Nästa</string>
+    <string name="onboarding_page">Sida %1$d av %2$d</string>
+    <string name="onboarding_scenes_title">Tryck på en scen och slappna av</string>
+    <string name="onboarding_scenes_body">Regn mot ett tält, ett nattåg, ett lugnt kafé. De spelas utan internet och med skärmen av.</string>
+    <string name="onboarding_mix_title">Gör den till din</string>
+    <string name="onboarding_mix_body">Välj hur högt varje ljud är och hur ofta det hörs. Spara som din egen scen.</string>
+    <string name="onboarding_choice_title">Vad behöver du just nu?</string>
+    <string name="onboarding_choice_body">Välj en så börjar den spela. Ställ gärna in sömntimern, så tonar ljuden långsamt ut.</string>
+    <string name="onboarding_browse">Bara titta runt</string>
+</resources>

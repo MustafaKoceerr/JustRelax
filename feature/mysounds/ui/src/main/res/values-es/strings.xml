@@ -6,7 +6,7 @@
     <string name="mysounds_import">Importar archivo</string>
     <string name="mysounds_import_failed">No se pudo abrir este archivo.</string>
     <string name="mysounds_delete_title">¿Eliminar este sonido?</string>
-    <string name="mysounds_delete_text">%1$s se eliminará de tu biblioteca y de tus mezclas guardadas.</string>
+    <string name="mysounds_delete_from_scenes_text">%1$s se eliminará de tu biblioteca y de tus escenas guardadas.</string>
     <string name="mysounds_kind_bed">Bucle</string>
     <string name="mysounds_kind_event">Puntual</string>
     <string name="mysounds_kind_bed_hint">Suena de forma continua de fondo, como la lluvia.</string>
@@ -16,7 +16,6 @@
     <string name="mysounds_drag_hint">Arrastra los controles para elegir la parte que quieres conservar.</string>
     <string name="mysounds_selection">%1$s – %2$s · %3$s</string>
     <string name="mysounds_name">Nombre</string>
-    <string name="mysounds_category">Categoría</string>
     <string name="mysounds_icon">Icono</string>
     <string name="mysounds_save">Guardar en la biblioteca</string>
     <string name="mysounds_save_failed">No se pudo guardar el sonido. Inténtalo de nuevo.</string>
@@ -26,4 +25,9 @@
     <string name="mysounds_problem_too_long_for_event">Un sonido puntual puede durar hasta 10 segundos.</string>
     <string name="mysounds_problem_outside_file">La selección está fuera del archivo.</string>
     <string name="mysounds_search_online">Buscar en Freesound</string>
+    <string name="mysounds_choice_bed">Suena sin parar</string>
+    <string name="mysounds_choice_event">Suena de vez en cuando</string>
+    <string name="mysounds_optional">Opcional</string>
+    <string name="mysounds_event_frequency_hint">Mientras suena, elige en su tarjeta cada cuánto: poco, normal o a menudo.</string>
+    <string name="mysounds_icon_change">Cambiar</string>
 </resources>

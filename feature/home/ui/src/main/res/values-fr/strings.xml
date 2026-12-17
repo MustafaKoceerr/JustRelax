@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting_morning">Bonjour</string>
+    <string name="home_greeting_afternoon">Bon après-midi</string>
+    <string name="home_greeting_evening">Bonsoir</string>
+    <string name="home_greeting_night">Une nuit paisible</string>
+    <string name="home_action_settings">Paramètres</string>
+    <string name="home_section_yours">Tes scènes</string>
+    <string name="home_mood_sleep">Sommeil</string>
+    <string name="home_mood_focus">Concentration</string>
+    <string name="home_mood_unwind">Détente</string>
+    <string name="home_state_playing">En lecture</string>
+    <string name="home_state_paused">En pause</string>
+    <string name="home_state_preparing">Préparation…</string>
+    <string name="home_action_play">Lire</string>
+    <string name="home_action_pause">Pause</string>
+    <string name="home_action_resume">Reprendre</string>
+    <string name="home_play_failed">Impossible de lancer cette scène. Réessaie.</string>
+    <string name="home_scene_deleted">« %1$s » supprimée</string>
+    <string name="home_action_undo">Annuler</string>
+    <string name="home_more_options">Plus d’options pour %1$s</string>
+    <string name="home_action_delete">Supprimer</string>
+    <string name="onboarding_skip">Passer</string>
+    <string name="onboarding_next">Suivant</string>
+    <string name="onboarding_page">Page %1$d sur %2$d</string>
+    <string name="onboarding_scenes_title">Touche une scène et détends-toi</string>
+    <string name="onboarding_scenes_body">La pluie sur une tente, un train de nuit, un café tranquille. Elles jouent sans internet et écran éteint.</string>
+    <string name="onboarding_mix_title">Fais-en la tienne</string>
+    <string name="onboarding_mix_body">Choisis le volume de chaque son et sa fréquence. Enregistre le tout comme ta propre scène.</string>
+    <string name="onboarding_choice_title">De quoi as-tu besoin maintenant ?</string>
+    <string name="onboarding_choice_body">Choisis, et la lecture commence. Si tu veux, règle le minuteur de sommeil : les sons s’éteignent doucement.</string>
+    <string name="onboarding_browse">Juste jeter un œil</string>
+</resources>
