@@ -43,16 +43,13 @@ Review pages are written to `screens/out/` (git-ignored):
 
 ## Retaking the captures
 
-The captures come from the Pixel_8a (1080×2400) and Pixel_Tablet (2560×1600, landscape) emulators.
+The captures are 1080×2400 (phone, `adb shell wm size 1080x2400`) and 2560×1600 (tablet, landscape).
 Run one emulator at a time and use a debug build; it carries the same bundled sound pack as a
 release build, so all built-in sounds appear. The device setup:
 
 - dark theme: `adb shell cmd uimode night yes`;
 - English;
-- SystemUI demo mode, with the clock at 9:41 and full battery and signal.
+- the device clock at 22:15 (`adb root`, `adb shell date`), so that Scenes opens with the Sleep group;
+- SystemUI demo mode, with the clock at 22:15 and full battery and Wi-Fi.
 
-On the timer slide, the demo clock is set to the device's real time so that it matches the timer's
-end time.
-
-AI and Discover need the local API proxy: `npm run dev` in `server/api-proxy`, then
-`adb reverse tcp:8787 tcp:8787`.
+The AI slide shows a sentence before it is sent, so no capture needs the API proxy.
