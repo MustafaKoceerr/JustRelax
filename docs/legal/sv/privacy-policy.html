@@ -26,7 +26,7 @@
 <ul>
   <li>Inget konto och ingen registrering. Ingen reklam och inget annons-ID.</li>
   <li>Användningsstatistik och kraschrapporter (Google Firebase) skickas <strong>bara om du tillåter det</strong>, och du kan stänga av det när som helst i Inställningar.</li>
-  <li>Om du använder AI-mixen skickas din text och namnen på dina ljud till OpenAI; Appen visar detta innan något skickas. Om du söker efter ljud på nätet skickas din sökning till Freesound.</li>
+  <li>Om du använder AI-mixen skickas din text och namnen på dina ljud till OpenAI, som kan använda dem för att förbättra sina modeller; Appen visar detta innan något skickas. Om du söker efter ljud på nätet skickas din sökning till Freesound.</li>
   <li>Ljudfilerna för ljud som du importerar från dina egna filer lämnar aldrig din enhet (bara uppgifter om dem, till exempel namn och kategori, skickas, och bara med en AI-mixförfrågan).</li>
   <li>Tjänsteleverantören säljer inte dina uppgifter och lagrar inga personuppgifter på sina egna servrar.</li>
 </ul>
@@ -74,7 +74,7 @@
 <h2>Detaljer</h2>
 
 <p><strong>AI-mix.</strong>
-  För att skapa en mix skickar Appen meningen du skriver (eller texten i ett förslag som du trycker på), tillsammans med namn, kategori, typ (kontinuerligt eller tillfälligt), taggar och Appens interna id för varje ljud på din enhet, samt Appens språk, till OpenAI:s API. Det omfattar ljud som du själv har lagt till, till exempel importerade filer och ljud som lagts till från Freesound: även deras namn, kategorier och taggar skickas. Själva ljudfilerna skickas aldrig. Din mening och namnen på dina ljud kan innehålla personuppgifter om du väljer att skriva in sådana, så skriv inte känslig information. Tjänsteleverantörens server skickar vidare förfrågan och sparar den inte. Appen visar detta innan din text skickas: på Android som en notisrad som alltid syns under textfältet; på iOS som en dialogruta som ber om ditt godkännande före din första AI-mix. Tjänsteleverantören har inte tillåtit OpenAI att använda dessa uppgifter för att förbättra sina modeller. OpenAI kan spara förfrågningar och svar, normalt i högst 30 dagar, för att upptäcka missbruk av sin tjänst, enligt sina egna villkor.
+  För att skapa en mix skickar Appen meningen du skriver (eller texten i ett förslag som du trycker på), tillsammans med namn, kategori, typ (kontinuerligt eller tillfälligt), taggar och Appens interna id för varje ljud på din enhet, samt Appens språk, till OpenAI:s API. Det omfattar ljud som du själv har lagt till, till exempel importerade filer och ljud som lagts till från Freesound: även deras namn, kategorier och taggar skickas. Själva ljudfilerna skickas aldrig. Din mening och namnen på dina ljud kan innehålla personuppgifter om du väljer att skriva in sådana, så skriv inte känslig information. Tjänsteleverantörens server skickar vidare förfrågan och sparar den inte. Tjänsteleverantören deltar i OpenAI:s program för datadelning, så OpenAI kan spara förfrågningar och svar och använda dem för att utveckla och förbättra sina modeller enligt sina egna villkor. Appen visar detta innan din text skickas: på Android som en notisrad som alltid syns under textfältet; på iOS som en dialogruta som ber om ditt godkännande före din första AI-mix.
 </p>
 
 <p><strong>Ljud på nätet (Freesound).</strong>
@@ -131,13 +131,14 @@
 </ul>
 <p>
   Dessa leverantörer behandlar uppgifter för Tjänsteleverantörens räkning eller för att leverera funktionen du bad om, och kan göra
-  det utanför ditt land. Tjänsteleverantören säljer inte dina uppgifter och delar dem inte för reklam.
+  det utanför ditt land. OpenAI kan dessutom använda förfrågningar från AI-mixen för att förbättra sina egna modeller, som beskrivs
+  ovan. Tjänsteleverantören säljer inte dina uppgifter och delar dem inte för reklam.
 </p>
 
 <h2>Rättslig grund (EES, Storbritannien och liknande lagar)</h2>
 <ul>
   <li>Användningsstatistik och kraschrapporter: ditt samtycke, som du kan återkalla i Inställningar.</li>
-  <li>AI-mix: att leverera funktionen du bad om.</li>
+  <li>AI-mix: ditt samtycke; Appen visar vad som skickas innan du skickar något (på iOS i en dialogruta före din första mix), och genom att skicka din text eller trycka på ett förslag samtycker du; du återkallar det genom att sluta använda AI-mixen.</li>
   <li>Nätsökning: att leverera funktionen du bad om.</li>
   <li>Installations-ID och Play Integrity: det berättigade intresset att förhindra missbruk av tjänsten.</li>
 </ul>

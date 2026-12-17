@@ -17,7 +17,7 @@
     <string name="err_ai_busy">Trop de demandes. Attends une minute et réessaie.</string>
     <string name="err_ai_unverified">Cette copie de l’app n’a pas pu être vérifiée. Installe Just Relax depuis la boutique officielle pour utiliser l’IA.</string>
     <string name="err_ai_unavailable">L’IA ne répond pas pour le moment. Réessaie plus tard.</string>
-    <string name="ai_data_notice_line">Ce que vous écrivez et les noms de vos sons sont envoyés à OpenAI.</string>
+    <string name="ai_data_notice_line">Ce que vous écrivez et les noms de vos sons sont envoyés à OpenAI et peuvent servir à améliorer ses modèles.</string>
     <string name="ai_data_notice_link">Confidentialité</string>
     <string name="ai_scene_greeting_body">Décrivez un lieu, un moment ou une sensation : une scène est créée avec vos sons.</string>
     <string name="ai_suggestion_fireplace">Au coin du feu avec un chat</string>

@@ -17,7 +17,7 @@
     <string name="err_ai_busy">Te veel verzoeken. Wacht een minuut en probeer het opnieuw.</string>
     <string name="err_ai_unverified">Deze kopie van de app kon niet worden geverifieerd. Installeer Just Relax via de officiële appwinkel om de AI te gebruiken.</string>
     <string name="err_ai_unavailable">De AI reageert nu niet. Probeer het later opnieuw.</string>
-    <string name="ai_data_notice_line">Wat je schrijft en de namen van je geluiden worden naar OpenAI gestuurd.</string>
+    <string name="ai_data_notice_line">Wat je schrijft en de namen van je geluiden worden naar OpenAI gestuurd en kunnen worden gebruikt om zijn modellen te verbeteren.</string>
     <string name="ai_data_notice_link">Privacy</string>
     <string name="ai_scene_greeting_body">Beschrijf een plek, een moment of een gevoel, en er ontstaat een scène met je geluiden.</string>
     <string name="ai_suggestion_fireplace">Bij de haard met een kat</string>

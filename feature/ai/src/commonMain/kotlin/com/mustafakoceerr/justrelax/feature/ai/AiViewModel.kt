@@ -79,7 +79,7 @@ class AiViewModel(
 
     /**
      * Generates a mix for the current prompt. The first time, the user is told that the prompt
-     * goes to OpenAI, and nothing is sent until they agree.
+     * goes to OpenAI, which may use it to improve its models, and nothing is sent until they agree.
      */
     fun generateMix() {
         if (screenState.value.prompt.isBlank()) return

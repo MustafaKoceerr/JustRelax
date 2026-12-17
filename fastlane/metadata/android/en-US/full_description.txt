@@ -24,6 +24,6 @@ ADD YOUR OWN SOUNDS
 
 DESCRIBE A MOMENT
 • Write a place or a feeling, and AI builds a scene from your sounds
-• What you write and the names of your sounds are sent to OpenAI for this. The app tells you before you send.
+• What you write and the names of your sounds are sent to OpenAI for this, and OpenAI may use them to improve its models. The app tells you before you send.
 
 No ads, no subscription and no account.

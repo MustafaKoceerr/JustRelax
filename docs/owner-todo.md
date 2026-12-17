@@ -3,7 +3,7 @@
 Claude'un tek başına yapamadığı işler, yalnızca hâlâ açık olanlar. Bir iş bitince satırı sil. Şifre, anahtar ya da e-posta yazma.
 
 ## 1. 4.0.0 için, sırayla
-- [ ] **OpenAI paylaşımını kapat.** platform.openai.com → *Settings → Organization → Data controls → Sharing* → "Share inputs and outputs with OpenAI" → **Disabled**. Uygulamadaki satır, gizlilik politikası ve veri güvenliği cevapları kapalı olduğunu varsayar; kapatmadan yayınlama. Ücretsiz günlük kota gider, aylık 5 $ sınır durur.
+- [ ] **OpenAI paylaşımını kontrol et.** platform.openai.com → *Settings → Organization → Data controls → Sharing*: "Share inputs and outputs with OpenAI" **açık** kalsın (ücretsiz günlük kota için), mümkünse yalnızca JustRelax'ın projesinde. Sayfada "You're eligible for free daily usage" yazmalı ve hesapta artı bakiye olmalı. Uygulamadaki satır, gizlilik politikası ve veri güvenliği cevapları açık olduğunu varsayar.
 - [ ] **Anahtarları gir.** `docs/RELEASING.md`'deki `local.properties` satırları: yükleme anahtarı, Integrity proje numarası, Play servis hesabı dosyası.
 - [ ] Cloud Console'da `gen-lang-client-0305505013` projesinde **Google Play Integrity API**'nin açık olduğunu kontrol et.
 - [ ] **Mağaza görsellerini ve metinlerini onayla.** `fastlane/metadata/android/` altında. Eski açıklama uygulamada olmayan şeyler vaat ediyordu (rehberli meditasyon, nefes egzersizi, özel frekanslar); yenisi yalnızca var olanları anlatır.

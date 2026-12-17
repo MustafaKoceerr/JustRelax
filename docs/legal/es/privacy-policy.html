@@ -27,7 +27,7 @@
 <ul>
   <li>Sin cuenta ni registro. Sin anuncios y sin identificador de publicidad.</li>
   <li>Las estadísticas de uso y los informes de fallos (Google Firebase) se envían <strong>solo si lo permites</strong>, y puedes desactivarlos en cualquier momento en Ajustes.</li>
-  <li>Si usas la mezcla con IA, tu texto y los nombres de tus sonidos van a OpenAI; la Aplicación te lo muestra antes de enviar nada. Si buscas sonidos en internet, tu búsqueda va a Freesound.</li>
+  <li>Si usas la mezcla con IA, tu texto y los nombres de tus sonidos van a OpenAI, que puede usarlos para mejorar sus modelos; la Aplicación te lo muestra antes de enviar nada. Si buscas sonidos en internet, tu búsqueda va a Freesound.</li>
   <li>Los archivos de audio de los sonidos que importas desde tus propios archivos nunca salen de tu dispositivo (solo se envía información sobre ellos, como su nombre y categoría, y únicamente con una solicitud de mezcla con IA).</li>
   <li>El Proveedor del servicio no vende tus datos y no guarda datos personales en sus propios servidores.</li>
 </ul>
@@ -75,7 +75,7 @@
 <h2>Detalles</h2>
 
 <p><strong>Mezcla con IA.</strong>
-  Para crear una mezcla, la Aplicación envía la frase que escribes (o el texto de una sugerencia que tocas), junto con el nombre, la categoría, el tipo (continuo o esporádico), las etiquetas y el ID interno de cada sonido que hay en tu dispositivo, y el idioma de la Aplicación, a la API de OpenAI. Esto incluye los sonidos que añadiste tú, como archivos importados o sonidos añadidos desde Freesound: también se envían sus nombres, categorías y etiquetas. Los archivos de sonido en sí nunca se envían. Tu frase y los nombres de tus sonidos pueden contener información personal si decides incluirla, así que no escribas información sensible. El servidor del Proveedor del servicio reenvía la solicitud y no la guarda. La Aplicación te lo muestra antes de enviar tu texto: en Android, como una línea de aviso siempre visible bajo el cuadro de texto; en iOS, como un cuadro de diálogo que pide tu conformidad antes de tu primera mezcla con IA. El Proveedor del servicio no ha autorizado a OpenAI a usar estos datos para mejorar sus modelos. OpenAI puede conservar las solicitudes y respuestas, normalmente hasta 30 días, para detectar abusos de su servicio, según sus propias condiciones.
+  Para crear una mezcla, la Aplicación envía la frase que escribes (o el texto de una sugerencia que tocas), junto con el nombre, la categoría, el tipo (continuo o esporádico), las etiquetas y el ID interno de cada sonido que hay en tu dispositivo, y el idioma de la Aplicación, a la API de OpenAI. Esto incluye los sonidos que añadiste tú, como archivos importados o sonidos añadidos desde Freesound: también se envían sus nombres, categorías y etiquetas. Los archivos de sonido en sí nunca se envían. Tu frase y los nombres de tus sonidos pueden contener información personal si decides incluirla, así que no escribas información sensible. El servidor del Proveedor del servicio reenvía la solicitud y no la guarda. El Proveedor del servicio participa en el programa de intercambio de datos de OpenAI, por lo que OpenAI puede conservar las solicitudes y respuestas y usarlas para desarrollar y mejorar sus modelos, según sus propias condiciones. La Aplicación te lo muestra antes de enviar tu texto: en Android, como una línea de aviso siempre visible bajo el cuadro de texto; en iOS, como un cuadro de diálogo que pide tu conformidad antes de tu primera mezcla con IA.
 </p>
 
 <p><strong>Sonidos en internet (Freesound).</strong>
@@ -133,13 +133,14 @@
 </ul>
 <p>
   Estos proveedores tratan los datos en nombre del Proveedor del servicio o para ofrecer la función que pediste, y pueden hacerlo
-  fuera de tu país. El Proveedor del servicio no vende tus datos ni los comparte con fines publicitarios.
+  fuera de tu país. Además, OpenAI puede usar las solicitudes de mezcla con IA para mejorar sus propios modelos, como se describe
+  arriba. El Proveedor del servicio no vende tus datos ni los comparte con fines publicitarios.
 </p>
 
 <h2>Base legal (EEE, Reino Unido y leyes similares)</h2>
 <ul>
   <li>Estadísticas de uso e informes de fallos: tu consentimiento, que puedes retirar en Ajustes.</li>
-  <li>Mezcla con IA: ofrecer la función que pediste.</li>
+  <li>Mezcla con IA: tu consentimiento; la Aplicación muestra qué se envía antes de que envíes nada (en iOS, en un cuadro de diálogo antes de tu primera mezcla) y al enviar tu texto o tocar una sugerencia das tu conformidad; puedes retirarlo dejando de usar la mezcla con IA.</li>
   <li>Búsqueda en internet: ofrecer la función que pediste.</li>
   <li>Identificador de instalación y Play Integrity: el interés legítimo de evitar el abuso del servicio.</li>
 </ul>
