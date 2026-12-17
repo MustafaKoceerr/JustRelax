@@ -4539,7 +4539,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Asla içermez: yazdığın ya da aradığın hiçbir şey, ve eklediğin sesler."
+            "value" : "Asla gönderilmez: yazdıkların, aramaların ve eklediğin sesler."
           }
         }
       }
