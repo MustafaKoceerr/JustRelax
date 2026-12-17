@@ -44,10 +44,8 @@ Review pages are written to `screens/out/` (git-ignored):
 ## Retaking the captures
 
 The captures come from the Pixel_8a (1080×2400) and Pixel_Tablet (2560×1600, landscape) emulators.
-Run one emulator at a time and use a debug build pointed at the CDN catalog, so all built-in sounds
-appear. To do that, comment out the `AssetSoundCatalog` line in
-`androidApp/src/debug/.../di/BuildTypeModule.kt` for the session, and don't commit the change. The
-device setup:
+Run one emulator at a time and use a debug build; it carries the same bundled sound pack as a
+release build, so all built-in sounds appear. The device setup:
 
 - dark theme: `adb shell cmd uimode night yes`;
 - English;

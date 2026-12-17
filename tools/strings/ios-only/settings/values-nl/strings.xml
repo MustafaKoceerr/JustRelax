@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_all_completed_title">Bibliotheek voltooid</string>
+    <string name="download_all_subtitle_recommended">Aanbevolen voor een ononderbroken ervaring.</string>
+    <string name="download_all_title">Alle geluiden downloaden</string>
+    <string name="download_progress">Downloaden… %1$d%%</string>
+    <string name="section_sounds">Geluiden</string>
+    <string name="settings_my_sounds_title">Mijn geluiden</string>
+    <string name="settings_my_sounds_subtitle">Je eigen bestanden en vondsten van Freesound</string>
+    <string name="consent_later_hint">Je kunt dit altijd wijzigen in Instellingen.</string>
+</resources>

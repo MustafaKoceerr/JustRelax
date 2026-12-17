@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="msg_mix_saved_success">Mix \"%1$s\" salvato correttamente!</string>
-    <string name="err_mix_save_empty_name">Il nome del mix non può essere vuoto.</string>
-    <string name="err_mix_save_name_exists">Esiste già un mix con questo nome.</string>
+    <string name="msg_scene_saved">Scena “%1$s” salvata</string>
+    <string name="err_scene_save_empty_name">Il nome della scena non può essere vuoto.</string>
+    <string name="err_scene_save_name_exists">Hai già una scena con questo nome.</string>
     <string name="err_mix_save_no_sound">Non ci sono suoni in riproduzione da salvare.</string>
     <string name="err_mix_save_failed">Si è verificato un errore imprevisto.</string>
     <string name="scene_panel_title">La tua scena</string>
-    <string name="scene_empty">Tocca i suoni nella libreria per creare la tua scena.</string>
     <string name="action_stop_all">Ferma tutto</string>
     <string name="action_save_scene">Salva</string>
-    <string name="scene_timer_custom">Altro…</string>
-    <string name="scene_timer_change">Modifica</string>
-    <string name="scene_timer_ends_in">Si spegne tra %1$s</string>
     <string name="scene_timer_chip">Sonno</string>
-    <string name="scene_timer_hint">Alla fine i suoni sfumano dolcemente</string>
+    <string name="scene_panel_empty">Scegli una scena in Scene o tocca i suoni in Suoni per iniziare.</string>
+    <string name="scene_timer_other">Altro</string>
+    <string name="scene_timer_minutes_label">Minuti</string>
+    <string name="scene_timer_minutes_hint">Da 1 a 720 minuti</string>
+    <string name="scene_timer_start">Avvia</string>
+    <string name="scene_timer_set_cd">Avvia il timer del sonno per %1$s</string>
+    <string name="scene_timer_add_cd">Aggiungi %1$s al timer del sonno</string>
+    <string name="scene_timer_cancel_cd">Annulla il timer del sonno</string>
+    <string name="scene_timer_left_cd">Timer del sonno, mancano %1$s</string>
+    <string name="scene_timer_fade_info">Negli ultimi minuti la scena si spegne lentamente.</string>
 </resources>

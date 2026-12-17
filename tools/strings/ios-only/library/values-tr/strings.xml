@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="greeting_morning">Günaydın</string>
+    <string name="greeting_afternoon">Tünaydın</string>
+    <string name="greeting_evening">İyi akşamlar</string>
+    <string name="greeting_night">Sakin bir gece</string>
+</resources>

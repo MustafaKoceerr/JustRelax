@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting_morning">Buongiorno</string>
+    <string name="home_greeting_afternoon">Buon pomeriggio</string>
+    <string name="home_greeting_evening">Buonasera</string>
+    <string name="home_greeting_night">Una notte tranquilla</string>
+    <string name="home_action_settings">Impostazioni</string>
+    <string name="home_section_yours">Le tue scene</string>
+    <string name="home_mood_sleep">Sonno</string>
+    <string name="home_mood_focus">Concentrazione</string>
+    <string name="home_mood_unwind">Relax</string>
+    <string name="home_state_playing">In riproduzione</string>
+    <string name="home_state_paused">In pausa</string>
+    <string name="home_state_preparing">Preparazione…</string>
+    <string name="home_action_play">Riproduci</string>
+    <string name="home_action_pause">Pausa</string>
+    <string name="home_action_resume">Riprendi</string>
+    <string name="home_play_failed">Impossibile avviare questa scena. Riprova.</string>
+    <string name="home_scene_deleted">“%1$s” eliminata</string>
+    <string name="home_action_undo">Annulla</string>
+    <string name="home_more_options">Altre opzioni per %1$s</string>
+    <string name="home_action_delete">Elimina</string>
+</resources>

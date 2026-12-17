@@ -6,7 +6,7 @@
     <string name="mysounds_import">Importer un fichier</string>
     <string name="mysounds_import_failed">Impossible d’ouvrir ce fichier.</string>
     <string name="mysounds_delete_title">Supprimer ce son ?</string>
-    <string name="mysounds_delete_text">%1$s sera retiré de votre bibliothèque et de vos mix enregistrés.</string>
+    <string name="mysounds_delete_from_scenes_text">%1$s sera retiré de ta bibliothèque et de tes scènes enregistrées.</string>
     <string name="mysounds_kind_bed">Boucle</string>
     <string name="mysounds_kind_event">Ponctuel</string>
     <string name="mysounds_kind_bed_hint">Joue en continu en arrière-plan, comme la pluie.</string>
@@ -16,7 +16,6 @@
     <string name="mysounds_drag_hint">Faites glisser les poignées pour choisir la partie à garder.</string>
     <string name="mysounds_selection">%1$s – %2$s · %3$s</string>
     <string name="mysounds_name">Nom</string>
-    <string name="mysounds_category">Catégorie</string>
     <string name="mysounds_icon">Icône</string>
     <string name="mysounds_save">Enregistrer dans la bibliothèque</string>
     <string name="mysounds_save_failed">Le son n’a pas pu être enregistré. Réessayez.</string>
@@ -26,4 +25,9 @@
     <string name="mysounds_problem_too_long_for_event">Un son ponctuel peut durer jusqu’à 10 secondes.</string>
     <string name="mysounds_problem_outside_file">La sélection est en dehors du fichier.</string>
     <string name="mysounds_search_online">Rechercher sur Freesound</string>
+    <string name="mysounds_choice_bed">Joue en continu</string>
+    <string name="mysounds_choice_event">Joue de temps en temps</string>
+    <string name="mysounds_optional">Facultatif</string>
+    <string name="mysounds_event_frequency_hint">Pendant qu\'il joue, règle la fréquence sur sa carte : rare, normale ou fréquente.</string>
+    <string name="mysounds_icon_change">Modifier</string>
 </resources>

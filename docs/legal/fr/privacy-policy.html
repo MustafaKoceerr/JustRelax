@@ -15,7 +15,7 @@
 <body>
 
 <h1>Politique de confidentialité</h1>
-<p class="muted">Date d’entrée en vigueur : 2026-10-18</p>
+<p class="muted">Date d’entrée en vigueur : 2026-12-17</p>
 
 <p>
   Cette Politique de confidentialité s’applique à l’application mobile JustRelax (l’« Application »), créée et fournie par
@@ -27,8 +27,8 @@
 <ul>
   <li>Aucun compte ni inscription. Aucune publicité et aucun identifiant publicitaire.</li>
   <li>Les statistiques d’utilisation et les rapports de plantage (Google Firebase) ne sont envoyés <strong>que si vous l’autorisez</strong>, et vous pouvez les désactiver à tout moment dans les Paramètres.</li>
-  <li>Si vous utilisez le mix par IA, votre texte est envoyé à OpenAI, qui peut l’utiliser pour améliorer ses modèles ; l’Application vous le demande avant votre premier mix. Si vous recherchez des sons en ligne, votre recherche est envoyée à Freesound.</li>
-  <li>Les sons que vous importez depuis vos propres fichiers ne quittent jamais votre appareil.</li>
+  <li>Si vous utilisez le mix par IA, votre texte et les noms de vos sons sont envoyés à OpenAI, qui peut les utiliser pour améliorer ses modèles ; l’Application vous le montre avant d’envoyer quoi que ce soit. Si vous recherchez des sons en ligne, votre recherche est envoyée à Freesound.</li>
+  <li>Les fichiers audio des sons que vous importez depuis vos propres fichiers ne quittent jamais votre appareil (seules des informations à leur sujet, comme leur nom et leur catégorie, sont envoyées, et uniquement avec une demande de mix par IA).</li>
   <li>Le Fournisseur ne vend pas vos données et ne conserve aucune donnée personnelle sur ses propres serveurs.</li>
 </ul>
 
@@ -36,7 +36,7 @@
 <table>
   <tr><th>Quoi</th><th>Où</th><th>Quand</th></tr>
   <tr>
-    <td>Le texte que vous saisissez pour un mix par IA, ainsi que les noms, catégories et étiquettes des sons que vous avez téléchargés</td>
+    <td>Le texte que vous saisissez pour un mix par IA (ou le texte d’une suggestion que vous touchez) ; pour chaque son présent sur votre appareil, y compris ceux que vous avez ajoutés vous-même, son nom, sa catégorie, son type (continu ou occasionnel), ses étiquettes et son identifiant interne à l’Application ; et la langue de l’Application. Les fichiers audio eux-mêmes ne sont pas envoyés</td>
     <td>OpenAI, via le serveur du Fournisseur (<code>api.mustafakoceerr.com</code>)</td>
     <td>Uniquement lorsque vous demandez un mix par IA</td>
   </tr>
@@ -56,9 +56,9 @@
     <td>Lorsque le mix par IA ou la recherche en ligne ouvre une session, au plus environ une fois par heure</td>
   </tr>
   <tr>
-    <td>Les requêtes de fichiers audio et du catalogue de sons</td>
+    <td>Les requêtes du catalogue de sons et de fichiers audio (iOS uniquement ; sous Android, les sons sont fournis dans l’Application et ne sont pas téléchargés)</td>
     <td>Le réseau de diffusion de contenu du Fournisseur (<code>cdn.mustafakoceerr.com</code>, Cloudflare)</td>
-    <td>Lorsque des sons sont listés ou téléchargés</td>
+    <td>Lorsque des sons sont listés ou téléchargés sous iOS</td>
   </tr>
   <tr>
     <td>Les événements d’utilisation et l’identifiant d’instance d’application Firebase</td>
@@ -75,12 +75,7 @@
 <h2>Détails</h2>
 
 <p><strong>Mix par IA.</strong>
-  Pour créer un mix, l’Application envoie la phrase que vous écrivez, avec les noms, catégories et étiquettes de vos sons
-  téléchargés, à l’API d’OpenAI. Votre phrase peut contenir des informations personnelles si vous choisissez d’en inclure ;
-  n’y écrivez donc pas d’informations sensibles. Le serveur du Fournisseur transmet la requête et ne la conserve pas. Le
-  Fournisseur participe au programme de partage de données d’OpenAI ; OpenAI peut donc conserver les requêtes et les réponses
-  et les utiliser pour développer et améliorer ses modèles, selon ses propres conditions. L’Application vous en informe et vous
-  demande votre accord avant votre premier mix par IA.
+  Pour créer un mix, l’Application envoie la phrase que vous écrivez (ou le texte d’une suggestion que vous touchez), avec, pour chaque son présent sur votre appareil, son nom, sa catégorie, son type (continu ou occasionnel), ses étiquettes et son identifiant interne à l’Application, ainsi que la langue de l’Application, à l’API d’OpenAI. Cela comprend les sons que vous avez ajoutés vous-même, comme les fichiers importés et les sons ajoutés depuis Freesound : leurs noms, catégories et étiquettes sont également envoyés. Les fichiers audio eux-mêmes ne sont jamais envoyés. Votre phrase et les noms de vos sons peuvent contenir des informations personnelles si vous choisissez d’en inclure ; n’y écrivez donc pas d’informations sensibles. Le serveur du Fournisseur transmet la requête et ne la conserve pas. Le Fournisseur participe au programme de partage de données d’OpenAI ; OpenAI peut donc conserver les requêtes et les réponses et les utiliser pour développer et améliorer ses modèles, selon ses propres conditions. L’Application vous le montre avant d’envoyer votre texte : sous Android, par une ligne d’avis toujours visible sous la zone de texte ; sous iOS, par une boîte de dialogue qui demande votre accord avant votre premier mix par IA.
 </p>
 
 <p><strong>Sons en ligne (Freesound).</strong>
@@ -104,8 +99,7 @@
 </p>
 
 <p><strong>Statistiques d’utilisation et rapports de plantage.</strong>
-  Au premier lancement, l’Application demande si elle peut envoyer des statistiques d’utilisation anonymes et des rapports de
-  plantage via Google Firebase. Si vous refusez, rien n’est envoyé. Si vous acceptez :
+  L’Application affiche sur l’écran d’accueil une carte qui demande si elle peut envoyer des statistiques d’utilisation anonymes et des rapports de plantage via Google Firebase. Rien n’est envoyé tant que vous n’avez pas répondu. Si vous refusez, rien n’est envoyé. Si vous acceptez :
 </p>
 <ul>
   <li><strong>Firebase Analytics</strong> reçoit des événements tels que les écrans ouverts, le son du catalogue écouté et sa catégorie,
@@ -120,16 +114,9 @@
   conserve les données d’Analytics au plus 14 mois. À la date de rédaction, ces services ne sont utilisés que dans la version Android.
 </p>
 
-<p><strong>Pourboires.</strong>
-  Lorsque l’Application propose des pourboires facultatifs, il s’agit d’achats uniques traités par Google Play ou l’App Store
-  d’Apple. Le Fournisseur reçoit uniquement la confirmation que l’achat a abouti ; il ne voit jamais vos informations de paiement.
-  Un pourboire ne débloque rien.
-</p>
-
 <h2>Ce qui reste sur votre appareil</h2>
 <ul>
-  <li><strong>Les sons que vous importez</strong> depuis vos fichiers restent dans le stockage privé de l’Application. Ils ne sont jamais
-    envoyés et ne sont pas inclus dans les sauvegardes de l’appareil.</li>
+  <li><strong>Les fichiers audio des sons que vous importez</strong> depuis vos fichiers restent dans le stockage privé de l’Application. Ils ne sont jamais envoyés et ne sont pas inclus dans les sauvegardes de l’appareil. Seules des informations sur ces sons, comme leur nom et leur catégorie, peuvent quitter votre appareil, et uniquement lorsque vous demandez un mix par IA (voir ci-dessus).</li>
   <li><strong>Les mix enregistrés, votre bibliothèque et les sons téléchargés</strong> sont conservés dans le stockage de l’Application sur votre appareil.</li>
   <li><strong>Les paramètres</strong> (thème, langue, votre choix concernant les données d’utilisation) sont stockés sur l’appareil ; sur
     Android, ils peuvent être inclus dans votre sauvegarde Google, et ce sont les seules données de l’Application concernées.</li>
@@ -141,7 +128,6 @@
   <li><strong>OpenAI</strong> (mix par IA) : <a href="https://openai.com/policies/privacy-policy">politique de confidentialité</a></li>
   <li><strong>Freesound</strong>, géré par le Music Technology Group de l’Universitat Pompeu Fabra (sons en ligne) : <a href="https://freesound.org/help/privacy/">politique de confidentialité</a></li>
   <li><strong>Google</strong> (Firebase Analytics, Firebase Crashlytics, Play Integrity, Google Play) : <a href="https://policies.google.com/privacy">politique de confidentialité</a></li>
-  <li><strong>Apple</strong> (achats sur l’App Store sous iOS) : <a href="https://www.apple.com/legal/privacy/">politique de confidentialité</a></li>
   <li><strong>Cloudflare</strong> (serveur et diffusion de contenu) : <a href="https://www.cloudflare.com/privacypolicy/">politique de confidentialité</a></li>
 </ul>
 <p>
@@ -153,7 +139,7 @@
 <h2>Base légale (EEE, Royaume-Uni et lois similaires)</h2>
 <ul>
   <li>Statistiques d’utilisation et rapports de plantage : votre consentement, que vous pouvez retirer dans les Paramètres.</li>
-  <li>Mix par IA : votre consentement, donné dans l’avis avant votre premier mix ; vous le retirez en cessant d’utiliser le mix par IA.</li>
+  <li>Mix par IA : votre consentement ; l’Application montre ce qui est envoyé avant que vous n’envoyiez quoi que ce soit (sous iOS, dans une boîte de dialogue avant votre premier mix), et en envoyant votre texte ou en touchant une suggestion vous donnez votre accord ; vous pouvez le retirer en cessant d’utiliser le mix par IA.</li>
   <li>Recherche en ligne : la fourniture de la fonction que vous avez demandée.</li>
   <li>Identifiant d’installation et Play Integrity : l’intérêt légitime de prévenir les abus du service.</li>
 </ul>

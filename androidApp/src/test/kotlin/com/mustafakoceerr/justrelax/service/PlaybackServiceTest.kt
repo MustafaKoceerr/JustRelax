@@ -1,6 +1,7 @@
 package com.mustafakoceerr.justrelax.service
 
 import android.app.Application
+import android.app.NotificationManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -58,6 +59,7 @@ class PlaybackServiceTest {
 
     private val context: Context get() = ApplicationProvider.getApplicationContext()
     private val audioManager: AudioManager get() = context.getSystemService(AudioManager::class.java)
+    private val notificationManager: NotificationManager get() = context.getSystemService(NotificationManager::class.java)
 
     @BeforeTest
     fun setUp() {
@@ -135,16 +137,29 @@ class PlaybackServiceTest {
     }
 
     @Test
-    fun aScene_isOneReadyItem_withTheMixMetadata_andWaitsForPlay() {
+    fun aSceneNotYetPlayed_isOneIdleItem_withTheMixMetadata_andShowsNoNotification() {
         start()
 
         addRain()
+        Thread.sleep(500) // Media3 would build a notification off the main thread
+        idle()
 
-        assertEquals(Player.STATE_READY, controller.playbackState)
+        assertEquals(Player.STATE_IDLE, controller.playbackState)
         assertEquals(1, controller.mediaItemCount)
         assertNotNull(controller.mediaMetadata.title)
         assertFalse(controller.playWhenReady)
         assertFalse(isSounding)
+        assertTrue(notificationManager.activeNotifications.isEmpty())
+    }
+
+    @Test
+    fun onceItHasPlayed_aPausedScene_staysReady() {
+        startPlaying()
+
+        controller.pause()
+        idle()
+
+        assertEquals(Player.STATE_READY, controller.playbackState)
     }
 
     @Test
@@ -256,6 +271,22 @@ class PlaybackServiceTest {
         assertTrue(scene.scene.value.layers.isEmpty())
         assertFalse(isSounding)
         assertEquals(Player.STATE_IDLE, controller.playbackState)
+    }
+
+    @Test
+    fun aMediaStop_onlyPauses_andKeepsTheScene() {
+        startPlaying()
+
+        controller.stop()
+        idle()
+
+        assertFalse(isSounding)
+        assertFalse(controller.playWhenReady)
+        assertEquals(listOf("rain"), scene.scene.value.layers.map { it.soundId })
+
+        controller.play()
+        idle()
+        assertTrue(isSounding)
     }
 
     @Test

@@ -13,6 +13,7 @@ import com.mustafakoceerr.justrelax.core.playback.PlaybackController
 import com.mustafakoceerr.justrelax.core.data.repository.SoundRepository
 import com.mustafakoceerr.justrelax.core.data.repository.StarterPackInstaller
 import com.mustafakoceerr.justrelax.core.model.SoundCategory
+import com.mustafakoceerr.justrelax.core.model.SoundSource
 import com.mustafakoceerr.justrelax.core.model.soundscape.EventFrequency
 import com.mustafakoceerr.justrelax.core.model.LocalizedSound
 import com.mustafakoceerr.justrelax.feature.library.domain.usecase.GetLocalizedCategorizedSoundsUseCase
@@ -51,6 +52,11 @@ class LibraryViewModel(
         LibraryUiState(
             isLoading = sounds is Resource.Loading,
             categories = categories,
+            userSounds = categories.values.flatten().filter { it.source != SoundSource.BUILT_IN },
+            builtInCategories = SoundCategory.entries.mapNotNull { category ->
+                val builtIn = categories[category].orEmpty().filter { it.source == SoundSource.BUILT_IN }
+                if (builtIn.isEmpty()) null else category to builtIn
+            }.toMap(),
             selectedCategory = screen.selectedCategory ?: categories.keys.firstOrNull(),
             sceneCards = SceneCards.of(scene),
             downloadingSoundIds = screen.downloadingSoundIds,

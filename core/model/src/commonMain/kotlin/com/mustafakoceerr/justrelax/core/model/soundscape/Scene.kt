@@ -46,3 +46,7 @@ data class Scene(val layers: List<Layer>) {
         val EMPTY = Scene(emptyList())
     }
 }
+
+/** True when both scenes hold the same sounds, whatever their volumes and frequencies. */
+fun Scene.hasSameSoundsAs(other: Scene): Boolean =
+    layers.map { it.soundId }.toSet() == other.layers.map { it.soundId }.toSet()

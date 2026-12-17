@@ -6,8 +6,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.setValue
 
-/** The bottom-bar tabs, in bar order. The sleep timer is opened from the player instead. */
-enum class MainTab { HOME, MIXER, DISCOVER, AI, SAVED }
+/**
+ * The bottom-bar tabs, in bar order: the scenes (the app opens on them), the sounds and the AI.
+ * Freesound and My sounds open from the sounds tab as screens of their own.
+ */
+enum class MainTab { HOME, LIBRARY, AI }
 
 /**
  * Selected bottom-bar tab. Back on any tab other than [MainTab.HOME] returns to Home first;
@@ -36,7 +39,8 @@ class MainTabState(initial: MainTab = MainTab.HOME) {
     companion object {
         val Saver: Saver<MainTabState, String> = Saver(
             save = { it.selected.name },
-            restore = { MainTabState(MainTab.valueOf(it)) },
+            // A tab an earlier version saved (Mixer, Discover, Saved) opens on Home.
+            restore = { saved -> MainTabState(MainTab.entries.firstOrNull { it.name == saved } ?: MainTab.HOME) },
         )
     }
 }

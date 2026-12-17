@@ -100,6 +100,27 @@ class AiViewModel(
         generateMix()
     }
 
+    /**
+     * Android's way: the notice is a line under the prompt field, always on screen, so a mix is
+     * sent at once and the dialog's accepted flag is neither read nor written.
+     */
+    fun submitPrompt() {
+        if (screenState.value.prompt.isBlank()) return
+        viewModelScope.launch { requestMix() }
+    }
+
+    fun submitSuggestion(text: String) {
+        updatePrompt(text)
+        submitPrompt()
+    }
+
+    fun submitAgain() {
+        val lastPrompt = screenState.value.lastPrompt
+        if (lastPrompt.isBlank()) return
+        updatePrompt(lastPrompt)
+        submitPrompt()
+    }
+
     fun acceptAiDataNotice() {
         screenState.update { it.copy(showAiDataNotice = false) }
         viewModelScope.launch {

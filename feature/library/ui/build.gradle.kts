@@ -3,6 +3,7 @@ plugins {
 }
 
 dependencies {
-    // The greeting reads the hour in the device's time zone.
-    implementation(libs.kotlinx.datetime)
+    // Adding a sound: the file picker, the ViewModel that imports the picked file, and the picked file's type.
+    implementation(project(":feature:mysounds:ui"))
+    implementation(project(":core:media"))
 }

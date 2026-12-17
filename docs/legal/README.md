@@ -2,7 +2,7 @@
 
 The source of the pages the app links to from Settings: `cdn.mustafakoceerr.com/legal/<language>/privacy-policy.html` and `terms-conditions.html` (`RemoteEndpoints`). There is one file per app language, and all of them say the same thing. When one changes, change all 12 and update the effective date.
 
-The AI screen's first-use notice (`feature/ai`, `AiDataNoticeDialog`) has to match what the policy says about OpenAI.
+The AI screen's notice has to match what the policy says about OpenAI: on Android it is the always-visible line under the text box (`ai_data_notice_line` in `feature/ai/ui`), and on iOS the dialog before the first mix (`ai_data_notice_*`, `tools/strings/ios-only/ai`). The consent card on the home screen (`ConsentCard`, `feature/settings/ui`) has to match what the policy says about usage data and crash reports.
 
 Publish (from `server/api-proxy`, where wrangler is logged in):
 ```

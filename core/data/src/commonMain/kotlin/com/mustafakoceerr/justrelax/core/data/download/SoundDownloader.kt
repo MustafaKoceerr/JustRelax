@@ -14,13 +14,17 @@ import kotlinx.coroutines.sync.withPermit
 
 /**
  * Downloads a sound's clips into the catalog directory, each through a temp file so a partial
- * file is never used.
+ * file is never used. One file is fetched by one caller at a time: the starter pack and a tapped
+ * scene may ask for the same sound at once, and they would otherwise share and delete each other's
+ * temp file. A single sound is never queued behind [downloadAll]'s limit.
  */
 internal class SoundDownloader(
     private val storage: SoundFileStorage,
     private val fileDownloader: FileDownloader,
 ) {
     private val semaphore = Semaphore(MAX_PARALLEL_DOWNLOADS)
+    private val fileLocksGuard = Mutex()
+    private val fileLocks = mutableMapOf<String, Mutex>()
 
     /**
      * Returns the local path of every clip, in order, or null if any clip could not be
@@ -78,6 +82,12 @@ internal class SoundDownloader(
     /** Downloads [url] to `<pathWithoutExtension>.<extension of url>`; null if it failed. */
     private suspend fun downloadFile(url: String, pathWithoutExtension: String): String? {
         val finalPath = "$pathWithoutExtension.${fileExtensionOf(url)}"
+        val lock = fileLocksGuard.withLock { fileLocks.getOrPut(finalPath) { Mutex() } }
+        // A caller that waited here finds the file the other one finished.
+        return lock.withLock { downloadUnlocked(url, finalPath) }
+    }
+
+    private suspend fun downloadUnlocked(url: String, finalPath: String): String? {
         val tempPath = "$finalPath.tmp"
 
         if (storage.fileExists(finalPath)) return finalPath

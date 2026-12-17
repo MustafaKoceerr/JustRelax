@@ -2,29 +2,25 @@
 <resources>
     <string name="ai_screen_title">Just Relax AI</string>
     <string name="ai_suggestion_rainforest">Regenwoud</string>
-    <string name="ai_suggestion_deep_sleep">Diepe slaap</string>
-    <string name="ai_suggestion_cafe">Café-ambiance</string>
-    <string name="ai_suggestion_meditation">Meditatie</string>
     <string name="ai_prompt_placeholder">Beschrijf je ideale omgeving...</string>
-    <string name="err_ai_no_sounds">Geen gedownloade geluiden gevonden. De AI heeft geluiden nodig om een mix te maken.</string>
+    <string name="err_ai_no_sounds_for_scene">Geen gedownloade geluiden gevonden. De AI heeft geluiden nodig om een scène te maken.</string>
     <string name="err_ai_empty_response">De AI gaf een lege of ongeldige reactie terug. Probeer het opnieuw.</string>
     <string name="err_unknown">Er is een onverwachte fout opgetreden. Probeer het later opnieuw.</string>
     <string name="ai_action_try_another_variation">Probeer een andere variant</string>
     <string name="ai_action_send">Verzenden</string>
-    <string name="ai_data_notice_title">Je tekst gaat naar OpenAI</string>
-    <string name="ai_data_notice_body">Voor een mix worden wat je schrijft en de namen van je gedownloade geluiden naar OpenAI gestuurd. OpenAI kan ze bewaren en gebruiken om zijn modellen te verbeteren. Zet er geen persoonsgegevens in.</string>
-    <string name="ai_data_notice_accept">Doorgaan</string>
-    <string name="ai_data_notice_dismiss">Niet nu</string>
-    <string name="ai_data_notice_privacy">Privacybeleid</string>
-    <string name="ai_data_notice_short">Je tekst wordt naar OpenAI gestuurd en kan worden gebruikt om zijn modellen te verbeteren. Geen persoonsgegevens invullen.</string>
     <string name="ai_greeting_title">Wat wil je horen?</string>
-    <string name="ai_greeting_body">Beschrijf een plek, een moment of een gevoel, en er ontstaat een scène met je gedownloade geluiden.</string>
     <string name="ai_thinking">Je scène wordt gemaakt…</string>
-    <string name="ai_result_label">AI-mix</string>
+    <string name="ai_result_scene_label">AI-scène</string>
     <string name="ai_action_new">Nieuw</string>
     <string name="ai_prompt_quote">‘%1$s’</string>
     <string name="err_ai_offline">Geen verbinding met de AI. Controleer je internet en probeer het opnieuw.</string>
     <string name="err_ai_busy">Te veel verzoeken. Wacht een minuut en probeer het opnieuw.</string>
     <string name="err_ai_unverified">Deze kopie van de app kon niet worden geverifieerd. Installeer Just Relax via de officiële appwinkel om de AI te gebruiken.</string>
     <string name="err_ai_unavailable">De AI reageert nu niet. Probeer het later opnieuw.</string>
+    <string name="ai_data_notice_line">Wat je schrijft en de namen van je geluiden worden naar OpenAI gestuurd en kunnen worden gebruikt om zijn modellen te verbeteren.</string>
+    <string name="ai_data_notice_link">Privacy</string>
+    <string name="ai_scene_greeting_body">Beschrijf een plek, een moment of een gevoel, en er ontstaat een scène met je geluiden.</string>
+    <string name="ai_suggestion_fireplace">Bij de haard met een kat</string>
+    <string name="ai_suggestion_library">Oude bibliotheek op een stormachtige nacht</string>
+    <string name="ai_suggestion_lake">Ochtend aan het meer</string>
 </resources>

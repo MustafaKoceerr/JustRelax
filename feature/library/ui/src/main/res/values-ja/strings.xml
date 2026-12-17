@@ -6,9 +6,13 @@
     <string name="library_empty_message">サウンドライブラリをダウンロードするにはインターネットに接続してください。</string>
     <string name="action_retry">再試行</string>
     <string name="action_my_sounds">マイサウンド</string>
-    <string name="greeting_morning">おはようございます</string>
-    <string name="greeting_afternoon">こんにちは</string>
-    <string name="greeting_evening">こんばんは</string>
-    <string name="greeting_night">静かな夜に</string>
     <string name="library_hint">音をタップして再生。横になぞると音量を調整できます。</string>
+    <string name="library_title">サウンド</string>
+    <string name="library_add_sound">サウンドを追加</string>
+    <string name="library_add_title">サウンドを追加</string>
+    <string name="library_add_file">ファイルを選ぶ</string>
+    <string name="library_add_file_description">スマートフォンの音声ファイル</string>
+    <string name="library_add_freesound">Freesoundで探す</string>
+    <string name="library_add_freesound_description">みんなが共有している無料のサウンド</string>
+    <string name="library_add_mine_description">追加したサウンドを確認・削除</string>
 </resources>

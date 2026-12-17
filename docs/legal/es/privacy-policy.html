@@ -15,7 +15,7 @@
 <body>
 
 <h1>Política de privacidad</h1>
-<p class="muted">Fecha de entrada en vigor: 2026-10-18</p>
+<p class="muted">Fecha de entrada en vigor: 2026-12-17</p>
 
 <p>
   Esta Política de privacidad se aplica a la aplicación móvil JustRelax (la “Aplicación”), creada y ofrecida por
@@ -27,8 +27,8 @@
 <ul>
   <li>Sin cuenta ni registro. Sin anuncios y sin identificador de publicidad.</li>
   <li>Las estadísticas de uso y los informes de fallos (Google Firebase) se envían <strong>solo si lo permites</strong>, y puedes desactivarlos en cualquier momento en Ajustes.</li>
-  <li>Si usas la mezcla con IA, tu texto va a OpenAI, que puede usarlo para mejorar sus modelos; la Aplicación te lo pregunta antes de tu primera mezcla. Si buscas sonidos en internet, tu búsqueda va a Freesound.</li>
-  <li>Los sonidos que importas desde tus propios archivos nunca salen de tu dispositivo.</li>
+  <li>Si usas la mezcla con IA, tu texto y los nombres de tus sonidos van a OpenAI, que puede usarlos para mejorar sus modelos; la Aplicación te lo muestra antes de enviar nada. Si buscas sonidos en internet, tu búsqueda va a Freesound.</li>
+  <li>Los archivos de audio de los sonidos que importas desde tus propios archivos nunca salen de tu dispositivo (solo se envía información sobre ellos, como su nombre y categoría, y únicamente con una solicitud de mezcla con IA).</li>
   <li>El Proveedor del servicio no vende tus datos y no guarda datos personales en sus propios servidores.</li>
 </ul>
 
@@ -36,7 +36,7 @@
 <table>
   <tr><th>Qué</th><th>Adónde va</th><th>Cuándo</th></tr>
   <tr>
-    <td>El texto que escribes para una mezcla con IA, y los nombres, categorías y etiquetas de los sonidos que has descargado</td>
+    <td>El texto que escribes para una mezcla con IA (o el texto de una sugerencia que tocas); de cada sonido que hay en tu dispositivo, incluidos los que añadiste tú, su nombre, categoría, tipo (continuo o esporádico), etiquetas e ID interno de la aplicación; y el idioma de la aplicación. Los archivos de sonido en sí no se envían</td>
     <td>OpenAI, a través del servidor del Proveedor del servicio (<code>api.mustafakoceerr.com</code>)</td>
     <td>Solo cuando pides una mezcla con IA</td>
   </tr>
@@ -56,9 +56,9 @@
     <td>Cuando la mezcla con IA o la búsqueda en internet inician una sesión, como mucho aproximadamente una vez por hora</td>
   </tr>
   <tr>
-    <td>Solicitudes de archivos de sonido y del catálogo de sonidos</td>
+    <td>Solicitudes del catálogo de sonidos y de archivos de sonido (solo iOS; en Android los sonidos vienen dentro de la Aplicación y no se descargan)</td>
     <td>La red de distribución de contenidos del Proveedor del servicio (<code>cdn.mustafakoceerr.com</code>, Cloudflare)</td>
-    <td>Cuando se listan o descargan sonidos</td>
+    <td>Cuando se listan o descargan sonidos en iOS</td>
   </tr>
   <tr>
     <td>Eventos de uso y el ID de instancia de la app de Firebase</td>
@@ -75,12 +75,7 @@
 <h2>Detalles</h2>
 
 <p><strong>Mezcla con IA.</strong>
-  Para crear una mezcla, la Aplicación envía la frase que escribes, junto con los nombres, categorías y etiquetas de tus sonidos
-  descargados, a la API de OpenAI. Tu frase puede contener información personal si decides incluirla, así que no escribas
-  información sensible. El servidor del Proveedor del servicio reenvía la solicitud y no la guarda. El Proveedor del servicio
-  participa en el programa de intercambio de datos de OpenAI, por lo que OpenAI puede conservar las solicitudes y respuestas y
-  usarlas para desarrollar y mejorar sus modelos, según sus propias condiciones. La Aplicación te lo indica y te pide tu
-  conformidad antes de tu primera mezcla con IA.
+  Para crear una mezcla, la Aplicación envía la frase que escribes (o el texto de una sugerencia que tocas), junto con el nombre, la categoría, el tipo (continuo o esporádico), las etiquetas y el ID interno de cada sonido que hay en tu dispositivo, y el idioma de la Aplicación, a la API de OpenAI. Esto incluye los sonidos que añadiste tú, como archivos importados o sonidos añadidos desde Freesound: también se envían sus nombres, categorías y etiquetas. Los archivos de sonido en sí nunca se envían. Tu frase y los nombres de tus sonidos pueden contener información personal si decides incluirla, así que no escribas información sensible. El servidor del Proveedor del servicio reenvía la solicitud y no la guarda. El Proveedor del servicio participa en el programa de intercambio de datos de OpenAI, por lo que OpenAI puede conservar las solicitudes y respuestas y usarlas para desarrollar y mejorar sus modelos, según sus propias condiciones. La Aplicación te lo muestra antes de enviar tu texto: en Android, como una línea de aviso siempre visible bajo el cuadro de texto; en iOS, como un cuadro de diálogo que pide tu conformidad antes de tu primera mezcla con IA.
 </p>
 
 <p><strong>Sonidos en internet (Freesound).</strong>
@@ -105,8 +100,7 @@
 </p>
 
 <p><strong>Estadísticas de uso e informes de fallos.</strong>
-  En el primer inicio, la Aplicación pregunta si puede enviar estadísticas de uso anónimas e informes de fallos a través de
-  Google Firebase. Si lo rechazas, no se envía nada. Si lo permites:
+  La Aplicación muestra en la pantalla de inicio una tarjeta que pregunta si puede enviar estadísticas de uso anónimas e informes de fallos a través de Google Firebase. No se envía nada hasta que respondas. Si lo rechazas, no se envía nada. Si lo permites:
 </p>
 <ul>
   <li><strong>Firebase Analytics</strong> recibe eventos como qué pantallas se abren, qué sonido del catálogo se reproduce y su categoría,
@@ -121,16 +115,9 @@
   de Analytics como máximo 14 meses. En el momento de redactar esta política, estos servicios solo se usan en la versión de Android.
 </p>
 
-<p><strong>Propinas.</strong>
-  Cuando la Aplicación ofrece propinas opcionales, son compras únicas procesadas por Google Play o el App Store de Apple.
-  El Proveedor del servicio solo recibe la confirmación de que la compra se completó; nunca ve tus datos de pago.
-  Una propina no desbloquea nada.
-</p>
-
 <h2>Qué se queda en tu dispositivo</h2>
 <ul>
-  <li><strong>Los sonidos que importas</strong> desde tus archivos se quedan en el almacenamiento privado de la Aplicación. Nunca se suben
-    y no se incluyen en las copias de seguridad del dispositivo.</li>
+  <li><strong>Los archivos de audio de los sonidos que importas</strong> desde tus archivos se quedan en el almacenamiento privado de la Aplicación. Nunca se suben y no se incluyen en las copias de seguridad del dispositivo. Solo la información sobre estos sonidos, como su nombre y categoría, puede salir de tu dispositivo, y únicamente cuando pides una mezcla con IA (ver arriba).</li>
   <li><strong>Las mezclas guardadas, tu biblioteca y los sonidos descargados</strong> se guardan en el almacenamiento de la Aplicación en tu dispositivo.</li>
   <li><strong>Los ajustes</strong> (tema, idioma, tu elección sobre los datos de uso) se guardan en el dispositivo; en Android pueden incluirse
     en tu copia de seguridad de Google, y son los únicos datos de la Aplicación que se incluyen.</li>
@@ -142,7 +129,6 @@
   <li><strong>OpenAI</strong> (mezcla con IA): <a href="https://openai.com/policies/privacy-policy">política de privacidad</a></li>
   <li><strong>Freesound</strong>, gestionado por el Music Technology Group de la Universitat Pompeu Fabra (sonidos en internet): <a href="https://freesound.org/help/privacy/">política de privacidad</a></li>
   <li><strong>Google</strong> (Firebase Analytics, Firebase Crashlytics, Play Integrity, Google Play): <a href="https://policies.google.com/privacy">política de privacidad</a></li>
-  <li><strong>Apple</strong> (compras en el App Store en iOS): <a href="https://www.apple.com/legal/privacy/">política de privacidad</a></li>
   <li><strong>Cloudflare</strong> (servidor y distribución de contenidos): <a href="https://www.cloudflare.com/privacypolicy/">política de privacidad</a></li>
 </ul>
 <p>
@@ -154,7 +140,7 @@
 <h2>Base legal (EEE, Reino Unido y leyes similares)</h2>
 <ul>
   <li>Estadísticas de uso e informes de fallos: tu consentimiento, que puedes retirar en Ajustes.</li>
-  <li>Mezcla con IA: tu consentimiento, dado en el aviso antes de tu primera mezcla; puedes retirarlo dejando de usar la mezcla con IA.</li>
+  <li>Mezcla con IA: tu consentimiento; la Aplicación muestra qué se envía antes de que envíes nada (en iOS, en un cuadro de diálogo antes de tu primera mezcla) y al enviar tu texto o tocar una sugerencia das tu conformidad; puedes retirarlo dejando de usar la mezcla con IA.</li>
   <li>Búsqueda en internet: ofrecer la función que pediste.</li>
   <li>Identificador de instalación y Play Integrity: el interés legítimo de evitar el abuso del servicio.</li>
 </ul>

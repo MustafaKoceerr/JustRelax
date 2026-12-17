@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="save_mix_dialog_title">Guardar mezcla</string>
-    <string name="save_mix_dialog_description">Ponle un nombre a esta mezcla:</string>
-    <string name="save_mix_dialog_name_label">Nombre de la mezcla</string>
+    <string name="save_scene_dialog_title">Guardar escena</string>
+    <string name="save_scene_dialog_description">Ponle un nombre a esta escena:</string>
+    <string name="save_scene_dialog_name_label">Nombre de la escena</string>
     <string name="save_mix_dialog_name_placeholder">p. ej., Modo sueño, Enfoque...</string>
     <string name="save_mix_dialog_name_error">Introduce un nombre</string>
     <string name="action_save">Guardar</string>
@@ -40,4 +40,23 @@
     <string name="duration_hour_short">h</string>
     <string name="duration_minute_short">min</string>
     <string name="duration_second_short">s</string>
+    <string name="preset_tent_rain">Tienda bajo la lluvia</string>
+    <string name="preset_winter_sea">Invierno en el mar</string>
+    <string name="preset_snow_cabin">Cabaña en la nevada</string>
+    <string name="preset_deep_sleep">Sueño profundo</string>
+    <string name="preset_river_night">Río de noche</string>
+    <string name="preset_night_drive">Viaje nocturno bajo la lluvia</string>
+    <string name="preset_lullaby">Nana</string>
+    <string name="preset_rainy_cafe">Café con lluvia</string>
+    <string name="preset_night_library">Biblioteca de noche</string>
+    <string name="preset_night_train">Tren nocturno</string>
+    <string name="preset_night_flight">Vuelo nocturno</string>
+    <string name="preset_lofi_study">Estudio lo-fi</string>
+    <string name="preset_late_office">Oficina a deshoras</string>
+    <string name="preset_summer_camp">Campamento de verano</string>
+    <string name="preset_beach_morning">Mañana en la playa</string>
+    <string name="preset_forest_creek">Arroyo del bosque</string>
+    <string name="preset_rain_piano">Piano bajo la lluvia</string>
+    <string name="preset_waterfall_meadow">Junto a la cascada</string>
+    <string name="preset_meditation">Meditación</string>
 </resources>

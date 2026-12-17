@@ -6,7 +6,7 @@
     <string name="mysounds_import">Importar arquivo</string>
     <string name="mysounds_import_failed">Não foi possível abrir este arquivo.</string>
     <string name="mysounds_delete_title">Excluir este som?</string>
-    <string name="mysounds_delete_text">%1$s será removido da sua biblioteca e das suas mixagens salvas.</string>
+    <string name="mysounds_delete_from_scenes_text">%1$s será removido da sua biblioteca e das suas cenas salvas.</string>
     <string name="mysounds_kind_bed">Loop</string>
     <string name="mysounds_kind_event">Pontual</string>
     <string name="mysounds_kind_bed_hint">Toca continuamente ao fundo, como a chuva.</string>
@@ -16,7 +16,6 @@
     <string name="mysounds_drag_hint">Arraste as alças para escolher a parte que quer manter.</string>
     <string name="mysounds_selection">%1$s – %2$s · %3$s</string>
     <string name="mysounds_name">Nome</string>
-    <string name="mysounds_category">Categoria</string>
     <string name="mysounds_icon">Ícone</string>
     <string name="mysounds_save">Salvar na biblioteca</string>
     <string name="mysounds_save_failed">Não foi possível salvar o som. Tente novamente.</string>
@@ -26,4 +25,9 @@
     <string name="mysounds_problem_too_long_for_event">Um som pontual pode ter até 10 segundos.</string>
     <string name="mysounds_problem_outside_file">A seleção está fora do arquivo.</string>
     <string name="mysounds_search_online">Pesquisar no Freesound</string>
+    <string name="mysounds_choice_bed">Toca sem parar</string>
+    <string name="mysounds_choice_event">Toca de vez em quando</string>
+    <string name="mysounds_optional">Opcional</string>
+    <string name="mysounds_event_frequency_hint">Enquanto toca, escolha no cartão a frequência: rara, normal ou frequente.</string>
+    <string name="mysounds_icon_change">Alterar</string>
 </resources>

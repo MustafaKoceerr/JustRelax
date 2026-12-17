@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="msg_mix_saved_success">Mix \"%1$s\" enregistré avec succès !</string>
-    <string name="err_mix_save_empty_name">Le nom du mix ne peut pas être vide.</string>
-    <string name="err_mix_save_name_exists">Un mix portant ce nom existe déjà.</string>
+    <string name="msg_scene_saved">Scène « %1$s » enregistrée</string>
+    <string name="err_scene_save_empty_name">Le nom de la scène ne peut pas être vide.</string>
+    <string name="err_scene_save_name_exists">Tu as déjà une scène portant ce nom.</string>
     <string name="err_mix_save_no_sound">Aucun son en lecture à enregistrer.</string>
     <string name="err_mix_save_failed">Une erreur inattendue s’est produite.</string>
     <string name="scene_panel_title">Ta scène</string>
-    <string name="scene_empty">Touche des sons dans la bibliothèque pour créer ta scène.</string>
     <string name="action_stop_all">Tout arrêter</string>
     <string name="action_save_scene">Enregistrer</string>
-    <string name="scene_timer_custom">Autre…</string>
-    <string name="scene_timer_change">Modifier</string>
-    <string name="scene_timer_ends_in">S’arrête dans %1$s</string>
     <string name="scene_timer_chip">Sommeil</string>
-    <string name="scene_timer_hint">À la fin, les sons s’estompent en douceur</string>
+    <string name="scene_panel_empty">Choisis une scène dans Scènes ou touche des sons dans Sons pour commencer.</string>
+    <string name="scene_timer_other">Autre</string>
+    <string name="scene_timer_minutes_label">Minutes</string>
+    <string name="scene_timer_minutes_hint">De 1 à 720 minutes</string>
+    <string name="scene_timer_start">Démarrer</string>
+    <string name="scene_timer_set_cd">Lancer la minuterie de sommeil pour %1$s</string>
+    <string name="scene_timer_add_cd">Ajouter %1$s à la minuterie de sommeil</string>
+    <string name="scene_timer_cancel_cd">Annuler la minuterie de sommeil</string>
+    <string name="scene_timer_left_cd">Minuterie de sommeil, il reste %1$s</string>
+    <string name="scene_timer_fade_info">Dans les dernières minutes, la scène s\'éteint doucement.</string>
 </resources>

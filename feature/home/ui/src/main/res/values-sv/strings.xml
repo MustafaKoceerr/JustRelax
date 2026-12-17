@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting_morning">God morgon</string>
+    <string name="home_greeting_afternoon">God eftermiddag</string>
+    <string name="home_greeting_evening">God kväll</string>
+    <string name="home_greeting_night">En lugn natt</string>
+    <string name="home_action_settings">Inställningar</string>
+    <string name="home_section_yours">Dina scener</string>
+    <string name="home_mood_sleep">Sömn</string>
+    <string name="home_mood_focus">Fokus</string>
+    <string name="home_mood_unwind">Varva ner</string>
+    <string name="home_state_playing">Spelas</string>
+    <string name="home_state_paused">Pausad</string>
+    <string name="home_state_preparing">Förbereds…</string>
+    <string name="home_action_play">Spela</string>
+    <string name="home_action_pause">Pausa</string>
+    <string name="home_action_resume">Fortsätt</string>
+    <string name="home_play_failed">Scenen kunde inte starta. Försök igen.</string>
+    <string name="home_scene_deleted">”%1$s” borttagen</string>
+    <string name="home_action_undo">Ångra</string>
+    <string name="home_more_options">Fler alternativ för %1$s</string>
+    <string name="home_action_delete">Ta bort</string>
+</resources>

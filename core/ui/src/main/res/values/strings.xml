@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="save_mix_dialog_title">Save Mix</string>
-    <string name="save_mix_dialog_description">Give this mix a name:</string>
-    <string name="save_mix_dialog_name_label">Mix Name</string>
+    <string name="save_scene_dialog_title">Save scene</string>
+    <string name="save_scene_dialog_description">Give this scene a name:</string>
+    <string name="save_scene_dialog_name_label">Scene name</string>
     <string name="save_mix_dialog_name_placeholder">e.g. Sleep Mode, Focus...</string>
     <string name="save_mix_dialog_name_error">Please enter a name</string>
     <string name="action_save">Save</string>
@@ -40,4 +40,23 @@
     <string name="duration_hour_short">h</string>
     <string name="duration_minute_short">min</string>
     <string name="duration_second_short">sec</string>
+    <string name="preset_tent_rain">Tent in the rain</string>
+    <string name="preset_winter_sea">Winter at sea</string>
+    <string name="preset_snow_cabin">Snowed-in cabin</string>
+    <string name="preset_deep_sleep">Deep sleep</string>
+    <string name="preset_river_night">Night river</string>
+    <string name="preset_night_drive">Rainy night drive</string>
+    <string name="preset_lullaby">Lullaby</string>
+    <string name="preset_rainy_cafe">Rainy café</string>
+    <string name="preset_night_library">Night library</string>
+    <string name="preset_night_train">Night train</string>
+    <string name="preset_night_flight">Night flight</string>
+    <string name="preset_lofi_study">Lo-fi study room</string>
+    <string name="preset_late_office">Late at the office</string>
+    <string name="preset_summer_camp">Summer campfire</string>
+    <string name="preset_beach_morning">Beach morning</string>
+    <string name="preset_forest_creek">Forest creek</string>
+    <string name="preset_rain_piano">Piano in the rain</string>
+    <string name="preset_waterfall_meadow">By the waterfall</string>
+    <string name="preset_meditation">Meditation</string>
 </resources>

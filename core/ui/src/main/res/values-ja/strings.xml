@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="save_mix_dialog_title">ミックスを保存</string>
-    <string name="save_mix_dialog_description">このミックスに名前を付けてください:</string>
-    <string name="save_mix_dialog_name_label">ミックス名</string>
+    <string name="save_scene_dialog_title">シーンを保存</string>
+    <string name="save_scene_dialog_description">このシーンに名前を付けてください:</string>
+    <string name="save_scene_dialog_name_label">シーン名</string>
     <string name="save_mix_dialog_name_placeholder">例: スリープモード、集中...</string>
     <string name="save_mix_dialog_name_error">名前を入力してください</string>
     <string name="action_save">保存</string>
@@ -40,4 +40,23 @@
     <string name="duration_hour_short">時間</string>
     <string name="duration_minute_short">分</string>
     <string name="duration_second_short">秒</string>
+    <string name="preset_tent_rain">雨のテント</string>
+    <string name="preset_winter_sea">冬の海</string>
+    <string name="preset_snow_cabin">吹雪の山小屋</string>
+    <string name="preset_deep_sleep">深い眠り</string>
+    <string name="preset_river_night">夜の川</string>
+    <string name="preset_night_drive">雨の夜のドライブ</string>
+    <string name="preset_lullaby">子守歌</string>
+    <string name="preset_rainy_cafe">雨の日のカフェ</string>
+    <string name="preset_night_library">夜の図書館</string>
+    <string name="preset_night_train">夜行列車</string>
+    <string name="preset_night_flight">夜間飛行</string>
+    <string name="preset_lofi_study">ローファイな勉強部屋</string>
+    <string name="preset_late_office">遅い時間のオフィス</string>
+    <string name="preset_summer_camp">夏の夜のキャンプ</string>
+    <string name="preset_beach_morning">朝の浜辺</string>
+    <string name="preset_forest_creek">森の小川</string>
+    <string name="preset_rain_piano">雨とピアノ</string>
+    <string name="preset_waterfall_meadow">滝のほとり</string>
+    <string name="preset_meditation">瞑想</string>
 </resources>

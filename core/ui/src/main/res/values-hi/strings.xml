@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="save_mix_dialog_title">मिक्स सहेजें</string>
-    <string name="save_mix_dialog_description">इस मिक्स को एक नाम दें:</string>
-    <string name="save_mix_dialog_name_label">मिक्स का नाम</string>
+    <string name="save_scene_dialog_title">दृश्य सहेजें</string>
+    <string name="save_scene_dialog_description">इस दृश्य को एक नाम दें:</string>
+    <string name="save_scene_dialog_name_label">दृश्य का नाम</string>
     <string name="save_mix_dialog_name_placeholder">जैसे, स्लीप मोड, फोकस...</string>
     <string name="save_mix_dialog_name_error">कृपया एक नाम दर्ज करें</string>
     <string name="action_save">सहेजें</string>
@@ -40,4 +40,23 @@
     <string name="duration_hour_short">घं</string>
     <string name="duration_minute_short">मि</string>
     <string name="duration_second_short">से</string>
+    <string name="preset_tent_rain">बारिश में तंबू</string>
+    <string name="preset_winter_sea">सर्दियों में समंदर</string>
+    <string name="preset_snow_cabin">बर्फ़ीले तूफ़ान में केबिन</string>
+    <string name="preset_deep_sleep">गहरी नींद</string>
+    <string name="preset_river_night">रात की नदी</string>
+    <string name="preset_night_drive">बारिश में रात का सफ़र</string>
+    <string name="preset_lullaby">लोरी</string>
+    <string name="preset_rainy_cafe">बारिश वाला कैफ़े</string>
+    <string name="preset_night_library">रात की लाइब्रेरी</string>
+    <string name="preset_night_train">रात की ट्रेन</string>
+    <string name="preset_night_flight">रात की उड़ान</string>
+    <string name="preset_lofi_study">लो-फ़ाई स्टडी रूम</string>
+    <string name="preset_late_office">देर रात का दफ़्तर</string>
+    <string name="preset_summer_camp">गर्मी की शाम का कैंप</string>
+    <string name="preset_beach_morning">सुबह समंदर किनारे</string>
+    <string name="preset_forest_creek">जंगल की नदी</string>
+    <string name="preset_rain_piano">बारिश में पियानो</string>
+    <string name="preset_waterfall_meadow">झरने के पास</string>
+    <string name="preset_meditation">ध्यान</string>
 </resources>

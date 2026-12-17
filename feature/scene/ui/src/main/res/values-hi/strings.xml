@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="msg_mix_saved_success">मिक्स \"%1$s\" सफलतापूर्वक सहेजा गया!</string>
-    <string name="err_mix_save_empty_name">मिक्स का नाम खाली नहीं हो सकता।</string>
-    <string name="err_mix_save_name_exists">इस नाम का एक मिक्स पहले से मौजूद है।</string>
+    <string name="msg_scene_saved">दृश्य “%1$s” सहेजा गया</string>
+    <string name="err_scene_save_empty_name">दृश्य का नाम खाली नहीं हो सकता।</string>
+    <string name="err_scene_save_name_exists">इस नाम का एक दृश्य पहले से मौजूद है।</string>
     <string name="err_mix_save_no_sound">सहेजने के लिए कोई साउंड चल नहीं रहा है।</string>
     <string name="err_mix_save_failed">एक अप्रत्याशित त्रुटि हुई।</string>
     <string name="scene_panel_title">आपका दृश्य</string>
-    <string name="scene_empty">अपना दृश्य बनाने के लिए लाइब्रेरी में ध्वनियों पर टैप करें।</string>
     <string name="action_stop_all">सब बंद करें</string>
     <string name="action_save_scene">सहेजें</string>
-    <string name="scene_timer_custom">कस्टम…</string>
-    <string name="scene_timer_change">बदलें</string>
-    <string name="scene_timer_ends_in">%1$s में धीरे-धीरे बंद होगा</string>
     <string name="scene_timer_chip">नींद</string>
-    <string name="scene_timer_hint">समय पूरा होने पर ध्वनियाँ धीरे-धीरे बंद हो जाती हैं</string>
+    <string name="scene_panel_empty">शुरू करने के लिए दृश्य में कोई दृश्य चुनें या ध्वनियाँ में ध्वनियों पर टैप करें।</string>
+    <string name="scene_timer_other">अन्य</string>
+    <string name="scene_timer_minutes_label">मिनट</string>
+    <string name="scene_timer_minutes_hint">1 से 720 मिनट</string>
+    <string name="scene_timer_start">शुरू करें</string>
+    <string name="scene_timer_set_cd">%1$s के लिए नींद टाइमर शुरू करें</string>
+    <string name="scene_timer_add_cd">नींद टाइमर में %1$s जोड़ें</string>
+    <string name="scene_timer_cancel_cd">नींद टाइमर रद्द करें</string>
+    <string name="scene_timer_left_cd">नींद टाइमर, %1$s बाकी</string>
+    <string name="scene_timer_fade_info">आख़िरी मिनटों में दृश्य धीरे-धीरे शांत हो जाता है।</string>
 </resources>

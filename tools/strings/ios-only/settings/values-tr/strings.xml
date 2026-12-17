@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_all_completed_title">Kütüphane tamamlandı</string>
+    <string name="download_all_subtitle_recommended">Kesintisiz deneyim için önerilir.</string>
+    <string name="download_all_title">Tüm sesleri indir</string>
+    <string name="download_progress">İndiriliyor… %1$d%%</string>
+    <string name="section_sounds">Sesler</string>
+    <string name="settings_my_sounds_title">Seslerim</string>
+    <string name="settings_my_sounds_subtitle">Kendi dosyaların ve Freesound’dan buldukların</string>
+    <string name="consent_later_hint">Bunu istediğin zaman Ayarlar\'dan değiştirebilirsin.</string>
+</resources>
