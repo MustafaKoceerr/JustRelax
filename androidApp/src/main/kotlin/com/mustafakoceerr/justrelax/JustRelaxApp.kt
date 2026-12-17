@@ -6,6 +6,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import com.mustafakoceerr.justrelax.core.model.AppTheme
 import com.mustafakoceerr.justrelax.core.ui.theme.JustRelaxTheme
+import com.mustafakoceerr.justrelax.feature.home.onboarding.OnboardingRoute
 import com.mustafakoceerr.justrelax.feature.splash.SplashRoute
 import com.mustafakoceerr.justrelax.feature.settings.SettingsRoute
 import com.mustafakoceerr.justrelax.feature.settings.credits.CreditsRoute
@@ -81,7 +82,13 @@ private fun JustRelaxNavDisplay() {
         },
         entryProvider = entryProvider {
             entry<Route.Splash> {
-                SplashRoute(onNavigateToMain = { backStack.resetTo(Route.Main) })
+                SplashRoute(
+                    onNavigateToMain = { backStack.resetTo(Route.Main) },
+                    onNavigateToOnboarding = { backStack.resetTo(Route.Onboarding) },
+                )
+            }
+            entry<Route.Onboarding> {
+                OnboardingRoute(onDone = { backStack.resetTo(Route.Main) })
             }
             entry<Route.Main> {
                 MainRoute(

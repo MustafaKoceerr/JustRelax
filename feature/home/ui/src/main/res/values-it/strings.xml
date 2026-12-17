@@ -20,4 +20,14 @@
     <string name="home_action_undo">Annulla</string>
     <string name="home_more_options">Altre opzioni per %1$s</string>
     <string name="home_action_delete">Elimina</string>
+    <string name="onboarding_skip">Salta</string>
+    <string name="onboarding_next">Avanti</string>
+    <string name="onboarding_page">Pagina %1$d di %2$d</string>
+    <string name="onboarding_scenes_title">Tocca una scena e rilassati</string>
+    <string name="onboarding_scenes_body">Pioggia sulla tenda, un treno notturno, un caffè tranquillo. Suonano senza internet e a schermo spento.</string>
+    <string name="onboarding_mix_title">Falla tua</string>
+    <string name="onboarding_mix_body">Scegli il volume di ogni suono e quanto spesso arriva. Salvala come una tua scena.</string>
+    <string name="onboarding_choice_title">Di cosa hai bisogno adesso?</string>
+    <string name="onboarding_choice_body">Scegline una e parte subito. Se vuoi, imposta il timer di spegnimento: i suoni sfumano piano piano.</string>
+    <string name="onboarding_browse">Voglio solo dare un’occhiata</string>
 </resources>

@@ -9,6 +9,9 @@ object TestTags {
     const val CONSENT_ACCEPT = "consent_accept"
     const val CONSENT_DECLINE = "consent_decline"
 
+    /** Leaves the introduction shown at the first start. */
+    const val ONBOARDING_SKIP = "onboarding_skip"
+
     /** Only iOS uses this (the category chips); Android has no category tabs any more. */
     const val CATEGORY_TAB = "category_tab"
     const val SOUND_GRID = "sound_grid"

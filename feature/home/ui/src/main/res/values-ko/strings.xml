@@ -20,4 +20,14 @@
     <string name="home_action_undo">실행 취소</string>
     <string name="home_more_options">%1$s 더보기</string>
     <string name="home_action_delete">삭제</string>
+    <string name="onboarding_skip">건너뛰기</string>
+    <string name="onboarding_next">다음</string>
+    <string name="onboarding_page">%1$d / %2$d 페이지</string>
+    <string name="onboarding_scenes_title">장면을 누르고 편히 쉬세요</string>
+    <string name="onboarding_scenes_body">텐트에 내리는 비, 야간열차, 조용한 카페. 인터넷이 없어도, 화면이 꺼져도 재생돼요.</string>
+    <string name="onboarding_mix_title">나에게 맞게</string>
+    <string name="onboarding_mix_body">소리마다 크기와 나오는 빈도를 고르고, 내 장면으로 저장하세요.</string>
+    <string name="onboarding_choice_title">지금 무엇이 필요하세요?</string>
+    <string name="onboarding_choice_body">하나를 고르면 바로 재생돼요. 수면 타이머를 켜면 소리가 천천히 작아져요.</string>
+    <string name="onboarding_browse">그냥 둘러볼게요</string>
 </resources>

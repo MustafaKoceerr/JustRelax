@@ -226,7 +226,7 @@ private fun Greeting.text(): String = stringResource(
 )
 
 @Composable
-private fun SceneMood.title(): String = stringResource(
+internal fun SceneMood.title(): String = stringResource(
     when (this) {
         SceneMood.SLEEP -> R.string.home_mood_sleep
         SceneMood.FOCUS -> R.string.home_mood_focus

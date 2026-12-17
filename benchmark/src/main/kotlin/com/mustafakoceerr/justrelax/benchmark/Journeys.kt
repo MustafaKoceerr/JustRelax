@@ -12,6 +12,7 @@ const val PACKAGE_NAME = "com.mustafakoceerr.justrelax.benchmark"
 
 /** A copy of core:presentation's TestTags; the benchmark module does not depend on app code. */
 object Tags {
+    const val ONBOARDING_SKIP = "onboarding_skip"
     const val SOUND_GRID = "sound_grid"
     const val SOUND_CARD = "sound_card"
     const val VOLUME_SLIDER = "volume_slider"
@@ -39,6 +40,10 @@ fun MacrobenchmarkScope.startApp() {
 }
 
 fun MacrobenchmarkScope.waitForMain() {
+    val home = By.res(Tags.tab("home"))
+    // A fresh install opens on the introduction.
+    device.wait(Until.hasObject(By.res(Pattern.compile("${Tags.ONBOARDING_SKIP}|${Tags.tab("home")}"))), TIMEOUT_MS)
+    if (!device.hasObject(home)) findOrNull(Tags.ONBOARDING_SKIP)?.click()
     waitFor(Tags.tab("home"))
 }
 

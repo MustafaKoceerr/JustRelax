@@ -20,4 +20,14 @@
     <string name="home_action_undo">Rückgängig</string>
     <string name="home_more_options">Weitere Optionen für %1$s</string>
     <string name="home_action_delete">Löschen</string>
+    <string name="onboarding_skip">Überspringen</string>
+    <string name="onboarding_next">Weiter</string>
+    <string name="onboarding_page">Seite %1$d von %2$d</string>
+    <string name="onboarding_scenes_title">Tippe auf eine Szene und entspann dich</string>
+    <string name="onboarding_scenes_body">Regen auf dem Zelt, ein Nachtzug, ein ruhiges Café. Sie spielen ohne Internet und bei ausgeschaltetem Bildschirm.</string>
+    <string name="onboarding_mix_title">Mach sie zu deiner</string>
+    <string name="onboarding_mix_body">Bestimme, wie laut jeder Klang ist und wie oft er kommt. Speichere das Ergebnis als eigene Szene.</string>
+    <string name="onboarding_choice_title">Was brauchst du gerade?</string>
+    <string name="onboarding_choice_body">Wähle etwas aus, und es spielt sofort. Stell bei Bedarf den Schlaf-Timer, dann werden die Klänge langsam leiser.</string>
+    <string name="onboarding_browse">Nur umsehen</string>
 </resources>

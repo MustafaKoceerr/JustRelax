@@ -20,13 +20,14 @@ import kotlin.test.assertTrue
 class SplashViewModelTest {
 
     private val repository = FakeSoundRepository(listOf(testSound("rain", isInitial = true)))
-    private val setup = FakeAppSetupRepository(installed = false)
+    private val setup = FakeAppSetupRepository(installed = false, onboardingDone = true)
     private val consent = FakeConsentRepository(ConsentStatus.GRANTED)
 
     private fun TestScope.viewModel() = SplashViewModel(
         soundRepository = repository,
         starterPackInstaller = StarterPackInstaller(repository, setup, scope = this),
         consentRepository = consent,
+        appSetupRepository = setup,
     )
 
     @Test
@@ -73,6 +74,15 @@ class SplashViewModelTest {
         advanceUntilIdle()
 
         assertEquals(SplashUiState.Ready(needsConsent = true), viewModel.uiState.value)
+    }
+
+    @Test
+    fun theIntroductionIsShown_untilItIsDone() = runMainTest {
+        setup.isOnboardingDone.value = false
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        assertEquals(SplashUiState.Ready(needsConsent = false, needsOnboarding = true), viewModel.uiState.value)
     }
 
     @Test

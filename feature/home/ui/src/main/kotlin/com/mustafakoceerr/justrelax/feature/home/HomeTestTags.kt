@@ -8,4 +8,7 @@ object HomeTestTags {
 
     fun preset(id: String) = "home_preset_$id"
     fun saved(id: Long) = "home_saved_$id"
+
+    /** A scene offered on the introduction's last page. */
+    fun choice(id: String) = "home_choice_$id"
 }

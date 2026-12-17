@@ -20,4 +20,14 @@
     <string name="home_action_undo">元に戻す</string>
     <string name="home_more_options">%1$s のその他のオプション</string>
     <string name="home_action_delete">削除</string>
+    <string name="onboarding_skip">スキップ</string>
+    <string name="onboarding_next">次へ</string>
+    <string name="onboarding_page">%1$d / %2$d ページ</string>
+    <string name="onboarding_scenes_title">シーンをタップして、ひと休み</string>
+    <string name="onboarding_scenes_body">テントに降る雨、夜行列車、静かなカフェ。インターネットがなくても、画面を消しても流れます。</string>
+    <string name="onboarding_mix_title">自分好みに</string>
+    <string name="onboarding_mix_body">音ごとに音量と鳴る頻度を選べます。自分のシーンとして保存しましょう。</string>
+    <string name="onboarding_choice_title">いま、何が必要ですか？</string>
+    <string name="onboarding_choice_body">選ぶとすぐに流れます。スリープタイマーを使うと、音がゆっくり小さくなります。</string>
+    <string name="onboarding_browse">まずは見てみる</string>
 </resources>

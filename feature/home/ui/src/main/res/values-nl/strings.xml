@@ -20,4 +20,14 @@
     <string name="home_action_undo">Ongedaan maken</string>
     <string name="home_more_options">Meer opties voor %1$s</string>
     <string name="home_action_delete">Verwijderen</string>
+    <string name="onboarding_skip">Overslaan</string>
+    <string name="onboarding_next">Volgende</string>
+    <string name="onboarding_page">Pagina %1$d van %2$d</string>
+    <string name="onboarding_scenes_title">Tik op een scène en ontspan</string>
+    <string name="onboarding_scenes_body">Regen op een tent, een nachttrein, een rustig café. Ze spelen zonder internet en met het scherm uit.</string>
+    <string name="onboarding_mix_title">Maak er jouw scène van</string>
+    <string name="onboarding_mix_body">Kies hoe hard elk geluid is en hoe vaak het komt. Bewaar het als je eigen scène.</string>
+    <string name="onboarding_choice_title">Wat heb je nu nodig?</string>
+    <string name="onboarding_choice_body">Kies er een en het begint meteen. Stel eventueel de slaaptimer in, dan worden de geluiden langzaam zachter.</string>
+    <string name="onboarding_browse">Alleen even rondkijken</string>
 </resources>

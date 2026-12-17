@@ -41,6 +41,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.mustafakoceerr.justrelax.core.model.AppTheme
 import com.mustafakoceerr.justrelax.core.ui.components.AppMark
+import com.mustafakoceerr.justrelax.core.ui.components.KocerLabsLogo
 import com.mustafakoceerr.justrelax.core.ui.util.WindowWidthSize
 import com.mustafakoceerr.justrelax.core.ui.util.rememberWindowSizeClass
 import com.mustafakoceerr.justrelax.feature.settings.SettingsUiState
@@ -49,8 +50,9 @@ import androidx.annotation.StringRes
 import androidx.compose.ui.res.stringResource
 
 /**
- * The settings as an app card and four groups: appearance, data, support and legal. On
- * expanded windows the groups split into two columns; otherwise they stack at a readable width.
+ * The settings as an app card and four groups: appearance, data, support and legal, with
+ * the maker's logo at the end. On expanded windows the groups split into two columns; otherwise they
+ * stack at a readable width.
  */
 @Composable
 fun SettingsContent(
@@ -156,6 +158,7 @@ fun SettingsContent(
                 support()
                 legal()
             }
+            KocerLabsLogo(modifier = Modifier.align(Alignment.CenterHorizontally).padding(vertical = 8.dp))
             Spacer(modifier = Modifier.height(24.dp))
         }
     }
