@@ -122,7 +122,8 @@ platform :android do
   desc "Upload the store texts and pictures"
   lane :listing do
     check_store_files
-    play(**LISTING)
+    # The version code only picks one release when the track has a live one and a draft.
+    play(version_code: version_code, **LISTING)
   end
 
   desc "Copy this versionCode from internal testing to production as a draft"
